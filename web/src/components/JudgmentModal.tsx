@@ -23,21 +23,19 @@ export function JudgmentModal({
   onOpenRecord,
   onReturnToMenu,
 }: JudgmentModalProps) {
-  if (snapshot.phase !== 'victory' && snapshot.phase !== 'defeat') return null;
+  if (snapshot.phase !== 'victory') return null;
 
-  const isVictory = snapshot.phase === 'victory';
   const totalFallacies = snapshot.history.reduce((acc, t) => acc + t.breakdown.items.length, 0);
   const bestTurn = [...snapshot.history].sort(
     (a, b) => b.breakdown.total_points - a.breakdown.total_points,
   )[0];
-  const pointsShort = Math.max(0, snapshot.target_score - snapshot.score);
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-velvet-950/85 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label={isVictory ? 'Case Dismissed Victory' : 'Time Expired Defeat'}
+      aria-label="Case Dismissed Victory"
     >
       <div className="relative w-full max-w-xl animate-banner-drop rounded border-2 border-paper-400 bg-paper-100 p-6 text-ink-950 shadow-2xl sm:p-8">
         <img
@@ -51,21 +49,15 @@ export function JudgmentModal({
           <div className="rounded border border-paper-300 bg-velvet-950 p-2">
             <CharacterPortrait
               spriteId={snapshot.opponent_sprite_id}
-              pose={isVictory ? 'fainted' : 'argue'}
+              pose="fainted"
               alt={snapshot.opponent_name}
               sizeClass="h-20 w-20"
             />
           </div>
           <div>
-            <div
-              className={`font-pixel text-xs ${isVictory ? 'text-wax-500' : 'text-crimson-600'}`}
-            >
-              {isVictory ? 'CASE DISMISSED' : 'TIME EXPIRED'}
-            </div>
+            <div className="font-pixel text-xs text-wax-500">CASE DISMISSED</div>
             <h2 className="mt-1 font-serif text-2xl font-bold text-ink-950">
-              {isVictory
-                ? `${snapshot.opponent_name} Has Been Defeated`
-                : 'Logic Has Prevailed'}
+              {snapshot.opponent_name} Has Been Defeated
             </h2>
             <p className="mt-1 text-sm italic text-ink-600">
               &ldquo;{snapshot.current_opponent_text}&rdquo;
@@ -79,13 +71,11 @@ export function JudgmentModal({
             <span className="text-2xl text-ink-600">/ {snapshot.target_score.toLocaleString()}</span>
           </div>
           <div className="mt-1 text-sm text-ink-800">
-            {isVictory
-              ? `${totalFallacies} fallacies landed · ${newUnlocks.length} new Grimoire discoveries`
-              : `You needed ${pointsShort.toLocaleString()} more points. Try combining two different fallacies in one reply!`}
+            {totalFallacies} fallacies landed · {newUnlocks.length} new Law Book discoveries
           </div>
         </div>
 
-        {isVictory && bestTurn && bestTurn.breakdown.total_points > 0 && (
+        {bestTurn && bestTurn.breakdown.total_points > 0 && (
           <div className="mt-4 rounded border border-paper-300 bg-paper-200/40 px-4 py-3 text-sm">
             <div className="text-xs font-bold uppercase tracking-wider text-ink-600">
               Best Argument (+{bestTurn.breakdown.total_points} pts)
@@ -113,7 +103,7 @@ export function JudgmentModal({
         )}
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-          {isVictory && nextStoryOpponent && (
+          {nextStoryOpponent && (
             <button
               type="button"
               onClick={() => onNextStoryOpponent(nextStoryOpponent.id)}
@@ -127,7 +117,7 @@ export function JudgmentModal({
             onClick={onRematch}
             className="rounded border-2 border-ink-800 bg-ink-950 px-4 py-2.5 font-pixel text-xs text-paper-100 hover:bg-ink-800"
           >
-            {isVictory ? 'PLAY AGAIN' : 'RETRY'}
+            PLAY AGAIN
           </button>
           {snapshot.mode === 'free_play' && (
             <button

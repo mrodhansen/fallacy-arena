@@ -80,7 +80,7 @@ export function CourtRecordModal({
                       className="rounded border border-brass-500 bg-velvet-950 px-2.5 py-1 text-xs font-bold text-spotlight-300 hover:bg-mahogany-900"
                     >
                       {turn.breakdown.genuine_logic_penalty
-                        ? '0 pts (−5s logic penalty)'
+                        ? '0 pts (sound logic penalty)'
                         : `+${turn.breakdown.total_points} pts · ${turn.breakdown.items.length} fallacies`}{' '}
                       {isExpanded ? '▾' : '▸'}
                     </button>

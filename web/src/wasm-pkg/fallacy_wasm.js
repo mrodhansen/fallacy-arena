@@ -227,22 +227,6 @@ export class FallacyArenaWasm {
         }
     }
     /**
-     * @param {boolean} paused
-     * @returns {string}
-     */
-    set_ui_paused(paused) {
-        let deferred1_0;
-        let deferred1_1;
-        try {
-            const ret = wasm.fallacyarenawasm_set_ui_paused(this.__wbg_ptr, paused);
-            deferred1_0 = ret[0];
-            deferred1_1 = ret[1];
-            return getStringFromWasm0(ret[0], ret[1]);
-        } finally {
-            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
-        }
-    }
-    /**
      * @returns {number}
      */
     stage_height() {

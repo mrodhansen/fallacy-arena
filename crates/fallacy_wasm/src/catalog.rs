@@ -94,7 +94,6 @@ pub struct StoryOpponent {
     pub title: String,
     pub venue: String,
     pub target_score: u32,
-    pub time_limit_secs: u32,
     pub topic: String,
     pub question: String,
     pub opponent_position: String,
@@ -103,7 +102,6 @@ pub struct StoryOpponent {
     pub intro_line: String,
     pub rounds: Vec<StoryRound>,
     pub victory_line: String,
-    pub defeat_line: String,
     pub visual_prompt_notes: String,
     pub reactions: OpponentReactions,
 }
@@ -111,6 +109,9 @@ pub struct StoryOpponent {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FreePlayTopic {
     pub title: String,
+    pub stance_side: String,
+    pub opponent_position: String,
+    pub player_position: String,
     pub opponent_opening: String,
     pub suggested_angle: String,
 }
@@ -128,7 +129,6 @@ pub struct AiPersona {
     pub name: String,
     pub title: String,
     pub target_score: u32,
-    pub time_limit_secs: u32,
     pub system_prompt: String,
 }
 
@@ -143,7 +143,6 @@ pub struct CrowdBarks {
     pub combo_cheers: Vec<String>,
     pub stealth_gasps: Vec<String>,
     pub logic_boos: Vec<String>,
-    pub low_time_panic: Vec<String>,
     pub clutch_victory: Vec<String>,
 }
 

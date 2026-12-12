@@ -76,7 +76,9 @@ export function ScoreSequenceOverlay({
             <div className="font-pixel text-base text-wax-400 sm:text-lg">
               UNFORTUNATELY CORRECT
             </div>
-            <div className="mt-2 font-pixel text-sm text-crimson-300">0 PTS • −5 SECONDS</div>
+            <div className="mt-2 font-pixel text-sm text-crimson-300">
+              0 PTS • SOUND LOGIC PENALTY
+            </div>
             <p className="mt-2 text-sm text-paper-200">&ldquo;{breakdown.judge_quip}&rdquo;</p>
           </div>
         ) : isZero ? (

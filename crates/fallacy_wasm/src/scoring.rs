@@ -2,10 +2,8 @@ use crate::catalog::{find_fallacy, Rarity};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
-pub const GENUINE_LOGIC_TIME_PENALTY_MS: u64 = 5_000;
 pub const STEALTH_CLEVERNESS_THRESHOLD: u8 = 7;
 pub const STEALTH_BONUS_MULTIPLIER: f64 = 1.15;
-pub const COMBO_MIN_CLEVERNESS: u8 = 4;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DetectedFallacyInput {
@@ -53,7 +51,6 @@ pub struct TurnScoreBreakdown {
     pub avg_cleverness: f64,
     pub stealth_bonus_triggered: bool,
     pub genuine_logic_penalty: bool,
-    pub time_penalty_ms: u64,
     pub highest_rarity: Option<Rarity>,
     pub items: Vec<ScoredFallacy>,
     pub judge_quip: String,
@@ -68,11 +65,11 @@ pub fn repeat_decay_multiplier(prior_uses: u32) -> f64 {
     }
 }
 
-pub fn combo_multiplier(eligible_count: u32) -> f64 {
-    if eligible_count <= 1 {
+pub fn combo_multiplier(distinct_count: u32) -> f64 {
+    if distinct_count <= 1 {
         1.0
     } else {
-        (1.0 + 0.35 * ((eligible_count - 1) as f64)).min(2.40)
+        (1.0 + 0.35 * ((distinct_count - 1) as f64)).min(2.40)
     }
 }
 
@@ -84,7 +81,8 @@ pub fn cleverness_multiplier(cleverness: u8) -> f64 {
 /// Deterministically score a validated judge verdict against the embedded 75-fallacy catalog.
 /// - Unknown fallacy IDs are ignored (fail-closed against hallucinated IDs).
 /// - Duplicate IDs in the same response count only once (keeping the higher cleverness).
-/// - Only fresh (unused in this match) fallacies with cleverness >= 4 grow the combo multiplier.
+/// - Every distinct fallacy strung together in one turn scores and contributes to the combo chain.
+/// - Cross-turn repeats decay via `repeat_decay_multiplier` (1.0 -> 0.6 -> 0.3 -> 0.15).
 /// - Stealth hits (cleverness >= 7) earn an explicit 1.15x stealth bonus.
 /// - `total_points` is the exact sum of rounded item `subtotal_points` so displayed math always matches.
 pub fn score_turn(
@@ -122,29 +120,16 @@ pub fn score_turn(
             avg_cleverness: 0.0,
             stealth_bonus_triggered: false,
             genuine_logic_penalty: is_logic_fail,
-            time_penalty_ms: if is_logic_fail {
-                GENUINE_LOGIC_TIME_PENALTY_MS
-            } else {
-                0
-            },
             highest_rarity: None,
             items: Vec::new(),
             judge_quip: verdict.judge_quip.clone(),
         };
     }
 
-    // Count combo-eligible fallacies: fresh in this match (prior_uses == 0) AND cleverness >= 4
-    let mut combo_eligible_count: u32 = 0;
-    for id in &order {
-        let prior_uses = *match_uses.get(id).unwrap_or(&0);
-        let cleverness = best_by_id.get(id).map(|d| d.cleverness).unwrap_or(1);
-        if prior_uses == 0 && cleverness >= COMBO_MIN_CLEVERNESS {
-            combo_eligible_count += 1;
-        }
-    }
-
-    let c_mult = combo_multiplier(combo_eligible_count);
+    let combo_count = order.len() as u32;
+    let c_mult = combo_multiplier(combo_count);
     let rounded_c_mult = (c_mult * 100.0).round() / 100.0;
+    let counted_for_combo = combo_count >= 2;
     let total_items = order.len() as u32;
     let mut items = Vec::with_capacity(order.len());
     let mut total_points: u32 = 0;
@@ -157,7 +142,6 @@ pub fn score_turn(
         let entry = find_fallacy(&detected.id).expect("validated catalog id");
         let prior_uses = *match_uses.get(&detected.id).unwrap_or(&0);
         let decay = repeat_decay_multiplier(prior_uses);
-        let counted_for_combo = prior_uses == 0 && detected.cleverness >= COMBO_MIN_CLEVERNESS;
         let new_use_count = prior_uses + 1;
         match_uses.insert(detected.id.clone(), new_use_count);
 
@@ -207,12 +191,11 @@ pub fn score_turn(
 
     TurnScoreBreakdown {
         total_points,
-        combo_count: combo_eligible_count,
+        combo_count,
         combo_multiplier: rounded_c_mult,
         avg_cleverness,
         stealth_bonus_triggered: any_stealth,
         genuine_logic_penalty: false,
-        time_penalty_ms: 0,
         highest_rarity,
         items,
         judge_quip: verdict.judge_quip.clone(),
@@ -265,58 +248,77 @@ mod tests {
     }
 
     #[test]
-    fn repeated_or_blunt_fallacies_do_not_inflate_combo_multiplier() {
+    fn stringing_appeal_to_authority_and_blunt_ad_hominem_scores_both_with_combo() {
         let mut uses = BTreeMap::new();
         let mut codex = BTreeSet::new();
-        // Turn 1 uses ad_hominem once
-        let t1 = JudgeVerdictInput {
-            fallacies: vec![DetectedFallacyInput {
-                id: "ad_hominem".into(),
-                cleverness: 5,
-                quote: "fool".into(),
-                explanation: "attack".into(),
-            }],
-            genuine_logic_detected: false,
-            judge_quip: "Ouch".into(),
-            opponent_reply: None,
-            opponent_reaction: None,
-        };
-        score_turn(&t1, &mut uses, &mut codex);
-
-        // Turn 2 repeats ad_hominem (already used) + blatant straw_man (cleverness 2) + fresh clever kettle_logic (8)
-        let t2 = JudgeVerdictInput {
+        let verdict = JudgeVerdictInput {
             fallacies: vec![
                 DetectedFallacyInput {
+                    id: "appeal_to_authority".into(),
+                    cleverness: 5,
+                    quote: "my dentist has a framed certificate".into(),
+                    explanation: "irrelevant authority".into(),
+                },
+                DetectedFallacyInput {
                     id: "ad_hominem".into(),
-                    cleverness: 6,
-                    quote: "fool again".into(),
-                    explanation: "repeat attack".into(),
-                },
-                DetectedFallacyInput {
-                    id: "straw_man".into(),
                     cleverness: 2,
-                    quote: "blunt distortion".into(),
-                    explanation: "too blunt for combo".into(),
-                },
-                DetectedFallacyInput {
-                    id: "kettle_logic".into(),
-                    cleverness: 8,
-                    quote: "contradictory excuses".into(),
-                    explanation: "fresh subtle mythic".into(),
+                    quote: "wearing muddy overalls".into(),
+                    explanation: "personal jab".into(),
                 },
             ],
             genuine_logic_detected: false,
-            judge_quip: "Mixed bag!".into(),
+            judge_quip: "Double trouble!".into(),
             opponent_reply: None,
             opponent_reaction: None,
         };
-        let res = score_turn(&t2, &mut uses, &mut codex);
-        // Only kettle_logic is fresh AND cleverness >= 4, so combo_count = 1 (1.0x)
+
+        let res = score_turn(&verdict, &mut uses, &mut codex);
+        assert_eq!(res.items.len(), 2);
+        assert_eq!(res.items[0].id, "appeal_to_authority");
+        assert_eq!(res.items[1].id, "ad_hominem");
+        assert_eq!(res.combo_count, 2);
+        assert!((res.combo_multiplier - 1.35).abs() < 1e-6);
+        assert!(res.items[0].counted_for_combo);
+        assert!(res.items[1].counted_for_combo);
+        assert_eq!(
+            res.total_points,
+            res.items[0].subtotal_points + res.items[1].subtotal_points
+        );
+        assert!(codex.contains("appeal_to_authority"));
+        assert!(codex.contains("ad_hominem"));
+    }
+
+    #[test]
+    fn duplicate_same_id_in_single_turn_does_not_create_combo() {
+        let mut uses = BTreeMap::new();
+        let mut codex = BTreeSet::new();
+        let verdict = JudgeVerdictInput {
+            fallacies: vec![
+                DetectedFallacyInput {
+                    id: "ad_hominem".into(),
+                    cleverness: 2,
+                    quote: "you are goofy".into(),
+                    explanation: "first jab".into(),
+                },
+                DetectedFallacyInput {
+                    id: "ad_hominem".into(),
+                    cleverness: 6,
+                    quote: "terrible haircut".into(),
+                    explanation: "second jab".into(),
+                },
+            ],
+            genuine_logic_detected: false,
+            judge_quip: "Same trick twice!".into(),
+            opponent_reply: None,
+            opponent_reaction: None,
+        };
+
+        let res = score_turn(&verdict, &mut uses, &mut codex);
+        assert_eq!(res.items.len(), 1);
+        assert_eq!(res.items[0].cleverness, 6);
         assert_eq!(res.combo_count, 1);
         assert!((res.combo_multiplier - 1.0).abs() < 1e-6);
         assert!(!res.items[0].counted_for_combo);
-        assert!(!res.items[1].counted_for_combo);
-        assert!(res.items[2].counted_for_combo);
     }
 
     #[test]
@@ -362,7 +364,6 @@ mod tests {
         let res = score_turn(&v, &mut uses, &mut codex);
         assert_eq!(res.total_points, 0);
         assert!(res.genuine_logic_penalty);
-        assert_eq!(res.time_penalty_ms, GENUINE_LOGIC_TIME_PENALTY_MS);
         assert!(codex.is_empty());
     }
 }

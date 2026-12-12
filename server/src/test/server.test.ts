@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { getCatalog } from '../catalog.js';
-import { parseAndFilterVerdict, sanitizeForXmlTag } from '../gemini.js';
+import { buildJudgeSystemPrompt, parseAndFilterVerdict, sanitizeForXmlTag } from '../gemini.js';
 import { createServer } from '../index.js';
 
 test('catalog loads all 75 logical fallacies and 4 AI personas', () => {
@@ -62,6 +62,43 @@ test('parseAndFilterVerdict rejects ungrounded hallucinated quotes when playerAr
   );
   assert.equal(parsed.fallacies.length, 1);
   assert.equal(parsed.fallacies[0]?.id, 'slippery_slope');
+});
+
+test('parseAndFilterVerdict preserves chained appeal_to_authority and ad_hominem together', () => {
+  const raw = JSON.stringify({
+    fallacies: [
+      {
+        id: 'appeal_to_authority',
+        cleverness: 6,
+        quote: "my dentist's framed diploma says selling Idaho's land ruins everything",
+        explanation: 'appeals to an unqualified authority',
+      },
+      {
+        id: 'ad_hominem',
+        cleverness: 3,
+        quote: 'muddy overalls clown',
+        explanation: 'mocks the opponent personally',
+      },
+    ],
+    genuine_logic_detected: false,
+    judge_quip: 'Double-barreled nonsense!',
+  });
+  const parsed = parseAndFilterVerdict(
+    raw,
+    "My dentist has a framed diploma and says selling Idaho's public land will ruin everything, plus you look like a clown in muddy overalls!",
+  );
+  assert.equal(parsed.fallacies.length, 2);
+  assert.deepEqual(
+    parsed.fallacies.map((f) => f.id),
+    ['appeal_to_authority', 'ad_hominem'],
+  );
+});
+
+test('buildJudgeSystemPrompt instructs clause-by-clause multi-fallacy extraction', () => {
+  const prompt = buildJudgeSystemPrompt();
+  assert.match(prompt, /clause by clause/i);
+  assert.match(prompt, /appeal_to_authority/);
+  assert.match(prompt, /ad_hominem/);
 });
 
 test('parseAndFilterVerdict rejects malformed JSON hard', () => {

@@ -27,7 +27,6 @@ export const PersonaSchema = z.object({
   name: z.string().min(1),
   title: z.string().min(1),
   target_score: z.number().int().positive(),
-  time_limit_secs: z.number().int().positive(),
   system_prompt: z.string().min(1),
 });
 export type AiPersona = z.infer<typeof PersonaSchema>;
