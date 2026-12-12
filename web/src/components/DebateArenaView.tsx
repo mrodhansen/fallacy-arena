@@ -23,6 +23,17 @@ interface DebateArenaViewProps {
   onReturnToMenu: () => void;
 }
 
+const UNDISCOVERED_TACTIC_HINTS: readonly [string, ...string[]] = [
+  'Attack your opponent’s taste, character, or motives instead of answering their point.',
+  'Predict a wild chain reaction where agreeing with them ends in total disaster.',
+  'Exaggerate their mild claim into an absurd extreme, then knock that down instead.',
+  'Force a fake all-or-nothing choice between two ridiculous extremes.',
+  'Cite an irrelevant celebrity, ancient tradition, or claim that everyone already agrees with you.',
+  'Pivot dramatically to a sentimental story that ignores the actual question.',
+  'Accuse your opponent of hypocrisy instead of defending your own position.',
+  'Stack two excuses that completely contradict each other and act confident about both.',
+];
+
 function formatClock(ms: number): string {
   const totalSec = Math.ceil(Math.max(0, ms) / 1000);
   const mins = Math.floor(totalSec / 60);
@@ -76,13 +87,29 @@ export function DebateArenaView({
     setHintOffset(0);
   }, [snapshot.round_index]);
 
-  const activeHint = useMemo(() => {
+  const unlockedSet = useMemo(
+    () => new Set(snapshot.progress.unlocked_fallacies),
+    [snapshot.progress.unlocked_fallacies],
+  );
+
+  const activeHint = useMemo<
+    | { status: 'discovered'; fallacy: FallacyEntry; prompt: string }
+    | { status: 'undiscovered'; prompt: string }
+    | null
+  >(() => {
     // Offset 0 prefers the authored contextual hint for this exact Story round!
     if (hintOffset === 0 && snapshot.round_hint_fallacy_id && snapshot.round_hint_prompt) {
       const entry = fallacies.find((f) => f.id === snapshot.round_hint_fallacy_id);
       if (entry) {
+        if (unlockedSet.has(entry.id)) {
+          return {
+            status: 'discovered',
+            fallacy: entry,
+            prompt: snapshot.round_hint_prompt,
+          };
+        }
         return {
-          fallacy: entry,
+          status: 'undiscovered',
           prompt: snapshot.round_hint_prompt,
         };
       }
@@ -94,11 +121,30 @@ export function DebateArenaView({
     const list = pool.length > 0 ? pool : fallacies;
     const picked = list[(snapshot.round_index * 5 + hintOffset * 11) % list.length];
     if (!picked) return null;
+    if (unlockedSet.has(picked.id)) {
+      return {
+        status: 'discovered',
+        fallacy: picked,
+        prompt: picked.subtle_tip,
+      };
+    }
+    const fallbackPrompt =
+      UNDISCOVERED_TACTIC_HINTS[
+        (snapshot.round_index * 3 + hintOffset) % UNDISCOVERED_TACTIC_HINTS.length
+      ] ?? UNDISCOVERED_TACTIC_HINTS[0];
     return {
-      fallacy: picked,
-      prompt: picked.subtle_tip,
+      status: 'undiscovered',
+      prompt: fallbackPrompt,
     };
-  }, [fallacies, snapshot.round_hint_fallacy_id, snapshot.round_hint_prompt, snapshot.history, snapshot.round_index, hintOffset]);
+  }, [
+    fallacies,
+    unlockedSet,
+    snapshot.round_hint_fallacy_id,
+    snapshot.round_hint_prompt,
+    snapshot.history,
+    snapshot.round_index,
+    hintOffset,
+  ]);
 
   const scorePct = Math.min(
     100,
@@ -310,7 +356,9 @@ export function DebateArenaView({
                 <div className="mb-2 rounded border border-paper-400 bg-paper-200 px-3.5 py-2 text-ink-950 shadow-lg">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-bold text-wax-700">
-                      Try {activeHint.fallacy.name} ({activeHint.fallacy.base_points} pts)
+                      {activeHint.status === 'discovered'
+                        ? `Try ${activeHint.fallacy.name} (${activeHint.fallacy.base_points} pts)`
+                        : 'Courtroom Hint · Undiscovered Fallacy'}
                     </span>
                     <div className="flex items-center gap-2 text-xs">
                       <button
@@ -323,16 +371,18 @@ export function DebateArenaView({
                       >
                         Another hint
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          soundManager.playUiTick();
-                          onOpenGrimoire(activeHint.fallacy.id);
-                        }}
-                        className="font-semibold text-ink-800 underline hover:text-wax-700"
-                      >
-                        View in Law Book
-                      </button>
+                      {activeHint.status === 'discovered' && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            soundManager.playUiTick();
+                            onOpenGrimoire(activeHint.fallacy.id);
+                          }}
+                          className="font-semibold text-ink-800 underline hover:text-wax-700"
+                        >
+                          View in Law Book
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => setHintOpen(false)}
