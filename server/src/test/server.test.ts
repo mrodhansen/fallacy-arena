@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
@@ -9,6 +12,14 @@ import {
   sanitizeForXmlTag,
 } from '../gemini.js';
 import { createServer } from '../index.js';
+
+test('Dockerfile.server copies all required catalog JSON files into the image', () => {
+  const testDir = path.dirname(fileURLToPath(import.meta.url));
+  const dockerfile = fs.readFileSync(path.resolve(testDir, '../../../Dockerfile.server'), 'utf-8');
+  assert.ok(dockerfile.includes('data/fallacies.json'));
+  assert.ok(dockerfile.includes('data/freeplay.json'));
+  assert.ok(dockerfile.includes('data/story_opponents.json'));
+});
 
 test('catalog loads all 85 logical fallacies, 6 story opponents, and 4 AI personas', () => {
   const cat = getCatalog();
