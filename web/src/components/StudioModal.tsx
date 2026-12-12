@@ -24,7 +24,7 @@ export function StudioModal({ open, onClose }: StudioModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-velvet-950/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex h-dvh items-center justify-center bg-velvet-950/85 p-2.5 backdrop-blur-sm sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Nano Banana Studio"
@@ -32,24 +32,26 @@ export function StudioModal({ open, onClose }: StudioModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="max-h-screen w-full max-w-3xl overflow-y-auto rounded border-2 border-brass-500 bg-velvet-900 shadow-2xl">
-        <div className="flex items-center justify-between border-b-2 border-mahogany-700 bg-mahogany-950 px-5 py-4">
-          <div>
-            <h2 className="font-pixel text-sm text-brass-300">NANO BANANA CRAFT STUDIO</h2>
-            <p className="mt-1 font-mono text-lg text-parchment-200">
+      <div className="flex max-h-full w-full max-w-3xl flex-col overflow-hidden rounded border-2 border-brass-500 bg-velvet-900 shadow-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b-2 border-mahogany-700 bg-mahogany-950 px-4 py-3 sm:items-center sm:px-5 sm:py-4">
+          <div className="min-w-0 flex-1">
+            <h2 className="font-pixel text-xs text-brass-300 sm:text-sm">
+              NANO BANANA CRAFT STUDIO
+            </h2>
+            <p className="mt-1 font-mono text-base leading-tight text-parchment-200 sm:text-lg">
               Style Key, 2D Normal-Map Lighting, Pixel-Grid Sprites &amp; Painted Sound Effects
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded border border-brass-500 bg-velvet-900 px-3 py-1.5 font-pixel text-xs text-parchment-100 hover:bg-mahogany-800"
+            className="shrink-0 rounded border border-brass-500 bg-velvet-900 px-3 py-1.5 font-pixel text-xs text-parchment-100 hover:bg-mahogany-800"
           >
             CLOSE
           </button>
         </div>
 
-        <div className="space-y-5 p-5">
+        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-4 sm:p-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded border border-mahogany-700 bg-velvet-950 p-3">
               <div className="mb-2 font-pixel text-xs text-brass-400">STAGE ALBEDO (192-COLOR SNAP)</div>

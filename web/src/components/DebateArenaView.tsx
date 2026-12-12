@@ -68,12 +68,12 @@ export function DebateArenaView({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Auto-focus legal stationery textarea whenever it is the player's turn and no overlay is up
+  // Auto-focus legal stationery textarea on desktop only (avoid popping up virtual keyboard / scrolling past question on mobile)
   useEffect(() => {
-    if (snapshot.phase === 'active' && !overlayBlocking && !pauseMenuOpen) {
+    if (isDesktop && snapshot.phase === 'active' && !overlayBlocking && !pauseMenuOpen) {
       textareaRef.current?.focus();
     }
-  }, [snapshot.phase, snapshot.round_index, overlayBlocking, pauseMenuOpen]);
+  }, [isDesktop, snapshot.phase, snapshot.round_index, overlayBlocking, pauseMenuOpen]);
 
   // Reset hint when round advances
   useEffect(() => {
@@ -231,14 +231,14 @@ export function DebateArenaView({
           </div>
 
           {/* Right: Structured Round & Exchange Counter + Quiet Menu */}
-          <div className="order-2 col-span-7 flex items-center justify-end gap-2 sm:order-3 sm:col-span-3">
-            <div className="rounded border border-brass-500/70 bg-velvet-950/90 px-3 py-1.5 text-right shadow-lg">
+          <div className="order-2 col-span-7 flex min-w-0 items-center justify-end gap-2 sm:order-3 sm:col-span-3">
+            <div className="min-w-0 rounded border border-brass-500/70 bg-velvet-950/90 px-2.5 py-1.5 text-right shadow-lg sm:px-3">
               {snapshot.mode === 'story' ? (
                 <>
                   <div className="font-pixel text-xs text-spotlight-300">
                     ROUND {snapshot.round_number}/{snapshot.total_rounds}
                   </div>
-                  <div className="mt-0.5 text-xs text-paper-300">
+                  <div className="mt-0.5 text-xs leading-tight text-paper-300">
                     Exchange {snapshot.exchange_in_round}/{snapshot.exchanges_per_round} ·{' '}
                     {snapshot.round_lead === 'player' ? 'Your Claim' : 'Opponent Point'}
                   </div>
@@ -260,7 +260,7 @@ export function DebateArenaView({
                 setPauseMenuOpen((v) => !v);
               }}
               aria-label="Court menu"
-              className="flex h-11 w-11 items-center justify-center rounded border border-brass-500/70 bg-velvet-950/90 font-pixel text-sm text-paper-100 shadow hover:border-brass-300"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-brass-500/70 bg-velvet-950/90 font-pixel text-sm text-paper-100 shadow hover:border-brass-300"
             >
               ☰
             </button>
@@ -305,7 +305,7 @@ export function DebateArenaView({
           {/* WIDE CHARACTER DIALOGUE WINDOW — ZERO INTERNAL SCROLLBAR */}
           <section
             aria-label="Opponent argument"
-            className="relative rounded-md border-2 border-brass-500/80 bg-velvet-950/95 px-4 py-3 shadow-2xl sm:px-5 sm:py-3.5"
+            className="relative mt-2 rounded-md border-2 border-brass-500/80 bg-velvet-950/95 px-4 py-3 shadow-2xl sm:px-5 sm:py-3.5 lg:mt-0"
           >
             <div className="absolute -top-3.5 left-4 rounded border border-brass-400 bg-mahogany-900 px-3 py-0.5 font-pixel text-xs text-spotlight-300 shadow">
               {snapshot.opponent_name.toUpperCase()}
@@ -321,7 +321,7 @@ export function DebateArenaView({
                 />
               </div>
 
-              <p className="font-sans text-lg font-medium leading-snug text-paper-100 sm:text-xl">
+              <p className="font-sans text-base font-medium leading-snug text-paper-100 sm:text-xl">
                 &ldquo;{snapshot.current_opponent_text}&rdquo;
               </p>
             </div>
@@ -450,15 +450,15 @@ export function DebateArenaView({
               )}
 
               {/* Tactile Desk Controls */}
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+              <div className="mt-2.5 flex flex-col-reverse gap-2 sm:mt-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       soundManager.playUiTick();
                       setHintOpen((v) => !v);
                     }}
-                    className="rounded border border-paper-400/70 bg-velvet-950/90 px-3 py-2 text-xs font-semibold text-paper-100 hover:border-spotlight-300"
+                    className="flex-1 rounded border border-paper-400/70 bg-velvet-950/90 px-3 py-2 text-xs font-semibold text-paper-100 hover:border-spotlight-300 sm:flex-none"
                   >
                     {hintOpen ? 'Hide Hint' : 'Get a Hint'}
                   </button>
@@ -468,7 +468,7 @@ export function DebateArenaView({
                       soundManager.playUiTick();
                       onOpenGrimoire(null);
                     }}
-                    className="rounded border border-paper-400/70 bg-velvet-950/90 px-3 py-2 text-xs font-semibold text-spotlight-300 hover:border-spotlight-300"
+                    className="flex-1 rounded border border-paper-400/70 bg-velvet-950/90 px-3 py-2 text-xs font-semibold text-spotlight-300 hover:border-spotlight-300 sm:flex-none"
                   >
                     Law Book ({snapshot.progress.unlocked_fallacies.length}/{fallacies.length})
                   </button>
@@ -479,7 +479,7 @@ export function DebateArenaView({
                     <button
                       type="button"
                       onClick={onCancelSubmission}
-                      className="rounded border border-paper-300 bg-velvet-950/90 px-3 py-2 text-xs font-semibold text-paper-200 hover:border-wax-400"
+                      className="rounded border border-paper-300 bg-velvet-950/90 px-3 py-2.5 text-xs font-semibold text-paper-200 hover:border-wax-400 sm:py-2"
                     >
                       Cancel
                     </button>
@@ -489,7 +489,7 @@ export function DebateArenaView({
                     type="button"
                     disabled={isJudging || isEnded || draft.trim().length < 3}
                     onClick={onSubmitArgument}
-                    className="rounded border-2 border-brass-300 bg-wax-500 px-6 py-2.5 font-pixel text-xs text-paper-100 shadow-xl transition hover:-translate-y-0.5 hover:bg-wax-400 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
+                    className="w-full rounded border-2 border-brass-300 bg-wax-500 px-6 py-2.5 font-pixel text-xs text-paper-100 shadow-xl transition hover:-translate-y-0.5 hover:bg-wax-400 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
                   >
                     {isJudging
                       ? 'JUDGING…'
@@ -507,7 +507,7 @@ export function DebateArenaView({
       {/* Compact Pause / Utility Dropdown Menu */}
       {pauseMenuOpen && (
         <div
-          className="fixed inset-0 z-40 flex items-start justify-end bg-velvet-950/60 p-4 pt-16"
+          className="fixed inset-0 z-40 flex h-dvh items-start justify-end overflow-y-auto bg-velvet-950/60 p-4 pt-16"
           onClick={() => setPauseMenuOpen(false)}
         >
           <div

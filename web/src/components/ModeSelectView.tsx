@@ -105,7 +105,7 @@ export function ModeSelectView({
     : 0;
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col overflow-x-clip bg-velvet-950 text-paper-100">
+    <div className="relative isolate flex min-h-dvh flex-col overflow-x-clip bg-velvet-950 text-paper-100">
       {/* Full-bleed live courtroom backdrop with Nano Banana theater curtains */}
       <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden">
         <div className="relative h-full w-full max-w-7xl">
@@ -125,16 +125,16 @@ export function ModeSelectView({
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-between px-4 py-4 sm:px-6 sm:py-5">
+      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-between px-3.5 py-3 sm:px-6 sm:py-5">
         {/* Quiet top-right brass utility icons */}
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:justify-end sm:gap-2">
           <button
             type="button"
             onClick={() => {
               soundManager.playUiTick();
               onOpenGrimoire();
             }}
-            className="rounded border border-brass-500/70 bg-velvet-950/85 px-3 py-1.5 text-xs font-semibold text-spotlight-300 shadow hover:border-brass-300 hover:bg-mahogany-950"
+            className="rounded border border-brass-500/70 bg-velvet-950/85 px-2.5 py-1.5 text-xs font-semibold text-spotlight-300 shadow hover:border-brass-300 hover:bg-mahogany-950 sm:px-3"
           >
             Law Book · {unlockedCount}/{totalFallacies}
           </button>
@@ -144,31 +144,31 @@ export function ModeSelectView({
               soundManager.playUiTick();
               onOpenStudio();
             }}
-            className="rounded border border-velvet-700 bg-velvet-950/85 px-3 py-1.5 text-xs font-semibold text-paper-200 hover:border-brass-400"
+            className="rounded border border-velvet-700 bg-velvet-950/85 px-2.5 py-1.5 text-xs font-semibold text-paper-200 hover:border-brass-400 sm:px-3"
           >
             Art &amp; Audio
           </button>
           <button
             type="button"
             onClick={onToggleMute}
-            className="rounded border border-velvet-700 bg-velvet-950/85 px-3 py-1.5 text-xs font-semibold text-paper-200 hover:border-brass-400"
+            className="rounded border border-velvet-700 bg-velvet-950/85 px-2.5 py-1.5 text-xs font-semibold text-paper-200 hover:border-brass-400 sm:px-3"
           >
             {muted ? 'Sound Off' : 'Sound On'}
           </button>
         </div>
 
         {/* Center Hanging Logo & Mode Switch */}
-        <div className="flex flex-col items-center text-center">
+        <div className="mt-2 flex flex-col items-center text-center sm:mt-0">
           <img
             src={assetUrl('ui/logo_fallacy_arena.png')}
             alt="FALLACY ARENA"
-            className="h-24 w-auto pixelated drop-shadow-2xl sm:h-28"
+            className="h-20 w-auto pixelated drop-shadow-2xl sm:h-28"
           />
-          <p className="mt-1.5 font-serif text-base italic text-paper-200 sm:text-lg">
+          <p className="mt-1 font-serif text-sm italic text-paper-200 sm:mt-1.5 sm:text-lg">
             Win debates by making spectacularly bad arguments.
           </p>
 
-          <div className="mt-4 inline-flex rounded border border-brass-500/80 bg-velvet-950/90 p-1 shadow-lg">
+          <div className="mt-3 inline-flex rounded border border-brass-500/80 bg-velvet-950/90 p-1 shadow-lg sm:mt-4">
             <button
               type="button"
               onClick={() => {
@@ -202,32 +202,32 @@ export function ModeSelectView({
 
         {/* Centerpiece: Spotlighted Challenger + Clean Case Summary */}
         {modeTab === 'story' && selectedOpponent ? (
-          <div className="my-5 grid items-center gap-6 md:grid-cols-12">
+          <div className="my-3 grid items-center gap-4 sm:my-5 sm:gap-6 md:grid-cols-12">
             <div className="flex flex-col items-center justify-center md:col-span-5">
               <div className="relative">
                 <CharacterPortrait
                   spriteId={selectedOpponent.id}
                   pose="argue"
                   alt={selectedOpponent.name}
-                  sizeClass="h-44 w-44 sm:h-52 sm:w-52 drop-shadow-2xl"
+                  sizeClass="h-32 w-32 sm:h-52 sm:w-52 drop-shadow-2xl"
                 />
                 {defeatedSet.has(selectedOpponent.id) && (
                   <img
                     src={assetUrl('ui/wax_seal.png')}
                     alt="Defeated"
-                    className="absolute -right-2 bottom-2 h-14 w-14 rotate-12 pixelated drop-shadow-lg"
+                    className="absolute -right-2 bottom-2 h-12 w-12 rotate-12 pixelated drop-shadow-lg sm:h-14 sm:w-14"
                   />
                 )}
               </div>
             </div>
 
-            <div className="rounded-lg border border-brass-500/40 bg-velvet-950/80 p-5 backdrop-blur-xs md:col-span-7 sm:p-6">
+            <div className="rounded-lg border border-brass-500/40 bg-velvet-950/80 p-4 backdrop-blur-xs sm:p-6 md:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-pixel text-xs text-wax-400">
                   CASE 0{selectedOpponent.tier}
                 </span>
                 <span className="text-xs text-paper-300">·</span>
-                <span className="text-sm text-paper-300">{selectedOpponent.venue}</span>
+                <span className="text-xs text-paper-300 sm:text-sm">{selectedOpponent.venue}</span>
                 {defeatedSet.has(selectedOpponent.id) && (
                   <span className="ml-auto rounded bg-wax-500/25 px-2 py-0.5 font-pixel text-xs text-spotlight-300">
                     DEFEATED
@@ -235,21 +235,21 @@ export function ModeSelectView({
                 )}
               </div>
 
-              <h2 className="mt-1 font-serif text-3xl font-bold text-paper-100">
+              <h2 className="mt-1 font-serif text-2xl font-bold text-paper-100 sm:text-3xl">
                 {selectedOpponent.name}
               </h2>
 
-              <p className="mt-3 font-serif text-xl font-semibold text-spotlight-300">
+              <p className="mt-2 font-serif text-lg font-semibold text-spotlight-300 sm:mt-3 sm:text-xl">
                 &ldquo;{selectedOpponent.question}&rdquo;
               </p>
 
-              <p className="mt-2 text-sm text-paper-200">
+              <p className="mt-2 text-xs text-paper-200 sm:text-sm">
                 <span className="font-semibold text-paper-100">Your side: </span>
                 {selectedOpponent.player_position}
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-velvet-700 pt-4">
-                <div className="font-mono text-2xl text-paper-200">
+              <div className="mt-3.5 flex flex-col gap-3 border-t border-velvet-700 pt-3.5 sm:mt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:pt-4">
+                <div className="font-mono text-xl leading-tight text-paper-200 sm:text-2xl">
                   Goal: {selectedOpponent.target_score.toLocaleString()} pts ·{' '}
                   {selectedOpponent.rounds.length} Rounds ({selectedOpponent.exchanges_per_round}x
                   back-and-forth)
@@ -262,7 +262,7 @@ export function ModeSelectView({
                     soundManager.playUiTick();
                     onRequestStartStory(selectedOpponent);
                   }}
-                  className="rounded border-2 border-brass-300 bg-wax-500 px-6 py-3 font-pixel text-xs text-paper-100 shadow-xl transition hover:-translate-y-0.5 hover:bg-wax-400 active:translate-y-0"
+                  className="w-full rounded border-2 border-brass-300 bg-wax-500 px-6 py-3 font-pixel text-xs text-paper-100 shadow-xl transition hover:-translate-y-0.5 hover:bg-wax-400 active:translate-y-0 sm:w-auto"
                 >
                   ENTER COURT
                 </button>
@@ -271,18 +271,18 @@ export function ModeSelectView({
           </div>
         ) : (
           /* Free Play Setup in the same un-cluttered theatrical stage composition */
-          <div className="my-5 grid items-center gap-6 md:grid-cols-12">
+          <div className="my-3 grid items-center gap-4 sm:my-5 sm:gap-6 md:grid-cols-12">
             <div className="flex flex-col items-center justify-center md:col-span-5">
               <CharacterPortrait
                 spriteId="oracle"
                 pose="argue"
                 alt="The Dialectic Automaton"
-                sizeClass="h-44 w-44 sm:h-52 sm:w-52 drop-shadow-2xl"
+                sizeClass="h-32 w-32 sm:h-52 sm:w-52 drop-shadow-2xl"
               />
               <span className="mt-1 font-pixel text-xs text-logic-400">LIVE GEMINI AI</span>
             </div>
 
-            <div className="space-y-4 rounded-lg border border-brass-500/40 bg-velvet-950/85 p-5 backdrop-blur-xs md:col-span-7 sm:p-6">
+            <div className="space-y-4 rounded-lg border border-brass-500/40 bg-velvet-950/85 p-4 backdrop-blur-xs sm:p-6 md:col-span-7">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-spotlight-300">
                   1. Opponent Personality
@@ -312,7 +312,7 @@ export function ModeSelectView({
               </div>
 
               <div>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-spotlight-300">
                     2. Debate Question
                   </span>

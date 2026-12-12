@@ -121,6 +121,14 @@ export function App() {
       studioOpen,
   );
 
+  // Reset scroll position to the top when entering a match or returning to the main menu on mobile
+  const currentPhase = snapshot?.phase;
+  useEffect(() => {
+    if (currentPhase === 'active' || currentPhase === 'menu') {
+      window.scrollTo(0, 0);
+    }
+  }, [currentPhase]);
+
   // Boot WASM module + stage albedo + stage normal map + player sprite + persisted progress
   useEffect(() => {
     let cancelled = false;
@@ -536,7 +544,7 @@ export function App() {
 
   if (bootError) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-velvet-950 p-6">
+      <div className="flex min-h-dvh items-center justify-center bg-velvet-950 p-6">
         <div className="max-w-md rounded border-2 border-wax-400 bg-paper-100 p-6 text-center text-ink-950">
           <h1 className="font-pixel text-sm text-wax-500">ENGINE BOOT FAILED</h1>
           <p className="mt-3 text-sm text-ink-800">{bootError}</p>
@@ -554,7 +562,7 @@ export function App() {
 
   if (!boot || !snapshot) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-velvet-950 p-6">
+      <div className="flex min-h-dvh items-center justify-center bg-velvet-950 p-6">
         <div className="text-center">
           <img
             src={assetUrl('ui/logo_fallacy_arena.png')}
@@ -570,7 +578,7 @@ export function App() {
   }
 
   return (
-    <main className="min-h-screen bg-velvet-950 text-paper-100">
+    <main className="min-h-dvh bg-velvet-950 text-paper-100">
       {snapshot.phase === 'menu' ? (
         <ModeSelectView
           wasm={boot.wasm}

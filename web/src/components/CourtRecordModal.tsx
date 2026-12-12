@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { TranscriptTurn } from '../schemas';
 import { RARITY_BADGE_CLASS, RARITY_LABEL } from '../rarityStyles';
 
@@ -18,25 +18,30 @@ export function CourtRecordModal({
   onClose,
 }: CourtRecordModalProps) {
   const [expandedTurn, setExpandedTurn] = useState<number | null>(null);
+  const historyRef = useRef(history);
+  historyRef.current = history;
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
-    setExpandedTurn(history[history.length - 1]?.turn_index ?? null);
+    const current = historyRef.current;
+    setExpandedTurn(current[current.length - 1]?.turn_index ?? null);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, history, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-velvet-950/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex h-dvh items-center justify-center bg-velvet-950/85 p-2.5 backdrop-blur-sm sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Court Stenographer Record"
@@ -44,22 +49,24 @@ export function CourtRecordModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-screen w-full max-w-2xl flex-col rounded border-2 border-paper-400 bg-paper-100 text-ink-950 shadow-2xl">
-        <div className="flex items-center justify-between border-b-2 border-paper-300 bg-paper-200 px-5 py-4">
-          <div>
+      <div className="flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded border-2 border-paper-400 bg-paper-100 text-ink-950 shadow-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b-2 border-paper-300 bg-paper-200 px-4 py-3 sm:items-center sm:px-5 sm:py-4">
+          <div className="min-w-0 flex-1">
             <div className="font-pixel text-xs text-wax-700">COURT STENOGRAPHER&apos;S RECORD</div>
-            <h2 className="mt-1 font-serif text-lg font-bold text-ink-950">{question}</h2>
+            <h2 className="mt-1 font-serif text-base font-bold leading-snug text-ink-950 sm:text-lg">
+              {question}
+            </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded border border-paper-400 bg-paper-100 px-3 py-1.5 font-pixel text-xs text-ink-950 hover:bg-paper-300"
+            className="shrink-0 rounded border border-paper-400 bg-paper-100 px-3 py-1.5 font-pixel text-xs text-ink-950 hover:bg-paper-300"
           >
             CLOSE
           </button>
         </div>
 
-        <div className="flex-1 space-y-4 overflow-y-auto p-5">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3.5 sm:space-y-4 sm:p-5">
           {history.length === 0 ? (
             <p className="py-8 text-center text-sm text-ink-600">
               No arguments have been entered into the record yet.
@@ -70,9 +77,9 @@ export function CourtRecordModal({
               return (
                 <div
                   key={turn.turn_index}
-                  className="rounded border border-paper-300 bg-paper-200/60 p-4"
+                  className="rounded border border-paper-300 bg-paper-200/60 p-3.5 sm:p-4"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-pixel text-xs text-ink-800">TURN {turn.turn_index}</span>
                     <button
                       type="button"
