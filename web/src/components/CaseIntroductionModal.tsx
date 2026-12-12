@@ -124,7 +124,7 @@ export function CaseIntroductionModal({
               rewards logical fallacies and penalizes sensible logic!
             </p>
             <p className="mt-1.5 text-xs italic text-logic-200">
-              Example: &ldquo;Only someone who hates joy would say that!&rdquo; — Ad Hominem
+              Example: &ldquo;Only someone who hates joy would say that!&rdquo;
             </p>
           </div>
         )}
