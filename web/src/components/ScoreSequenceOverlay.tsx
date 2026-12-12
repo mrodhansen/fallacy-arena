@@ -86,7 +86,8 @@ export function ScoreSequenceOverlay({
             <div className="font-pixel text-base text-paper-200">TOO REASONABLE • +0</div>
             <p className="mt-2 text-sm text-paper-200">&ldquo;{breakdown.judge_quip}&rdquo;</p>
             <p className="mt-1.5 text-xs text-spotlight-300">
-              Try attacking their motives or inventing an absurd consequence.
+              Bold setup! On their pushback, retreat to a safe motte, shift the goalposts, or chain
+              two fallacies.
             </p>
           </div>
         ) : (

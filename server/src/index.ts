@@ -7,6 +7,7 @@ import {
   UpstreamError,
   generateFreePlayOpening,
   generateFreePlayReply,
+  generateStoryReply,
   judgePlayerArgument,
 } from './gemini.js';
 
@@ -103,6 +104,19 @@ async function readJsonBody(req: http.IncomingMessage): Promise<unknown> {
   });
 }
 
+const StoryContextSchema = z
+  .object({
+    opponent_id: z.string().trim().min(1).max(40),
+    round_number: z.number().int().min(1).max(20),
+    total_rounds: z.number().int().min(1).max(20),
+    exchange_in_round: z.number().int().min(1).max(10),
+    exchanges_per_round: z.number().int().min(1).max(10),
+    round_lead: z.enum(['opponent', 'player']),
+    round_stance: z.string().trim().min(1).max(160),
+    needs_ai_reply: z.boolean(),
+  })
+  .strict();
+
 const JudgeRequestSchema = z
   .object({
     mode: z.enum(['story', 'freeplay']),
@@ -110,6 +124,7 @@ const JudgeRequestSchema = z
     opponent_argument: z.string().trim().min(1).max(1200),
     player_argument: z.string().trim().min(3).max(1200),
     persona_id: z.string().trim().min(1).max(40).optional(),
+    story_context: StoryContextSchema.optional(),
     history: z
       .array(
         z
@@ -119,7 +134,7 @@ const JudgeRequestSchema = z
           })
           .strict(),
       )
-      .max(12)
+      .max(24)
       .optional(),
   })
   .strict();
@@ -197,12 +212,20 @@ export function createServer(): http.Server {
           return;
         }
       }
+      if (data.mode === 'story' && data.story_context) {
+        if (!catalog.storyOpponentsById.has(data.story_context.opponent_id)) {
+          sendJson(res, 400, { error: 'Story Mode requires a valid opponent_id.' });
+          return;
+        }
+      }
 
       try {
+        const history = data.history ?? [];
         const judgePromise = judgePlayerArgument({
           topic: data.topic,
           opponentArgument: data.opponent_argument,
           playerArgument: data.player_argument,
+          history,
         });
 
         const replyPromise =
@@ -210,11 +233,24 @@ export function createServer(): http.Server {
             ? generateFreePlayReply({
                 personaId: data.persona_id,
                 topic: data.topic,
-                history: data.history ?? [],
+                history,
                 latestOpponent: data.opponent_argument,
                 latestPlayer: data.player_argument,
               })
-            : Promise.resolve<{ reaction: string; reply: string } | null>(null);
+            : data.mode === 'story' && data.story_context?.needs_ai_reply
+              ? generateStoryReply({
+                  opponentId: data.story_context.opponent_id,
+                  roundNumber: data.story_context.round_number,
+                  totalRounds: data.story_context.total_rounds,
+                  exchangeInRound: data.story_context.exchange_in_round,
+                  exchangesPerRound: data.story_context.exchanges_per_round,
+                  roundLead: data.story_context.round_lead,
+                  roundStance: data.story_context.round_stance,
+                  history,
+                  latestOpponent: data.opponent_argument,
+                  latestPlayer: data.player_argument,
+                })
+              : Promise.resolve<{ reaction: string; reply: string } | null>(null);
 
         const [verdict, opponentTurn] = await Promise.all([judgePromise, replyPromise]);
         sendJson(res, 200, {

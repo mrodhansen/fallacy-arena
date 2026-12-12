@@ -249,7 +249,9 @@ export function ModeSelectView({
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-velvet-700 pt-4">
                 <div className="font-mono text-2xl text-paper-200">
-                  Goal: {selectedOpponent.target_score.toLocaleString()} pts
+                  Goal: {selectedOpponent.target_score.toLocaleString()} pts ·{' '}
+                  {selectedOpponent.rounds.length} Rounds ({selectedOpponent.exchanges_per_round}x
+                  back-and-forth)
                   {selectedBest > 0 ? ` · Best ${selectedBest.toLocaleString()}` : ''}
                 </div>
 

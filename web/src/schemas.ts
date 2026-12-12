@@ -20,8 +20,12 @@ export const FallacyEntrySchema = z.object({
 });
 export type FallacyEntry = z.infer<typeof FallacyEntrySchema>;
 
+export const RoundLeadSchema = z.enum(['opponent', 'player']);
+export type RoundLead = z.infer<typeof RoundLeadSchema>;
+
 export const StoryRoundSchema = z.object({
   round: z.number().int(),
+  lead: RoundLeadSchema,
   stance: z.string(),
   spiel: z.string(),
   hint_fallacy_id: z.string(),
@@ -35,14 +39,17 @@ export const StoryOpponentSchema = z.object({
   title: z.string(),
   venue: z.string(),
   target_score: z.number().int(),
+  exchanges_per_round: z.number().int(),
   topic: z.string(),
   question: z.string(),
   opponent_position: z.string(),
   player_position: z.string(),
   bio: z.string(),
   intro_line: z.string(),
+  ai_system_prompt: z.string(),
   rounds: z.array(StoryRoundSchema),
   victory_line: z.string(),
+  defeat_line: z.string(),
   visual_prompt_notes: z.string(),
 });
 export type StoryOpponent = z.infer<typeof StoryOpponentSchema>;
@@ -129,7 +136,7 @@ export type ProgressSnapshot = z.infer<typeof ProgressSnapshotSchema>;
 
 export const MatchStateSnapshotSchema = z.object({
   mode: z.enum(['story', 'free_play']),
-  phase: z.enum(['menu', 'active', 'judging', 'victory']),
+  phase: z.enum(['menu', 'active', 'judging', 'victory', 'defeat']),
   opponent_id: z.string(),
   opponent_name: z.string(),
   opponent_title: z.string(),
@@ -140,6 +147,12 @@ export const MatchStateSnapshotSchema = z.object({
   opponent_position: z.string(),
   player_position: z.string(),
   round_index: z.number().int(),
+  round_number: z.number().int(),
+  total_rounds: z.number().int(),
+  exchange_in_round: z.number().int(),
+  exchanges_per_round: z.number().int(),
+  round_lead: RoundLeadSchema,
+  round_stance: z.string(),
   round_hint_fallacy_id: z.string().nullable(),
   round_hint_prompt: z.string().nullable(),
   persona_id: z.string().nullable(),

@@ -62,9 +62,17 @@ pub struct FallacyEntry {
     pub judge_quip: String,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RoundLead {
+    Opponent,
+    Player,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StoryRound {
     pub round: u32,
+    pub lead: RoundLead,
     pub stance: String,
     pub spiel: String,
     pub hint_fallacy_id: String,
@@ -94,14 +102,17 @@ pub struct StoryOpponent {
     pub title: String,
     pub venue: String,
     pub target_score: u32,
+    pub exchanges_per_round: u32,
     pub topic: String,
     pub question: String,
     pub opponent_position: String,
     pub player_position: String,
     pub bio: String,
     pub intro_line: String,
+    pub ai_system_prompt: String,
     pub rounds: Vec<StoryRound>,
     pub victory_line: String,
+    pub defeat_line: String,
     pub visual_prompt_notes: String,
     pub reactions: OpponentReactions,
 }

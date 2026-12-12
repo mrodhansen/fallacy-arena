@@ -16,9 +16,9 @@ describe('Grimoire redaction and filtering', () => {
     const emptyUnlocked = new Set<string>();
     const projected = projectGrimoireItems(FALLACIES, emptyUnlocked);
 
-    expect(projected).toHaveLength(75);
+    expect(projected).toHaveLength(85);
     expect(formatSlotNumber(projected[0]!.slotNumber)).toBe('01');
-    expect(formatSlotNumber(projected[74]!.slotNumber)).toBe('75');
+    expect(formatSlotNumber(projected[84]!.slotNumber)).toBe('85');
 
     for (const item of projected) {
       expect(item.status).toBe('undiscovered');
@@ -103,11 +103,11 @@ describe('Grimoire redaction and filtering', () => {
       unlockedOnly: false,
     });
 
-    expect(allItems).toHaveLength(75);
+    expect(allItems).toHaveLength(85);
     const discovered = allItems.filter((item) => item.status === 'discovered');
     const undiscovered = allItems.filter((item) => item.status === 'undiscovered');
     expect(discovered).toHaveLength(2);
-    expect(undiscovered).toHaveLength(73);
+    expect(undiscovered).toHaveLength(83);
 
     for (const item of undiscovered) {
       expect('entry' in item).toBe(false);

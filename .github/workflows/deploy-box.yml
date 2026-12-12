@@ -114,7 +114,7 @@ jobs:
         run: |
           rsync -az -e ssh Dockerfile.server "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy/Dockerfile.server"
           rsync -az -e ssh server/package.json server/package-lock.json "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy/server/"
-          rsync -az -e ssh data/fallacies.json data/freeplay.json "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy/data/"
+          rsync -az -e ssh data/fallacies.json data/freeplay.json data/story_opponents.json "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy/data/"
           docker save box-fallacy:latest | gzip -1 | ssh "${BOX_USER}@${BOX_HOST}" "gunzip | docker load"
           ssh "${BOX_USER}@${BOX_HOST}" "set -euo pipefail
             cd /opt/box
@@ -144,7 +144,7 @@ jobs:
           for i in $(seq 1 30); do
             if curl -sS -D "$hdr" -o "$body" --max-time 15 https://fallacy.mrodhansen.com/api/health \
               && grep -qi '^content-type:[[:space:]]*application/json' "$hdr" \
-              && jq -e '.ok == true and .fallacies_count == 75 and .has_api_key == true' "$body"; then
+              && jq -e '.ok == true and .fallacies_count == 85 and .has_api_key == true' "$body"; then
               exit 0
             fi
             sleep 2

@@ -2,16 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { getCatalog } from '../catalog.js';
-import { buildJudgeSystemPrompt, parseAndFilterVerdict, sanitizeForXmlTag } from '../gemini.js';
+import {
+  buildJudgeSystemPrompt,
+  buildJudgeUserPrompt,
+  parseAndFilterVerdict,
+  sanitizeForXmlTag,
+} from '../gemini.js';
 import { createServer } from '../index.js';
 
-test('catalog loads all 75 logical fallacies and 4 AI personas', () => {
+test('catalog loads all 85 logical fallacies, 6 story opponents, and 4 AI personas', () => {
   const cat = getCatalog();
-  assert.equal(cat.fallacies.length, 75);
+  assert.equal(cat.fallacies.length, 85);
   assert.equal(cat.personasById.size, 4);
+  assert.equal(cat.storyOpponentsById.size, 6);
   assert.ok(cat.fallacyIdSet.has('kettle_logic'));
   assert.ok(cat.fallacyIdSet.has('motte_and_bailey'));
+  assert.ok(cat.fallacyIdSet.has('gish_gallop'));
+  assert.ok(cat.fallacyIdSet.has('sealioning'));
   assert.ok(cat.fallacyIdSet.has('ad_hominem'));
+  assert.ok(cat.storyOpponentsById.has('barnaby'));
+  assert.ok(cat.storyOpponentsById.has('aristotle_ix'));
 });
 
 test('sanitizeForXmlTag neutralizes tag breakouts', () => {
@@ -94,11 +104,27 @@ test('parseAndFilterVerdict preserves chained appeal_to_authority and ad_hominem
   );
 });
 
-test('buildJudgeSystemPrompt instructs clause-by-clause multi-fallacy extraction', () => {
+test('buildJudgeSystemPrompt and buildJudgeUserPrompt support multi-turn motte-and-bailey judging', () => {
   const prompt = buildJudgeSystemPrompt();
   assert.match(prompt, /clause by clause/i);
   assert.match(prompt, /appeal_to_authority/);
   assert.match(prompt, /ad_hominem/);
+  assert.match(prompt, /<prior_turns>/);
+  assert.match(prompt, /motte_and_bailey/);
+
+  const userPrompt = buildJudgeUserPrompt({
+    topic: 'Should Idaho sell off all its public land?',
+    opponentArgument: 'Selling vacant scrubland does not outlaw hiking!',
+    playerArgument: 'All I am saying is families deserve nice places to hike on weekends!',
+    history: [
+      {
+        opponent: 'Sell all public land in Idaho!',
+        player: 'Selling even one acre will destroy all nature and outlaw hiking forever!',
+      },
+    ],
+  });
+  assert.match(userPrompt, /<prior_turns>/);
+  assert.match(userPrompt, /destroy all nature/);
 });
 
 test('parseAndFilterVerdict rejects malformed JSON hard', () => {
@@ -116,7 +142,29 @@ test('HTTP endpoints validate health, unknown fields, and 16 KB body limit', asy
     assert.equal(healthRes.status, 200);
     const healthJson = (await healthRes.json()) as { ok: boolean; fallacies_count: number };
     assert.equal(healthJson.ok, true);
-    assert.equal(healthJson.fallacies_count, 75);
+    assert.equal(healthJson.fallacies_count, 85);
+
+    const badStoryOpponent = await fetch(`${base}/api/judge`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: 'story',
+        topic: 'Idaho public land',
+        opponent_argument: 'Sell all public land.',
+        player_argument: 'You are wrong!',
+        story_context: {
+          opponent_id: 'unknown_boss',
+          round_number: 1,
+          total_rounds: 4,
+          exchange_in_round: 1,
+          exchanges_per_round: 2,
+          round_lead: 'opponent',
+          round_stance: 'Point 1',
+          needs_ai_reply: true,
+        },
+      }),
+    });
+    assert.equal(badStoryOpponent.status, 400);
 
     const badExtra = await fetch(`${base}/api/judge`, {
       method: 'POST',
