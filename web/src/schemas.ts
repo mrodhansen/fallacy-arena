@@ -3,6 +3,9 @@ import { z } from 'zod';
 export const RaritySchema = z.enum(['common', 'uncommon', 'rare', 'arcane', 'mythic']);
 export type Rarity = z.infer<typeof RaritySchema>;
 
+export const SpritePoseSchema = z.enum(['idle', 'argue', 'react', 'fainted']);
+export type SpritePose = z.infer<typeof SpritePoseSchema>;
+
 export const FallacyEntrySchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -21,6 +24,8 @@ export const StoryRoundSchema = z.object({
   round: z.number().int(),
   stance: z.string(),
   spiel: z.string(),
+  hint_fallacy_id: z.string(),
+  hint_prompt: z.string(),
 });
 
 export const StoryOpponentSchema = z.object({
@@ -32,6 +37,9 @@ export const StoryOpponentSchema = z.object({
   target_score: z.number().int(),
   time_limit_secs: z.number().int(),
   topic: z.string(),
+  question: z.string(),
+  opponent_position: z.string(),
+  player_position: z.string(),
   bio: z.string(),
   intro_line: z.string(),
   rounds: z.array(StoryRoundSchema),
@@ -129,15 +137,23 @@ export const MatchStateSnapshotSchema = z.object({
   opponent_sprite_id: z.string(),
   venue: z.string(),
   topic: z.string(),
-  persona_id: z.string().nullable(),
+  question: z.string(),
+  opponent_position: z.string(),
+  player_position: z.string(),
   round_index: z.number().int(),
+  round_hint_fallacy_id: z.string().nullable(),
+  round_hint_prompt: z.string().nullable(),
+  persona_id: z.string().nullable(),
   score: z.number().int(),
   target_score: z.number().int(),
   remaining_ms: z.number().int(),
   total_ms: z.number().int(),
   timer_paused: z.boolean(),
+  ui_paused: z.boolean(),
   active_speaker: z.enum(['opponent', 'player', 'judge']),
+  opponent_pose: SpritePoseSchema,
   current_opponent_text: z.string(),
+  opponent_reaction: z.string().nullable(),
   current_crowd_bark: z.string(),
   last_breakdown: TurnScoreBreakdownSchema.nullable(),
   history: z.array(TranscriptTurnSchema),
@@ -158,12 +174,17 @@ export const JudgeApiResponseSchema = z.object({
   genuine_logic_detected: z.boolean(),
   judge_quip: z.string(),
   opponent_reply: z.string().nullable(),
+  opponent_reaction: z.string().nullable().optional(),
 });
 export type JudgeApiResponse = z.infer<typeof JudgeApiResponseSchema>;
 
 export const FreePlayOpenResponseSchema = z.object({
+  question: z.string().min(1),
+  opponent_position: z.string().min(1),
+  player_position: z.string().min(1),
   opening_spiel: z.string().min(1),
 });
+export type FreePlayOpenResponse = z.infer<typeof FreePlayOpenResponseSchema>;
 
 export function parseJsonBoundary<T>(rawJson: string, schema: z.ZodType<T>): T {
   const parsed: unknown = JSON.parse(rawJson);

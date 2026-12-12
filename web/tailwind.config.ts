@@ -31,6 +31,27 @@ const config: Config = {
           200: '#eddcb8',
           300: '#cbb58b',
         },
+        ink: {
+          950: '#211720',
+          800: '#39252a',
+          600: '#694539',
+        },
+        paper: {
+          100: '#fff2d2',
+          200: '#f3dead',
+          300: '#d9b77d',
+          400: '#b68b50',
+        },
+        wax: {
+          400: '#e45748',
+          500: '#b83236',
+          700: '#761f2b',
+        },
+        spotlight: {
+          100: '#fff1b8',
+          300: '#f6cc76',
+          500: '#de9141',
+        },
         logic: {
           400: '#3bf2ff',
           200: '#d6ffff',
@@ -51,10 +72,27 @@ const config: Config = {
       fontFamily: {
         pixel: ['"Press Start 2P"', 'ui-monospace', 'monospace'],
         mono: ['"VT323"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Lora"', 'Georgia', 'serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       maxHeight: {
-        stage: '38dvh',
+        stage: '44dvh',
+        arena: '50dvh',
+      },
+      keyframes: {
+        stampPop: {
+          '0%': { transform: 'scale(1.65) rotate(-6deg)', opacity: '0' },
+          '65%': { transform: 'scale(0.95) rotate(-2deg)', opacity: '1' },
+          '100%': { transform: 'scale(1) rotate(-2deg)', opacity: '1' },
+        },
+        bannerDrop: {
+          '0%': { transform: 'translateY(-14px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+      },
+      animation: {
+        'stamp-pop': 'stampPop 220ms cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards',
+        'banner-drop': 'bannerDrop 240ms ease-out forwards',
       },
     },
   },

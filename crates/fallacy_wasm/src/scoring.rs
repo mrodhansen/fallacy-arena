@@ -21,6 +21,8 @@ pub struct JudgeVerdictInput {
     pub genuine_logic_detected: bool,
     pub judge_quip: String,
     pub opponent_reply: Option<String>,
+    #[serde(default)]
+    pub opponent_reaction: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -249,6 +251,7 @@ mod tests {
             genuine_logic_detected: false,
             judge_quip: "Delicious nonsense!".into(),
             opponent_reply: None,
+            opponent_reaction: None,
         };
 
         let res = score_turn(&verdict, &mut uses, &mut codex);
@@ -276,6 +279,7 @@ mod tests {
             genuine_logic_detected: false,
             judge_quip: "Ouch".into(),
             opponent_reply: None,
+            opponent_reaction: None,
         };
         score_turn(&t1, &mut uses, &mut codex);
 
@@ -304,6 +308,7 @@ mod tests {
             genuine_logic_detected: false,
             judge_quip: "Mixed bag!".into(),
             opponent_reply: None,
+            opponent_reaction: None,
         };
         let res = score_turn(&t2, &mut uses, &mut codex);
         // Only kettle_logic is fresh AND cleverness >= 4, so combo_count = 1 (1.0x)
@@ -328,6 +333,7 @@ mod tests {
             genuine_logic_detected: false,
             judge_quip: "Ouch".into(),
             opponent_reply: None,
+            opponent_reaction: None,
         };
         let t1 = score_turn(&v, &mut uses, &mut codex).total_points;
         let t2 = score_turn(&v, &mut uses, &mut codex).total_points;
@@ -351,6 +357,7 @@ mod tests {
             genuine_logic_detected: true,
             judge_quip: "Booo, actual logic!".into(),
             opponent_reply: None,
+            opponent_reaction: None,
         };
         let res = score_turn(&v, &mut uses, &mut codex);
         assert_eq!(res.total_points, 0);

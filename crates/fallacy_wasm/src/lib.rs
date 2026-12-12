@@ -103,14 +103,28 @@ impl FallacyArenaWasm {
     pub fn start_freeplay_match(
         &mut self,
         persona_id: &str,
-        topic_title: &str,
+        question: &str,
+        opponent_position: &str,
+        player_position: &str,
         opening_spiel: &str,
     ) -> Result<String, JsValue> {
         self.engine
-            .start_freeplay_match(persona_id, topic_title, opening_spiel)
+            .start_freeplay_match(
+                persona_id,
+                question,
+                opponent_position,
+                player_position,
+                opening_spiel,
+            )
             .map_err(|e| JsValue::from_str(&e))?;
         self.renderer.trigger_gavel_slam(false);
         Ok(self.get_state_json())
+    }
+
+    #[wasm_bindgen]
+    pub fn set_ui_paused(&mut self, paused: bool) -> String {
+        self.engine.set_ui_paused(paused);
+        self.get_state_json()
     }
 
     #[wasm_bindgen]

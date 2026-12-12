@@ -62,15 +62,23 @@ pub struct MatchStateSnapshot {
     pub opponent_sprite_id: String,
     pub venue: String,
     pub topic: String,
-    pub persona_id: Option<String>,
+    pub question: String,
+    pub opponent_position: String,
+    pub player_position: String,
     pub round_index: u32,
+    pub round_hint_fallacy_id: Option<String>,
+    pub round_hint_prompt: Option<String>,
+    pub persona_id: Option<String>,
     pub score: u32,
     pub target_score: u32,
     pub remaining_ms: u64,
     pub total_ms: u64,
     pub timer_paused: bool,
+    pub ui_paused: bool,
     pub active_speaker: ActiveSpeaker,
+    pub opponent_pose: SpritePose,
     pub current_opponent_text: String,
+    pub opponent_reaction: Option<String>,
     pub current_crowd_bark: String,
     pub last_breakdown: Option<TurnScoreBreakdown>,
     pub history: Vec<TranscriptTurn>,
@@ -87,17 +95,24 @@ pub struct GameEngine {
     pub opponent_sprite_id: String,
     pub venue: String,
     pub topic: String,
+    pub question: String,
+    pub opponent_position: String,
+    pub player_position: String,
+    pub round_hint_fallacy_id: Option<String>,
+    pub round_hint_prompt: Option<String>,
     pub persona_id: Option<String>,
     pub round_index: u32,
     pub score: u32,
     pub target_score: u32,
     pub remaining_ms: u64,
     pub total_ms: u64,
+    pub ui_paused: bool,
     pub active_speaker: ActiveSpeaker,
     pub player_pose: SpritePose,
     pub opponent_pose: SpritePose,
     pub pose_timer_ms: u64,
     pub current_opponent_text: String,
+    pub opponent_reaction: Option<String>,
     pub current_crowd_bark: String,
     pub last_breakdown: Option<TurnScoreBreakdown>,
     pub history: Vec<TranscriptTurn>,
@@ -125,17 +140,24 @@ impl GameEngine {
             opponent_sprite_id: "barnaby".into(),
             venue: "Grand Tribunal Hall".into(),
             topic: String::new(),
+            question: String::new(),
+            opponent_position: String::new(),
+            player_position: String::new(),
+            round_hint_fallacy_id: None,
+            round_hint_prompt: None,
             persona_id: None,
             round_index: 0,
             score: 0,
             target_score: 750,
             remaining_ms: 120_000,
             total_ms: 120_000,
+            ui_paused: false,
             active_speaker: ActiveSpeaker::Opponent,
             player_pose: SpritePose::Idle,
             opponent_pose: SpritePose::Idle,
             pose_timer_ms: 0,
             current_opponent_text: String::new(),
+            opponent_reaction: None,
             current_crowd_bark: String::new(),
             last_breakdown: None,
             history: Vec::new(),
@@ -158,22 +180,30 @@ impl GameEngine {
         self.opponent_sprite_id = opp.id.clone();
         self.venue = opp.venue.clone();
         self.topic = opp.topic.clone();
+        self.question = opp.question.clone();
+        self.opponent_position = opp.opponent_position.clone();
+        self.player_position = opp.player_position.clone();
         self.persona_id = None;
         self.round_index = 0;
         self.score = 0;
         self.target_score = opp.target_score;
         self.total_ms = (opp.time_limit_secs as u64) * 1000;
         self.remaining_ms = self.total_ms;
+        self.ui_paused = false;
         self.active_speaker = ActiveSpeaker::Opponent;
         self.player_pose = SpritePose::Idle;
         self.opponent_pose = SpritePose::Argue;
         self.pose_timer_ms = 2200;
-        let opening_spiel = opp
-            .rounds
-            .first()
-            .map(|r| r.spiel.clone())
-            .unwrap_or_else(|| opp.intro_line.clone());
-        self.current_opponent_text = opening_spiel;
+        if let Some(first_round) = opp.rounds.first() {
+            self.current_opponent_text = first_round.spiel.clone();
+            self.round_hint_fallacy_id = Some(first_round.hint_fallacy_id.clone());
+            self.round_hint_prompt = Some(first_round.hint_prompt.clone());
+        } else {
+            self.current_opponent_text = opp.intro_line.clone();
+            self.round_hint_fallacy_id = None;
+            self.round_hint_prompt = None;
+        }
+        self.opponent_reaction = None;
         self.current_crowd_bark = opp.intro_line.clone();
         self.last_breakdown = None;
         self.history.clear();
@@ -186,15 +216,17 @@ impl GameEngine {
     pub fn start_freeplay_match(
         &mut self,
         persona_id: &str,
-        topic_title: &str,
+        question: &str,
+        opponent_position: &str,
+        player_position: &str,
         opening_spiel: &str,
     ) -> Result<(), String> {
         let persona = find_persona(persona_id)
             .ok_or_else(|| format!("Unknown freeplay persona: {persona_id}"))?;
-        let trimmed_topic = topic_title.trim();
+        let trimmed_q = question.trim();
         let trimmed_spiel = opening_spiel.trim();
-        if trimmed_topic.is_empty() || trimmed_spiel.is_empty() {
-            return Err("Topic and opening spiel must be non-empty".into());
+        if trimmed_q.is_empty() || trimmed_spiel.is_empty() {
+            return Err("Question and opening spiel must be non-empty".into());
         }
         self.mode = GameMode::FreePlay;
         self.phase = MatchPhase::Active;
@@ -203,18 +235,33 @@ impl GameEngine {
         self.opponent_title = persona.title.clone();
         self.opponent_sprite_id = "oracle".into();
         self.venue = "Dialectic Automaton Chamber".into();
-        self.topic = trimmed_topic.to_string();
+        self.topic = trimmed_q.to_string();
+        self.question = trimmed_q.to_string();
+        self.opponent_position = if opponent_position.trim().is_empty() {
+            "Argues the opposing thesis.".into()
+        } else {
+            opponent_position.trim().to_string()
+        };
+        self.player_position = if player_position.trim().is_empty() {
+            "Take the opposite side with shameless fallacies.".into()
+        } else {
+            player_position.trim().to_string()
+        };
+        self.round_hint_fallacy_id = None;
+        self.round_hint_prompt = None;
         self.persona_id = Some(persona.id.clone());
         self.round_index = 0;
         self.score = 0;
         self.target_score = persona.target_score;
         self.total_ms = (persona.time_limit_secs as u64) * 1000;
         self.remaining_ms = self.total_ms;
+        self.ui_paused = false;
         self.active_speaker = ActiveSpeaker::Opponent;
         self.player_pose = SpritePose::Idle;
         self.opponent_pose = SpritePose::Argue;
         self.pose_timer_ms = 2200;
         self.current_opponent_text = trimmed_spiel.to_string();
+        self.opponent_reaction = None;
         self.current_crowd_bark = "FREE PLAY! BAIT THE AI WITH FALLACIES!".into();
         self.last_breakdown = None;
         self.history.clear();
@@ -222,6 +269,10 @@ impl GameEngine {
         self.low_time_warned = false;
         self.pending_sfx.push("gavel_slam".into());
         Ok(())
+    }
+
+    pub fn set_ui_paused(&mut self, paused: bool) {
+        self.ui_paused = paused;
     }
 
     pub fn begin_judging(&mut self) -> Result<(), String> {
@@ -245,6 +296,8 @@ impl GameEngine {
 
     pub fn return_to_menu(&mut self) {
         self.phase = MatchPhase::Menu;
+        self.ui_paused = false;
+        self.opponent_reaction = None;
         self.player_pose = SpritePose::Idle;
         self.opponent_pose = SpritePose::Idle;
     }
@@ -258,8 +311,8 @@ impl GameEngine {
             }
         }
 
-        // Timer ONLY ticks during Active phase; never during Judging, Menu, Victory, or Defeat.
-        if self.phase != MatchPhase::Active {
+        // Timer ONLY ticks during Active phase when not paused by UI overlays (case intro, verdict stamps, grimoire, pause menu).
+        if self.phase != MatchPhase::Active || self.ui_paused {
             return;
         }
 
@@ -307,7 +360,7 @@ impl GameEngine {
 
         if breakdown.genuine_logic_penalty {
             self.remaining_ms = self.remaining_ms.saturating_sub(breakdown.time_penalty_ms);
-            self.player_pose = SpritePose::Fainted; // Player shocked
+            self.player_pose = SpritePose::Fainted;
             self.opponent_pose = SpritePose::Argue;
             self.pose_timer_ms = 2400;
             self.active_speaker = ActiveSpeaker::Judge;
@@ -326,11 +379,11 @@ impl GameEngine {
             self.current_crowd_bark = "NO FALLACY DETECTED! TRY HARDER!".into();
         } else {
             self.player_pose = if breakdown.stealth_bonus_triggered {
-                SpritePose::React // Smug
+                SpritePose::React
             } else {
                 SpritePose::Argue
             };
-            self.opponent_pose = SpritePose::React; // Shocked!
+            self.opponent_pose = SpritePose::React;
             self.pose_timer_ms = 2600;
             self.active_speaker = ActiveSpeaker::Player;
 
@@ -359,47 +412,58 @@ impl GameEngine {
             }
         }
 
-        // Check Victory / Defeat thresholds (Victory takes precedence if score crossed before timer hit 0)
         if self.score >= self.target_score {
+            self.opponent_reaction = None;
             self.enter_victory();
         } else if self.remaining_ms == 0 {
+            self.opponent_reaction = None;
             self.enter_defeat();
         } else {
             self.phase = MatchPhase::Active;
-            self.current_opponent_text = self.next_opponent_line(&breakdown, verdict.opponent_reply);
+            self.advance_opponent_turn(&breakdown, verdict.opponent_reply, verdict.opponent_reaction);
         }
 
         Ok(breakdown)
     }
 
-    fn next_opponent_line(
+    fn advance_opponent_turn(
         &mut self,
         breakdown: &TurnScoreBreakdown,
         llm_reply: Option<String>,
-    ) -> String {
-        if let Some(reply) = llm_reply {
-            let trimmed = reply.trim();
-            if !trimmed.is_empty() {
-                return trimmed.to_string();
+        llm_reaction: Option<String>,
+    ) {
+        if self.mode == GameMode::FreePlay {
+            self.opponent_reaction = llm_reaction
+                .map(|r| r.trim().to_string())
+                .filter(|r| !r.is_empty());
+            self.current_opponent_text = llm_reply
+                .map(|r| r.trim().to_string())
+                .filter(|r| !r.is_empty())
+                .unwrap_or_else(|| {
+                    "Wait a second—that doesn't follow at all! Answer my actual point!".into()
+                });
+            return;
+        }
+
+        if let Some(opp) = find_opponent(&self.opponent_id) {
+            let reaction = self.pick_story_reaction(opp, breakdown);
+            self.opponent_reaction = if reaction.is_empty() {
+                None
+            } else {
+                Some(reaction)
+            };
+            if let Some(next_round) = opp
+                .rounds
+                .get((self.round_index as usize) % opp.rounds.len().max(1))
+            {
+                self.current_opponent_text = next_round.spiel.clone();
+                self.round_hint_fallacy_id = Some(next_round.hint_fallacy_id.clone());
+                self.round_hint_prompt = Some(next_round.hint_prompt.clone());
+                return;
             }
         }
-        if self.mode == GameMode::Story {
-            if let Some(opp) = find_opponent(&self.opponent_id) {
-                let reaction = self.pick_story_reaction(opp, breakdown);
-                let next_round = opp
-                    .rounds
-                    .get((self.round_index as usize) % opp.rounds.len().max(1))
-                    .map(|r| r.spiel.as_str())
-                    .unwrap_or("");
-                if !reaction.is_empty() && !next_round.is_empty() {
-                    return format!("{reaction} {next_round}");
-                }
-                if !next_round.is_empty() {
-                    return next_round.to_string();
-                }
-            }
-        }
-        "Wait a second—that doesn't even follow! Answer my actual point!".to_string()
+        self.current_opponent_text =
+            "Wait a second—that doesn't even follow! Answer my actual point!".into();
     }
 
     fn pick_story_reaction(
@@ -412,7 +476,7 @@ impl GameEngine {
             self.bark_counter += 1;
             return opp.reactions.on_genuine_logic[idx].clone();
         }
-        if breakdown.combo_count >= 3 && !opp.reactions.on_combo.is_empty() {
+        if breakdown.combo_count >= 2 && !opp.reactions.on_combo.is_empty() {
             let idx = self.bark_counter % opp.reactions.on_combo.len();
             self.bark_counter += 1;
             return opp.reactions.on_combo[idx].clone();
@@ -437,8 +501,9 @@ impl GameEngine {
 
     fn enter_victory(&mut self) {
         self.phase = MatchPhase::Victory;
-        self.player_pose = SpritePose::React; // Smug victory
-        self.opponent_pose = SpritePose::Fainted; // Defeated!
+        self.ui_paused = false;
+        self.player_pose = SpritePose::React;
+        self.opponent_pose = SpritePose::Fainted;
         self.pose_timer_ms = 0;
         self.active_speaker = ActiveSpeaker::Player;
         self.pending_sfx.push("victory_chime".into());
@@ -471,6 +536,7 @@ impl GameEngine {
 
     fn enter_defeat(&mut self) {
         self.phase = MatchPhase::Defeat;
+        self.ui_paused = false;
         self.player_pose = SpritePose::Fainted;
         self.opponent_pose = SpritePose::Argue;
         self.pose_timer_ms = 0;
@@ -515,15 +581,23 @@ impl GameEngine {
             opponent_sprite_id: self.opponent_sprite_id.clone(),
             venue: self.venue.clone(),
             topic: self.topic.clone(),
-            persona_id: self.persona_id.clone(),
+            question: self.question.clone(),
+            opponent_position: self.opponent_position.clone(),
+            player_position: self.player_position.clone(),
             round_index: self.round_index,
+            round_hint_fallacy_id: self.round_hint_fallacy_id.clone(),
+            round_hint_prompt: self.round_hint_prompt.clone(),
+            persona_id: self.persona_id.clone(),
             score: self.score,
             target_score: self.target_score,
             remaining_ms: self.remaining_ms,
             total_ms: self.total_ms,
-            timer_paused: self.phase != MatchPhase::Active,
+            timer_paused: self.phase != MatchPhase::Active || self.ui_paused,
+            ui_paused: self.ui_paused,
             active_speaker: self.active_speaker,
+            opponent_pose: self.opponent_pose,
             current_opponent_text: self.current_opponent_text.clone(),
+            opponent_reaction: self.opponent_reaction.clone(),
             current_crowd_bark: self.current_crowd_bark.clone(),
             last_breakdown: self.last_breakdown.clone(),
             history: self.history.clone(),
@@ -539,35 +613,43 @@ mod tests {
     use crate::scoring::DetectedFallacyInput;
 
     #[test]
-    fn timer_pauses_during_judging_and_victory_unlocks_boss() {
+    fn timer_pauses_during_judging_and_ui_pause_and_separates_reaction() {
         let mut engine = GameEngine::new();
-        engine.start_story_match("barnaby").unwrap();
+        engine.start_story_match("brenda").unwrap();
+        assert_eq!(engine.question, "Should lawns be allowed above 2.4 inches?");
         let initial_ms = engine.remaining_ms;
+
+        engine.set_ui_paused(true);
+        engine.tick(10_000);
+        assert_eq!(engine.remaining_ms, initial_ms);
+
+        engine.set_ui_paused(false);
         engine.tick(1000);
         assert_eq!(engine.remaining_ms, initial_ms - 1000);
 
         engine.begin_judging().unwrap();
-        engine.tick(30_000); // Must NOT tick down while waiting on judge API!
+        engine.tick(30_000);
         assert_eq!(engine.remaining_ms, initial_ms - 1000);
 
         let verdict = JudgeVerdictInput {
-            fallacies: vec![
-                DetectedFallacyInput {
-                    id: "kettle_logic".into(),
-                    cleverness: 8,
-                    quote: "contradictory claims".into(),
-                    explanation: "kettle logic".into(),
-                },
-            ],
+            fallacies: vec![DetectedFallacyInput {
+                id: "ad_hominem".into(),
+                cleverness: 5,
+                quote: "obsessed with calipers".into(),
+                explanation: "personal attack".into(),
+            }],
             genuine_logic_detected: false,
-            judge_quip: "Masterful nonsense!".into(),
+            judge_quip: "Petty!".into(),
             opponent_reply: None,
+            opponent_reaction: None,
         };
-        let bd = engine.apply_verdict("I never made soup and it was dry!", verdict).unwrap();
-        assert!(bd.total_points >= 750);
-        assert_eq!(engine.phase, MatchPhase::Victory);
-        assert!(engine.progress.defeated_opponents.contains("barnaby"));
-        assert!(engine.progress.unlocked_fallacies.contains("kettle_logic"));
+        engine.apply_verdict("You are obsessed with calipers!", verdict).unwrap();
+        // Reaction MUST be separate from round 2 spiel!
+        assert!(engine.opponent_reaction.is_some());
+        assert!(engine.current_opponent_text.contains("raccoons"));
+        assert!(!engine
+            .current_opponent_text
+            .contains(engine.opponent_reaction.as_deref().unwrap_or("NONE")));
     }
 
     #[test]

@@ -5,7 +5,7 @@ export interface DecodedRgba {
 }
 
 const decodedCache = new Map<string, Promise<DecodedRgba>>();
-const portraitCache = new Map<string, Promise<string>>();
+const bustFrameCache = new Map<string, Promise<string[]>>();
 
 function loadHtmlImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -43,26 +43,34 @@ export function loadImageRgba(url: string): Promise<DecodedRgba> {
   return p;
 }
 
-export function loadPortraitDataUrl(spriteId: string): Promise<string> {
-  const cached = portraitCache.get(spriteId);
+/**
+ * Extract all 4 chest-up bust portrait frames (idle, argue, react/shocked, defeated)
+ * from /ui/portraits/<spriteId>.png as crisp data URLs.
+ */
+export function loadBustPortraitFrames(spriteId: string): Promise<string[]> {
+  const cached = bustFrameCache.get(spriteId);
   if (cached) return cached;
 
   const p = (async () => {
-    const img = await loadHtmlImage(`/sprites/${spriteId}.png`);
+    const img = await loadHtmlImage(`/ui/portraits/${spriteId}.png`);
     const frameW = Math.floor(img.naturalWidth / 4);
     const frameH = img.naturalHeight;
-    const canvas = document.createElement('canvas');
-    canvas.width = frameW;
-    canvas.height = frameH;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      throw new Error('2D canvas context unavailable for portrait extraction');
+    const urls: string[] = [];
+    for (let i = 0; i < 4; i += 1) {
+      const canvas = document.createElement('canvas');
+      canvas.width = frameW;
+      canvas.height = frameH;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        throw new Error('2D canvas context unavailable for portrait extraction');
+      }
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(img, i * frameW, 0, frameW, frameH, 0, 0, frameW, frameH);
+      urls.push(canvas.toDataURL('image/png'));
     }
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(img, 0, 0, frameW, frameH, 0, 0, frameW, frameH);
-    return canvas.toDataURL('image/png');
+    return urls;
   })();
 
-  portraitCache.set(spriteId, p);
+  bustFrameCache.set(spriteId, p);
   return p;
 }

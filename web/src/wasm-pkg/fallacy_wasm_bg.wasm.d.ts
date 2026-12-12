@@ -15,9 +15,10 @@ export const fallacyarenawasm_load_character_strip: (a: number, b: number, c: nu
 export const fallacyarenawasm_load_stage_assets: (a: number, b: number, c: number, d: number, e: number) => [number, number];
 export const fallacyarenawasm_new: () => number;
 export const fallacyarenawasm_return_to_menu: (a: number) => [number, number];
+export const fallacyarenawasm_set_ui_paused: (a: number, b: number) => [number, number];
 export const fallacyarenawasm_stage_height: (a: number) => number;
 export const fallacyarenawasm_stage_width: (a: number) => number;
-export const fallacyarenawasm_start_freeplay_match: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
+export const fallacyarenawasm_start_freeplay_match: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
 export const fallacyarenawasm_start_story_match: (a: number, b: number, c: number) => [number, number, number, number];
 export const fallacyarenawasm_tick_and_render: (a: number, b: number, c: any) => [number, number];
 export const fallacyarenawasm_trigger_gavel_slam: (a: number) => void;

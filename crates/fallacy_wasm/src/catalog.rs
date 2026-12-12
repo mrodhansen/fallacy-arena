@@ -67,6 +67,8 @@ pub struct StoryRound {
     pub round: u32,
     pub stance: String,
     pub spiel: String,
+    pub hint_fallacy_id: String,
+    pub hint_prompt: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -94,6 +96,9 @@ pub struct StoryOpponent {
     pub target_score: u32,
     pub time_limit_secs: u32,
     pub topic: String,
+    pub question: String,
+    pub opponent_position: String,
+    pub player_position: String,
     pub bio: String,
     pub intro_line: String,
     pub rounds: Vec<StoryRound>,

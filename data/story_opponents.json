@@ -8,23 +8,31 @@
     "rounds": [
       {
         "round": 1,
-        "spiel": "Look in the cauldron, genius: carrots, onions, herbs, and a splash of water\u2014that's just a salad that fell in a creek! You tavern elites only boil your lettuce so you can charge three coppers for a puddle. If it's got plants in a bowl, it's a salad, plain and simple!",
-        "stance": "Soup Is Just Drowned Salad"
+        "stance": "Soup Is Just Drowned Salad",
+        "spiel": "Carrots, onions, herbs, water. That's a salad that fell in a creek! Explain why I'm paying three coppers for it.",
+        "hint_fallacy_id": "ad_hominem",
+        "hint_prompt": "Question Barnaby's taste or motives: \"Only someone who has never mastered a bowl would say...\""
       },
       {
         "round": 2,
-        "spiel": "And don't get me started on spoons, the biggest racket since the blacksmith started selling horseshoes in sets of four! A fork stabs like an honest farmer and a knife slices like a lumberjack, while a spoon just scoops and sneaks around like a tax collector. Real villagers tip the whole wooden bowl straight into their beards!",
-        "stance": "Spoons Are Tiny Dishonest Shovels"
+        "stance": "Spoons Are Tiny Dishonest Shovels",
+        "spiel": "An honest farmer drinks straight from the bowl. A spoon is just a tiny shovel invented to sell you more metal!",
+        "hint_fallacy_id": "appeal_to_tradition",
+        "hint_prompt": "Cite ancient custom: \"Civilized people have used spoons for ten thousand years, so...\""
       },
       {
         "round": 3,
-        "spiel": "My cousin Jeb bought a soup spoon last winter and two weeks later his goat ate his whole roof, which is all the proof any sane man needs! First they trick you into buying a spoon for stew, then they sell you a tiny fork for peas, and before you know it nobody remembers how to raise a barn with their bare hands. Open your eyes\u2014the silversmiths are turning us all into soft-palmed broth sippers!",
-        "stance": "Big Silverware Controls The Tavern"
+        "stance": "Big Silverware Controls The Tavern",
+        "spiel": "My cousin bought a soup spoon. Two weeks later, his goat ate the roof. Coincidence? That's what Big Silverware wants you to think.",
+        "hint_fallacy_id": "straw_man",
+        "hint_prompt": "Exaggerate his point wildly: \"So you want to ban all silverware and make us eat with our elbows?\""
       },
       {
         "round": 4,
-        "spiel": "Either you admit soup is cowardly wet salad right now, or you're officially siding with the Spoon Guild against every honest villager in this county! Every barn-raiser in the tavern backs me up, mostly because I'm holding the heaviest barstool. Go ahead and try to out-talk pure, unwashed common sense!",
-        "stance": "Choose Dry Crunch Or Tyranny"
+        "stance": "Choose Dry Crunch Or Tyranny",
+        "spiel": "Either you admit soup is wet salad, or you're working for the Spoon Guild. Which is it, city slicker?",
+        "hint_fallacy_id": "slippery_slope",
+        "hint_prompt": "Predict culinary doom: \"If we call soup salad today, tomorrow the ocean is a smoothie and...\""
       }
     ],
     "target_score": 750,
@@ -39,62 +47,65 @@
       "by_fallacy": [
         {
           "fallacy_id": "ad_hominem",
-          "rebuttal": "Aw shucks, my crooked teeth and sawdust-filled pockets got nothin' to do with wet salad! Still kinda hurts my feelin's though... wait, what was I sayin' about spoons?"
+          "rebuttal": "Aw shucks, my crooked teeth and sawdust-filled pockets got nothin'!"
         },
         {
           "fallacy_id": "straw_man",
-          "rebuttal": "Wait a second, did I say I hate all liquids and want to outlaw rain?! Now I gotta defend myself against rainclouds when I just wanted to talk about soggy lettuce!"
+          "rebuttal": "Wait a second, did I say I hate all liquids and want to outlaw rain?!"
         },
         {
           "fallacy_id": "slippery_slope",
-          "rebuttal": "Gosh almighty, if I throw away my soup spoon my whole barn's gonna collapse and the cows will unionize?! I didn't know silverware was load-bearin'!"
+          "rebuttal": "Gosh almighty, if I throw away my soup spoon my!"
         },
         {
           "fallacy_id": "bandwagon",
-          "rebuttal": "Wait, everybody in the tri-county area loves spoons?! Aw geez, I hate bein' the odd turnip out\u2014maybe I oughta buy a whole drawer of 'em just to fit in."
+          "rebuttal": "Wait, everybody in the tri-county area loves spoons?!"
         },
         {
           "fallacy_id": "false_dilemma",
-          "rebuttal": "Hold on, I either gotta love spoons or live in the woods like a feral raccoon?! Shoot, I don't even know how to wash a raccoon, you got me cornered!"
+          "rebuttal": "Hold on, I either gotta love spoons or live in!"
         },
         {
           "fallacy_id": "no_true_scotsman",
-          "rebuttal": "Oh, no true barn-raiser would ever call stew a wet salad? Well dang, I raised six barns last summer, guess I gotta hand back my hammer and rethink my whole life!"
+          "rebuttal": "Oh, no true barn-raiser would ever call stew a wet salad?"
         },
         {
           "fallacy_id": "tu_quoque",
-          "rebuttal": "Hey, I only used a wooden spoon to scratch my back that one time, it ain't the same! Wait... does that mean I am a big fat spoon-hypocrite?!"
+          "rebuttal": "Hey, I only used a wooden spoon to scratch my!"
         },
         {
           "fallacy_id": "motte_and_bailey",
-          "rebuttal": "A second ago you were hollerin' that spoons are magic wands, and now you're just sayin' they're handy for hot liquid, which sounds plumb reasonable! Wait, how'd I lose ground?!"
+          "rebuttal": "A second ago you were hollerin' that spoons are magic!"
         },
         {
           "fallacy_id": "kettle_logic",
-          "rebuttal": "Wait\u2014soup ain't salad, AND even if it is, spoons make it dry, AND you never even heard of soup?! Ow, my thinkin' bone just threw a horseshoe!"
+          "rebuttal": "Wait\u2014soup ain't salad, AND even if it is, spoons make!"
         },
         {
           "fallacy_id": "post_hoc",
-          "rebuttal": "Whoa, you switched to a silver spoon right before your turnips doubled in size?! Shoot, maybe Big Silverware really does control the harvest!"
+          "rebuttal": "Whoa, you switched to a silver spoon right before your!"
         }
       ],
       "on_combo": [
-        "Whoa, slow down! You're throwin' crooked talk at me faster than hail on a tin roof and my brain only got one mule pullin' the plow!",
-        "Mercy! That's three, four, maybe seven kinds of slippery nonsense all stacked up like a wobbly hay bale\u2014I'm fixin' to faint!",
-        "Stop, stop, my ears are smokin'! You hit me with so much sideways logic I forgot whether I'm mad at spoons, salads, or my own boots!"
+        "Whoa there\u2014my head's spinning like a windmill!",
+        "Hold on, that's three kinds of nonsense at once!",
+        "Wait a second\u2014you're talking circles around my turnips!"
       ],
       "on_genuine_logic": [
-        "Huh... wait a minute, that actually made plain sense! Hold on, nobody's supposed to make sense in here, now my head feels all weirdly quiet.",
-        "Oh, phew\u2014a real, honest-to-goodness reasonable point! I don't know why I'm so relieved... wait, does that mean I'm supposed to agree with you or hit back?",
-        "Well I'll be dipped in gravy, that was straight-up sensible talk! Hang on, that didn't hurt my brain at all\u2014did you do that on purpose or did your mouth slip?"
+        "Hey, that actually made sense! Boring!",
+        "Real logic? Even I can beat a straight answer!",
+        "That sounded way too reasonable for this tavern!"
       ],
       "on_stealth_hit": [
-        "Huh, well shoot, that sounded real polite and smart\u2014wait a minute, why do I suddenly feel like I just traded my best cow for a soup ladle?!",
-        "I nodded along to every single word of that... hold on, why is the crowd laughin' and why am I holdin' a spoon?!",
-        "Golly, that went down smoother than warm buttermilk, except now my whole argument's missin' its floorboards and I didn't even hear you sawin'!"
+        "Wait... that sounded smart! Did you just trick me?",
+        "Hold my mug\u2014something sneaky just slipped past me!",
+        "Darn it, why did I almost nod along to that?!"
       ],
       "opponent_id": "barnaby"
-    }
+    },
+    "question": "Is soup just wet salad?",
+    "opponent_position": "Soup is drowned salad and spoons are a scam.",
+    "player_position": "Defend soup and the humble spoon."
   },
   {
     "bio": "Armed with a laser-calibrated steel ruler and a laminated binder of bylaws, Brenda patrols Maplewood Estates at dawn hunting rogue blades of grass. She once fined a squirrel for loitering in an unapproved shade of gray.",
@@ -105,23 +116,31 @@
     "rounds": [
       {
         "round": 1,
-        "spiel": "Section 14-B of the Covenant clearly states turf height shall not exceed 2.4 inches, and I personally paid twelve dollars for this stainless-steel caliper. Either you respect the millimeter or you're openly siding with dandelions and chaos. Honestly, anyone questioning the bylaws probably leaves their trash cans out past 6:01 PM too.",
-        "stance": "The Ruler Never Lies"
+        "stance": "The Ruler Never Lies",
+        "spiel": "My calipers don't lie. Your grass is 2.5 inches tall. That's a tenth of an inch between this neighborhood and barbarism.",
+        "hint_fallacy_id": "ad_hominem",
+        "hint_prompt": "Attack Brenda's obsession: \"Only someone with way too much free time and a ruler fetish...\""
       },
       {
         "round": 2,
-        "spiel": "Today you let one rogue blade hit 2.5 inches, tomorrow your neighbor parks a boat on the lawn, and by Friday roving bands of raccoons are running an unlicensed casino in the cul-de-sac. Every single decent homeowner on Sycamore Court signed my petition\u2014well, four of them, plus my husband Gerald, who knows better than to disagree. If you don't stop the tall grass now, our property values will plummet straight into the earth's core!",
-        "stance": "First Grass, Then Anarchy"
+        "stance": "First Grass, Then Anarchy",
+        "spiel": "Allow one extra inch of grass today, and by Friday raccoons will be running an illegal casino in your driveway!",
+        "hint_fallacy_id": "slippery_slope",
+        "hint_prompt": "Out-escalate her panic: \"If you force us to trim today, tomorrow you'll pave over the sun...\""
       },
       {
         "round": 3,
-        "spiel": "You know what happened right before the Roman Empire collapsed? Nobody edged their walkways, and the Visigoths strolled right through the overgrown clover! My grandfather mowed his yard in pressed khaki slacks twice a week for fifty years, and not once did civilization crumble on his block.",
-        "stance": "History Punishes Shaggy Lawns"
+        "stance": "History Punishes Shaggy Lawns",
+        "spiel": "Rome fell. Do you know how many Roman lawn inspectors survived? Exactly. Learn from history.",
+        "hint_fallacy_id": "bandwagon",
+        "hint_prompt": "Claim universal support: \"Everyone on Oak Street secretly loves wild dandelions, so...\""
       },
       {
         "round": 4,
-        "spiel": "I have spent nineteen glorious years patrolling this cul-de-sac in sensible orthopedic sneakers, and I refuse to watch my life's work swallowed by a jungle! Think of the poor delivery drivers trying to navigate past unapproved beige mailboxes and knee-high fescue. Submit to the 2.4-inch standard right now, or admit you want Maplewood Estates turned into a lawless wasteland!",
-        "stance": "Trim Or Face Doom"
+        "stance": "Trim Or Face Doom",
+        "spiel": "Everyone on Sycamore Court supports my petition. Well, four people and my husband Gerald. That's practically unanimous.",
+        "hint_fallacy_id": "no_true_scotsman",
+        "hint_prompt": "Redefine neighborliness: \"No true neighbor would ever measure another person's clover!\""
       }
     ],
     "target_score": 1300,
@@ -136,62 +155,65 @@
       "by_fallacy": [
         {
           "fallacy_id": "ad_hominem",
-          "rebuttal": "Calling me a beige-cardigan tyrant with too much free time does not magically trim your fescue! My clipboard and I have feelings, even if your overgrown jungle does not!"
+          "rebuttal": "Calling me a beige-cardigan tyrant with too much free time!"
         },
         {
           "fallacy_id": "straw_man",
-          "rebuttal": "I never said I want to pave the whole cul-de-sac in green Astroturf\u2014I said 2.4 inches, not zero! Stop twisting my sacred bylaws into some concrete dystopia!"
+          "rebuttal": "I never said I want to pave the whole cul-de-sac!"
         },
         {
           "fallacy_id": "slippery_slope",
-          "rebuttal": "Hey, catastrophizing about the fall of Western civilization is MY bit! You can't just out-doom me until we're both screaming about feral warlords in the cul-de-sac!"
+          "rebuttal": "Hey, catastrophizing about the fall of Western civilization is MY bit!"
         },
         {
           "fallacy_id": "bandwagon",
-          "rebuttal": "I don't care if forty-seven homeowners signed a petition for 'No-Mow May'\u2014if everyone jumped into a pit of dandelions, would I have to waive their fines too?! Wait, forty-seven?!"
+          "rebuttal": "I don't care if forty-seven homeowners signed a petition for!"
         },
         {
           "fallacy_id": "false_dilemma",
-          "rebuttal": "Why are my only choices either letting your yard become a tick-infested savanna or personally executing every butterfly in the county?! Stop trapping me inside two horrible boxes!"
+          "rebuttal": "Why are my only choices either letting your yard become!"
         },
         {
           "fallacy_id": "no_true_scotsman",
-          "rebuttal": "Oh, so no 'real' neighbor would fuss over a quarter-inch of rogue crabgrass?! Excuse me, I have been HOA President for eleven years\u2014you cannot revoke my neighbor card!"
+          "rebuttal": "Oh, so no 'real' neighbor would fuss over a quarter-inch!"
         },
         {
           "fallacy_id": "tu_quoque",
-          "rebuttal": "That one dandelion behind my hydrangeas is a controlled botanical specimen, not a violation! Pointing at my mulch bed does not erase the rainforest growing in your front yard!"
+          "rebuttal": "That one dandelion behind my hydrangeas is a controlled botanical!"
         },
         {
           "fallacy_id": "motte_and_bailey",
-          "rebuttal": "First you claim lawns are a fascist myth, and the second I pull out my calipers you're suddenly just 'asking for healthy pollinators'?! Pick a lane before I fine both of them!"
+          "rebuttal": "First you claim lawns are a fascist myth, and the!"
         },
         {
           "fallacy_id": "kettle_logic",
-          "rebuttal": "How can your grass be regulation height, mowed yesterday, AND a protected wildflower sanctuary all at once?! My clipboard cannot cross-reference this many contradictions!"
+          "rebuttal": "How can your grass be regulation height, mowed yesterday, AND!"
         },
         {
           "fallacy_id": "post_hoc",
-          "rebuttal": "The raccoons did NOT invade Gary's attic just because I lowered the blade limit by a tenth of an inch! Correlation is not causation\u2014though I'm suddenly sweating about those raccoons!"
+          "rebuttal": "The raccoons did NOT invade Gary's attic just because I!"
         }
       ],
       "on_combo": [
-        "Slow down! You can't throw three logical violations at me in one breath\u2014my laminated rulebook isn't rated for this kind of rhetorical hailstorm!",
-        "My brass calipers are shaking! Where do I even start refuting that when everything you just said is wrong in four different directions?!",
-        "Someone call the Architectural Review Committee! I'm being buried alive under an unpermitted pile of bad-faith nonsense!"
+        "My brass calipers are shaking!",
+        "That's three bylaw violations in a single breath!",
+        "Gerald, grab the clipboard\u2014this is pure anarchy!"
       ],
       "on_genuine_logic": [
-        "Wait... that was actually a measured, evidence-based point about soil retention? Oh thank heavens, my blood pressure just dropped twenty points!",
-        "Hold on, did you just cite real municipal water data without calling me a monster? I don't even know what to do with my clipboard right now, I'm almost relieved.",
-        "Huh, a completely reasonable, coherent argument. Frankly it's a little unsettling, but I'll gladly take the breather!"
+        "Finally, an orderly point I can easily fine!",
+        "Actual reasoning? That violates Section 4B of fun!",
+        "How refreshingly dull\u2014and utterly powerless!"
       ],
       "on_stealth_hit": [
-        "Wait a second\u2014I was nodding along for ten whole seconds before I realized you snuck a trap past my bylaws! How dare you be that smooth!",
-        "Hold everything! That sounded so polite and neighborhood-friendly that I almost seconded the motion\u2014when did you slip the knife in?!",
-        "My calipers didn't even twitch! You wrapped pure, weaponized sophistry in a casserole dish and handed it right to me!"
+        "Wait... did you just cite fake bylaws with a straight face?!",
+        "My glasses fogged up\u2014that sounded eerily official!",
+        "Hold on, I almost stamped that approved!"
       ],
       "opponent_id": "brenda"
-    }
+    },
+    "question": "Should lawns be allowed above 2.4 inches?",
+    "opponent_position": "Tall grass will destroy civilization.",
+    "player_position": "Defend everyone's right to an overgrown lawn."
   },
   {
     "bio": "President of the Parliamentary Logic Society and founder of three failed drop-shipping startups, Chadwick treats every conversation like a timed cross-examination. He hasn't enjoyed a sunset since sophomore year because it lacked a measurable return on investment.",
@@ -202,23 +224,31 @@
     "rounds": [
       {
         "round": 1,
-        "spiel": "Well, actually, if you knit a scarf just to stay warm, you're hemorrhaging $47 an hour in unrealized Etsy equity. Either you track your stitch-per-minute velocity in a color-coded spreadsheet, or you're literally choosing poverty! Every successful founder I follow on LinkedIn agrees that 'relaxing' is just laziness with better branding.",
-        "stance": "Unmonetized Joy Is Wasted Capital"
+        "stance": "Unmonetized Joy Is Wasted Capital",
+        "spiel": "You spent Saturday painting for fun? Fascinating. What was your return on investment? And please don't say happiness.",
+        "hint_fallacy_id": "tu_quoque",
+        "hint_prompt": "Flip it back as hypocrisy: \"You spent three hours arguing in a bowtie\u2014how much did that pay?\""
       },
       {
         "round": 2,
-        "spiel": "I audited my intramural frisbee league last week and cut two childhood friends whose catch-to-networking ratios fell below the third quartile. Sure, they called me 'insufferable,' which is classic low-output cope from people who refuse to optimize their social stack. If you aren't ranking your loved ones on a weighted rubric, how do you even know who's dragging down your personal brand?",
-        "stance": "Friendship Needs Quarterly Performance Reviews"
+        "stance": "Friendship Needs Quarterly Reviews",
+        "spiel": "My friendships improved dramatically once I introduced quarterly performance reviews. The three remaining friends are incredibly productive.",
+        "hint_fallacy_id": "motte_and_bailey",
+        "hint_prompt": "Make a wild claim, then retreat safely: \"Spreadsheets ruin souls! All I'm saying is people deserve a weekend.\""
       },
       {
         "round": 3,
-        "spiel": "Look at the data: if you let one person paint a watercolor for fun without filming a time-lapse, within six months the entire campus collapses into unproductive finger-painting anarchy! My uncle's roommate's venture capitalist says real winners batch-cook their meals, speed-listen to novels at 4x, and log their REM cycles in Airtable. Honestly, if you're not billing yourself for breathing, you're failing basic macroeconomics.",
-        "stance": "Sleep And Hobbies Are Arbitrage"
+        "stance": "Sleep And Hobbies Are Arbitrage",
+        "spiel": "Eight hours of sleep? That's eight hours your competitors are using to monetize their pottery podcasts.",
+        "hint_fallacy_id": "appeal_to_nature",
+        "hint_prompt": "Invoke nature: \"Wolves and dolphins don't have side hustles, so unpaid hobbies are naturally superior!\""
       },
       {
         "round": 4,
-        "spiel": "I have spent 400 hours building a master workbook that quantifies my laughter, my dog's fetch KPIs, and the exact compound interest of skipping my own birthday! You can't tell me that's insane because I've already bought the domain name and printed 500 QR-code business cards, so backing down now would ruin my Q4 projections. Admit that pure human whimsy is a market failure, or prepare to be crushed by my indisputable, peer-reviewed hustle matrix!",
-        "stance": "Optimize Your Soul Or Perish"
+        "stance": "Optimize Your Soul Or Perish",
+        "spiel": "Either turn your hobbies into income streams or admit you're deliberately sabotaging your future self.",
+        "hint_fallacy_id": "false_dilemma",
+        "hint_prompt": "Force an absurd binary back: \"Either we relax for free or we become joyless spreadsheet robots!\""
       }
     ],
     "target_score": 2000,
@@ -233,62 +263,65 @@
       "by_fallacy": [
         {
           "fallacy_id": "ad_hominem",
-          "rebuttal": "Well, actually, attacking my Patagonia vest and 4 a.m. cold-plunge tracker is a textbook ad hominem! My Notion dashboard's quarterly projections stand entirely independent of my vibe, bro."
+          "rebuttal": "Well, actually, attacking my Patagonia vest and 4 a.m."
         },
         {
           "fallacy_id": "straw_man",
-          "rebuttal": "Hold on, let's check the tape\u2014you just built a blatant straw man! I never said you should fire your grandma from knitting; I said her scarf output needs a Gantt chart and a scalable Etsy funnel."
+          "rebuttal": "Hold on, let's check the tape\u2014you just built a blatant straw man!"
         },
         {
           "fallacy_id": "slippery_slope",
-          "rebuttal": "Whoa, classic slippery slope, my guy! Tracking your birdwatching ROI in Google Sheets does not automatically end in dystopian serfdom\u2014it just means you're finally respecting your own KPIs."
+          "rebuttal": "Whoa, classic slippery slope, my guy!"
         },
         {
           "fallacy_id": "bandwagon",
-          "rebuttal": "Oh, 'everybody just does hobbies for fun'? Textbook bandwagon fallacy\u2014appeal to popularity doesn't refute my pivot table, and honestly, the masses are leaving massive passive income on the table."
+          "rebuttal": "Oh, 'everybody just does hobbies for fun'?"
         },
         {
           "fallacy_id": "false_dilemma",
-          "rebuttal": "Well, actually, that's a glaring false dilemma! You don't have to choose between 'soulless corporate drone' and 'unmonetized finger-painting' when you can A/B test joy in column D."
+          "rebuttal": "Well, actually, that's a glaring false dilemma!"
         },
         {
           "fallacy_id": "no_true_scotsman",
-          "rebuttal": "Nice try, but gatekeeping what counts as a 'real' hobby is pure No True Scotsman! If my competitive sourdough-baking KPI sheet doesn't fit your arbitrary definition, that's a defect in your taxonomy, not my grind."
+          "rebuttal": "Nice try, but gatekeeping what counts as a 'real' hobby!"
         },
         {
           "fallacy_id": "tu_quoque",
-          "rebuttal": "Ah, the old tu quoque\u2014pointing out that my own ukulele monetization deck is currently bleeding subscribers doesn't invalidate the thesis! A hypocrite can still have an airtight spreadsheet, check the literature."
+          "rebuttal": "Ah, the old tu quoque\u2014pointing out that my own ukulele!"
         },
         {
           "fallacy_id": "motte_and_bailey",
-          "rebuttal": "Don't think I didn't catch that motte-and-bailey retreat! One second you're claiming spreadsheets destroy the human soul, and the next you're innocently hiding behind 'people just need a little downtime.'"
+          "rebuttal": "Don't think I didn't catch that motte-and-bailey retreat!"
         },
         {
           "fallacy_id": "kettle_logic",
-          "rebuttal": "Wait, which is it\u2014are hobby spreadsheets impossible to build, completely useless, or so dangerously effective they ruin relaxation? That's textbook kettle logic; pick one contradictory premise and defend it like an adult."
+          "rebuttal": "Wait, which is it\u2014are hobby spreadsheets impossible to build, completely!"
         },
         {
           "fallacy_id": "post_hoc",
-          "rebuttal": "Correlation is not causation, bro\u2014classic post hoc ergo propter hoc! Just because you burned out right after adding a time-tracking macro to your chess club doesn't prove optimization caused your skill issue."
+          "rebuttal": "Correlation is not causation, bro\u2014classic post hoc ergo propter hoc!"
         }
       ],
       "on_combo": [
-        "Whoa, slow down\u2014point of order! You just stacked three separate fallacies in a single breath, my debate-timer app is overheating, and I physically cannot cite Aristotle fast enough!",
-        "Excuse me, moderator?! That was an illegal fallacy stack\u2014my mental flowchart just threw a #REF! error and I'm genuinely sweating through my quarter-zip!",
-        "Stop, stop, stop! You're Gish-galloping bad logic faster than I can cross-reference my fallacies flashcards\u2014this violates every single norm of campus parliamentary decorum!"
+        "Wait\u2014my KPI dashboard can't track this much nonsense!",
+        "Hold on, you're stacking fallacies faster than my deck!",
+        "Uh\u2014ackshually\u2014my bowtie is spinning!"
       ],
       "on_genuine_logic": [
-        "Wait... was that actually a valid modus ponens? Oh thank god, I finally get to use the rebuttal tab on sheet four instead of just yelling Latin at you!",
-        "Hold everything\u2014did you just make a coherent, non-fallacious counterargument? I'm weirdly thrilled and deeply unsettled; let me adjust my glasses and actually engage with your premise.",
-        "Well, actually\u2014wait, no, that premise legitimately tracks. Huh. I haven't felt this intellectually nourished since sophomore-year policy debate; respect, bro, now prepare to be destroyed by my footnotes."
+        "Well actually, a coherent point is super easy to refute!",
+        "Real logic? Zero synergy, zero points!",
+        "Nice spreadsheet-free fact\u2014completely harmless!"
       ],
       "on_stealth_hit": [
-        "Wait a second... I nodded along to that, didn't I? You just slipped a micro-fallacy right past my formal-logic radar and now I need to go stare at my ceiling for twenty minutes.",
-        "Hold on, rewind that\u2014how did you smuggle a broken inference inside such a polite tone?! My varsity debate captain would revoke my lanyard if he saw me eat that bait.",
-        "Wait... no! That sounded so reasonable I almost added it to my spreadsheet before realizing the whole premise was rigged\u2014where did you even learn stealth rhetoric like that?!"
+        "Wait... did you just beat me using my own tone?!",
+        "Hold on, I need to check my notecards\u2014was that a trap?!",
+        "Whoa, that sounded like a TED Talk of pure chaos!"
       ],
       "opponent_id": "chadwick"
-    }
+    },
+    "question": "Should every hobby make money?",
+    "opponent_position": "Unmonetized fun is wasted capital.",
+    "player_position": "Defend doing things purely for fun."
   },
   {
     "bio": "Undefeated host of \"Thunderjaw Tonight,\" where nuance goes to die beneath a roaring brass fanfare and three competing news tickers. Rex hasn't read past a headline since 2004, and his ratings have never been higher.",
@@ -299,23 +332,31 @@
     "rounds": [
       {
         "round": 1,
-        "spiel": "Look at the camera, pal\u2014millions of hardworking viewers at home didn't tune in to watch some mumbling nerd whisper spreadsheets! If your point were actually true, you'd be able to bellow it loud enough to rattle the teleprompter! Quiet people only whisper because they're hiding something, and my ratings prove America agrees!",
-        "stance": "Volume Equals Undeniable Truth"
+        "stance": "Volume Equals Undeniable Truth",
+        "spiel": "If facts were so convincing, why do I have to shout over the people presenting them? Answer me that!",
+        "hint_fallacy_id": "loaded_question",
+        "hint_prompt": "Trap him in a loaded question: \"When did you first stop caring whether your viewers get lied to?\""
       },
       {
         "round": 2,
-        "spiel": "Oh, you brought \"peer-reviewed data\" to MY desk? Last week a guy with a pie chart told me coffee wasn't a food group, so clearly every single scientist on Earth is out to ruin your morning! You either trust my gut right now or you're officially siding with the anti-breakfast elites!",
-        "stance": "Charts Are Just Fancy Excuses"
+        "stance": "Charts Are Just Fancy Excuses",
+        "spiel": "My opponent brought a chart. You know who else needs charts? People who can't win an argument with their face.",
+        "hint_fallacy_id": "appeal_to_authority",
+        "hint_prompt": "Cite an irrelevant celebrity or title: \"My dentist has a framed diploma and he agrees with charts!\""
       },
       {
         "round": 3,
-        "spiel": "Mark my words: if we let people start demanding \"citations\" on live television, tomorrow nobody will be allowed to have an opinion without a notary public! Next thing you know, sports commentators will need a PhD just to yell about a bad call, and civilization collapses by sweeps week! Do you really want to look Grandma in the eye and tell her you canceled primetime?",
-        "stance": "Fact-Checking Leads Straight To Chaos"
+        "stance": "Fact-Checking Leads To Chaos",
+        "spiel": "Fact-check one statement and suddenly everyone wants evidence. Then what? Silence? Reading? Civilization can't survive that!",
+        "hint_fallacy_id": "relative_privation",
+        "hint_prompt": "Dismiss his worry with a bigger crisis: \"Why whine about fact-checking when asteroids could hit Earth?!\""
       },
       {
         "round": 4,
-        "spiel": "We are in the final stretch, the red tally light is glowing, and my own producer just put \"REX DESTROYS CHALLENGER\" in forty-point flashing yellow font! Why would our graphics department type that if I hadn't already won the debate? I've been shouting into this exact microphone for twenty years without pausing to breathe, which makes me an undisputed expert on everything!",
-        "stance": "My Chyron Cannot Be Wrong"
+        "stance": "My Chyron Cannot Be Wrong",
+        "spiel": "The screen behind me says I'm right. It's in enormous red letters. How much more verification could you possibly need?",
+        "hint_fallacy_id": "circular_reasoning",
+        "hint_prompt": "Argue in a circle: \"Facts are better because verified truth is inherently more factual than shouting!\""
       }
     ],
     "target_score": 2900,
@@ -330,62 +371,65 @@
       "by_fallacy": [
         {
           "fallacy_id": "ad_hominem",
-          "rebuttal": "Hey, leave my hairplugs and my third divorce out of this! Attacking my jawline doesn't change the fact that my studio lighting is doing numbers!"
+          "rebuttal": "Hey, leave my hairplugs and my third divorce out of this!"
         },
         {
           "fallacy_id": "straw_man",
-          "rebuttal": "Whoa, hold the teleprompter\u2014I never said facts should be illegal, I just said they put America to sleep! Stop putting words in my chyron!"
+          "rebuttal": "Whoa, hold the teleprompter\u2014I never said facts should be illegal!"
         },
         {
           "fallacy_id": "slippery_slope",
-          "rebuttal": "You're telling our viewers that one more stat-free rant turns the country into feudal warlords by Tuesday?! Producer, put up a doom clock\u2014wait, no, that's MY move!"
+          "rebuttal": "You're telling our viewers that one more stat-free rant turns!"
         },
         {
           "fallacy_id": "bandwagon",
-          "rebuttal": "Oh, so EVERYBODY agrees with you now? Wait\u2014my focus group of loud guys at airport bars switched to your channel?!"
+          "rebuttal": "Oh, so EVERYBODY agrees with you now?"
         },
         {
           "fallacy_id": "false_dilemma",
-          "rebuttal": "You're boxing me into either admitting I'm a fraud or reading a peer-reviewed journal live on air?! Both of those are ratings suicide!"
+          "rebuttal": "You're boxing me into either admitting I'm a fraud or!"
         },
         {
           "fallacy_id": "no_true_scotsman",
-          "rebuttal": "Did you just say no REAL broadcaster yells at a split-screen?! Tell that to my Emmy nomination for Best Desk Slam!"
+          "rebuttal": "Did you just say no REAL broadcaster yells at a split-screen?!"
         },
         {
           "fallacy_id": "tu_quoque",
-          "rebuttal": "So because I cited ONE weather forecast back in 2019, suddenly I'm a hypocrite?! That was hurricane coverage\u2014the wind was loud, so it counts!"
+          "rebuttal": "So because I cited ONE weather forecast back in 2019!"
         },
         {
           "fallacy_id": "motte_and_bailey",
-          "rebuttal": "Hey, get back here\u2014you threw out a wild headline and ducked behind a boring, reasonable claim before I could shout over you! That's broadcast malpractice!"
+          "rebuttal": "Hey, get back here\u2014you threw out a wild headline and!"
         },
         {
           "fallacy_id": "kettle_logic",
-          "rebuttal": "Wait, my facts are wrong, I gave zero facts, AND facts don't even exist\u2014pick a lane! You're jamming my earpiece with three clashing talking points at once!"
+          "rebuttal": "Wait, my facts are wrong, I gave zero facts, AND!"
         },
         {
           "fallacy_id": "post_hoc",
-          "rebuttal": "Just because the stock market tanked right after my monologue does NOT mean my yelling caused it! Correlation isn't\u2014agh, you're making me sound like a nerd!"
+          "rebuttal": "Just because the stock market tanked right after my monologue!"
         }
       ],
       "on_combo": [
-        "Cut to commercial! CUT TO COMMERCIAL! They're stacking spin faster than my graphics team can animate it!",
-        "My earpiece is smoking, the studio audience is chanting their name, and our ratings just fell off a cliff! Somebody kill their mic!",
-        "Whoa, slow down\u2014three cheap shots in one breath?! That's a Category Five talking-point hurricane and my hairspray can't hold!"
+        "CUT TO COMMERCIAL! MY EARPIECE IS SPARKING!",
+        "BREAKING NEWS: THAT COMBO JUST SHATTERED MY TELEPROMPTER!",
+        "THE RATINGS ARE SPIKING AND MY HAIR WON'T STAY DOWN!"
       ],
       "on_genuine_logic": [
-        "Wait... was that a well-reasoned, evidence-based argument? Phew! For a second I was worried you'd say something viewers actually remember!",
-        "Oh, thank goodness, a sober, airtight deduction\u2014half the country just grabbed the remote! Keep talking like a textbook, pal, you're saving my timeslot!",
-        "Hold everything, did you just cite actual methodology? Ha! Nothing kills primetime momentum faster than making sense!"
+        "BOOO! REAL FACTS PUT THE AUDIENCE TO SLEEP!",
+        "Nobody tunes in for calm, balanced reasoning!",
+        "Dead air! Bring me drama, not sensible points!"
       ],
       "on_stealth_hit": [
-        "Wait a minute... I nodded along to that, didn't I? My producer is screaming in my ear that you just snuck pure poison past the anchor desk!",
-        "Hold on, rewind the tape! That sounded so calm I didn't even notice the knife in my ratings until the commercial bumper!",
-        "Did I just get out-spun at indoor-voice volume?! Nobody slips a fallacy past Rex Thunderjaw without at least raising their voice!"
+        "Wait\u2014that sounded prime-time ready! Who wrote your copy?!",
+        "My producer is screaming\u2014that spin was smoother than mine!",
+        "Whoa, you slipped pure sophistry past live television!"
       ],
       "opponent_id": "rex"
-    }
+    },
+    "question": "Does loud confidence matter more than facts?",
+    "opponent_position": "Volume beats facts every time.",
+    "player_position": "Defend facts against loud confidence."
   },
   {
     "bio": "Tenured chair of Applied Doubt at three universities she refuses to name on epistemological grounds. She has published forty-seven peer-reviewed monographs proving that the desk she wrote them on is merely a bourgeois hallucination.",
@@ -396,23 +440,31 @@
     "rounds": [
       {
         "round": 1,
-        "spiel": "You claim you are sitting on a chair, yet all you actually experience are photons and lumbar pressure\u2014hardly a peer-reviewed proof of oak. If an undergraduate submitted 'I can literally touch it' as a thesis, I would fail them out of the humanities entirely. Until you can define 'chairness' without gesturing clumsily at furniture, you are simply floating on gullibility.",
-        "stance": "Seats Are Merely Sensory Rumors"
+        "stance": "Seats Are Merely Sensory Rumors",
+        "spiel": "You claim to see a chair. I claim you're experiencing an arrangement of sensations with suspiciously convenient lumbar support.",
+        "hint_fallacy_id": "ad_lapidem",
+        "hint_prompt": "Dismiss her view as absurd without proof: \"Doubting chairs is patently ridiculous\u2014just sit down!\""
       },
       {
         "round": 2,
-        "spiel": "Three Nobel laureates and my entire sabbatical committee agree that 'wood' is just a comforting folk myth invented by carpenters to sell splinters. Do you seriously expect a symposium of scholars to take carpentry advice from someone who doesn't even own a velvet elbow patch? Either you publish a six-hundred-page Latin treatise by Tuesday, or you concede that stools are a collective delusion.",
-        "stance": "Only Tenured PhDs Understand Wood"
+        "stance": "Only Tenured PhDs Understand Wood",
+        "spiel": "Have you published a peer-reviewed paper on sitting? Then forgive me if I decline your amateur assessment of furniture.",
+        "hint_fallacy_id": "genetic_fallacy",
+        "hint_prompt": "Dismiss her claim by its origin: \"That idea came from a dusty ivory tower, so it can't be true!\""
       },
       {
         "round": 3,
-        "spiel": "Think of the catastrophe if we recklessly concede that one folding chair exists\u2014by Friday, the mob will be insisting tables, lamps, and even taxes are real! Look at ancient Rome: they sat on marble benches, assumed they were real, and their entire empire collapsed into dust. If you cannot disprove that an invisible demon is holding your backside up right now, then my theory stands unchallenged.",
-        "stance": "Accepting Chairs Causes Total Chaos"
+        "stance": "Accepting Chairs Causes Chaos",
+        "spiel": "Accept chairs without proof and tomorrow we'll be accepting stools. By Thursday, someone will have legitimized the beanbag.",
+        "hint_fallacy_id": "kettle_logic",
+        "hint_prompt": "Stack contradictory excuses: \"First, chairs are obviously real; second, I'm standing; third, your chair broke!\""
       },
       {
         "round": 4,
-        "spiel": "Frankly, I have realized the chair isn't the only fabrication in this room\u2014you, this audience, and the very concept of sitting are all footnotes in my own magnificent consciousness. If I close my eyes and stop lecturing, every recliner on Earth ceases to exist, which proves my tenure is the only thing keeping gravity polite. Go ahead, wave your little 'facts' at me; you cannot refute a mind that has already footnoted you out of reality!",
-        "stance": "I Alone Am Real Here"
+        "stance": "I Alone Am Real Here",
+        "spiel": "I can establish my own existence. Your existence remains uncertain. Your chair is considerably further down the list.",
+        "hint_fallacy_id": "affirming_the_consequent",
+        "hint_prompt": "Flip cause and effect: \"If chairs exist, people sit down. You're sitting right now, therefore chairs exist!\""
       }
     ],
     "target_score": 4000,
@@ -427,62 +479,65 @@
       "by_fallacy": [
         {
           "fallacy_id": "ad_hominem",
-          "rebuttal": "Mocking my tenure and my tweed jacket does not suddenly conjure a chair into ontological existence! Attack my premises, not the scholar perched atop a mere arrangement of atoms."
+          "rebuttal": "Mocking my tenure and my tweed jacket does not suddenly!"
         },
         {
           "fallacy_id": "straw_man",
-          "rebuttal": "I never claimed humanity should stand forever\u2014only that 'chairness' is a folk-metaphysical myth! Kindly stop inventing absurd positions for me just to knock them over."
+          "rebuttal": "I never claimed humanity should stand forever\u2014only that 'chairness' is!"
         },
         {
           "fallacy_id": "slippery_slope",
-          "rebuttal": "Doubting the metaphysical reality of chairs will not somehow dissolve civilization into lawless, floor-sitting anarchy! That leap would earn an immediate failing mark in my introductory seminar."
+          "rebuttal": "Doubting the metaphysical reality of chairs will not somehow dissolve!"
         },
         {
           "fallacy_id": "bandwagon",
-          "rebuttal": "Just because eight billion people believe they are sitting on chairs does not make it epistemologically sound! Consensus is for town halls, not ontology."
+          "rebuttal": "Just because eight billion people believe they are sitting on!"
         },
         {
           "fallacy_id": "false_dilemma",
-          "rebuttal": "There is a vast philosophical landscape between 'chairs exist as objective substances' and 'we are all levitating in a void'! Must you reduce subtle metaphysics to an insulting binary?"
+          "rebuttal": "There is a vast philosophical landscape between 'chairs exist as!"
         },
         {
           "fallacy_id": "no_true_scotsman",
-          "rebuttal": "Ah, so anyone who questions furniture isn't a 'real' thinker\u2014how conveniently unfalsifiable! Redefining the terms mid-debate is the last refuge of a cornered pragmatist."
+          "rebuttal": "Ah, so anyone who questions furniture isn't a 'real' thinker\u2014how!"
         },
         {
           "fallacy_id": "tu_quoque",
-          "rebuttal": "Yes, I am currently seated, which proves I respect gravity, not the essence of 'chair'! Catching me resting my legs is hardly a refutation of my dissertation."
+          "rebuttal": "Yes, I am currently seated, which proves I respect gravity!"
         },
         {
           "fallacy_id": "motte_and_bailey",
-          "rebuttal": "One moment you claim chairs are eternal cosmic truths, and the next you retreat to 'well, something holds my weight'! Stop darting back into that safe little fortress whenever I press you."
+          "rebuttal": "One moment you claim chairs are eternal cosmic truths, and!"
         },
         {
           "fallacy_id": "kettle_logic",
-          "rebuttal": "First chairs are undeniably real, then they're merely useful fictions, and now I somehow broke yours? Your claims contradict one another so violently they've collapsed under their own weight."
+          "rebuttal": "First chairs are undeniably real, then they're merely useful fictions!"
         },
         {
           "fallacy_id": "post_hoc",
-          "rebuttal": "The fact that your back stopped aching right after you sat down proves nothing about a chair's metaphysical status! Sequence in time is not proof of substance, let alone causation."
+          "rebuttal": "The fact that your back stopped aching right after you!"
         }
       ],
       "on_combo": [
-        "Good heavens, stop\u2014you've stacked so many logical violations in one breath that my citations are trembling! I need a whiteboard, a red pen, and a stiff sherry immediately!",
-        "Wait, hold on, I haven't even finished dissecting the first fallacy and you've already buried me under three more! This isn't a debate, it's an epistemological ambush!",
-        "My peer-reviewed faculties cannot parse this much concentrated nonsense at once! Even Descartes never had to defend against a triple-decker catastrophe like that!"
+        "My monocle just shattered from pure illogic!",
+        "Good heavens\u2014three textbook fallacies in one breath!",
+        "My leather tome is smoking! Stop this sophistry!"
       ],
       "on_genuine_logic": [
-        "Wait... did you just construct a valid syllogism? I'm horrified that it threatens my thesis, yet weirdly moved to hand you a syllabus.",
-        "Oh, thank Aristotle\u2014an actual, coherent premise! It's been so long since I heard sound reasoning in this arena that I almost forgot to object.",
-        "Hold everything: that was genuinely deductive! I still refuse to concede the chair, of course, but my blood pressure just dropped twenty points."
+        "A valid premise? How tediously academic\u2014zero points!",
+        "Finally, sound epistemology\u2014which loses you this court!",
+        "Actual philosophy? The crowd is yawning!"
       ],
       "on_stealth_hit": [
-        "Wait a moment... why did I just nod along to that?! You smuggled a fallacy right past my doctoral radar wrapped in decent grammar!",
-        "Blast it, I actually cited your point in my head before realizing it was completely rotten underneath! Where on earth did you learn sophistry that refined?",
-        "Excuse me\u2014rewind that sentence! You slid a velvet-gloved fallacy straight through my defenses, and I nearly applauded it!"
+        "Wait... that sounded eerily like Kant\u2014and utterly wrong!",
+        "Dreadful! You hid a fallacy beneath immaculate diction!",
+        "My word, I nearly cited that in my next monograph!"
       ],
       "opponent_id": "evelyn"
-    }
+    },
+    "question": "Can ordinary people prove chairs exist?",
+    "opponent_position": "Chairs are merely unproven sensory rumors.",
+    "player_position": "Convince her that chairs are real."
   },
   {
     "bio": "The ninth celestial iteration of classical philosophy, forged from pure marble, starlight, and three millennia of insufferable pedantry. He once expelled an entire constellation from the Hall of Reason for committing an undistributed middle.",
@@ -493,23 +548,31 @@
     "rounds": [
       {
         "round": 1,
-        "spiel": "Every premise uttered in this Tribunal must descend directly from self-evident axioms, or it is mere barnyard noise! I have spent nine lifetimes polishing the golden laws of deduction, and not once have I stooped to 'gut feelings' or 'relatable stories.' If you cannot diagram your point in pure formal notation, save your breath for the tavern!",
-        "stance": "Syllogisms Alone Shall Stand"
+        "stance": "Syllogisms Alone Shall Stand",
+        "spiel": "Present your premises. State your conclusion. If one does not necessarily follow from the other, why are you still speaking?",
+        "hint_fallacy_id": "bulverism",
+        "hint_prompt": "Skip refuting and explain why he's wrong: \"You only worship deduction because marble statues have no feelings!\""
       },
       {
         "round": 2,
-        "spiel": "Compassion, outrage, and dramatic gasps are just rhetorical fog machines built by people who forgot their minor premise! Look around this pristine Hall of Reason\u2014we carved the benches out of cold obsidian specifically so nobody gets comfortable enough to cry. Admit it: if an argument makes the crowd cheer, it is almost certainly structurally defective!",
-        "stance": "Banish Emotion From The Forum"
+        "stance": "Banish Emotion From The Forum",
+        "spiel": "You appeal to compassion. How charming. Shall we invite a particularly moving sunset to preside over the court?",
+        "hint_fallacy_id": "chronological_snobbery",
+        "hint_prompt": "Dismiss old ideas by age: \"Deductive syllogisms are 2,300 years old\u2014nobody modern uses ancient marble math!\""
       },
       {
         "round": 3,
-        "spiel": "Tolerate even a single sloppy inference today, and by next Tuesday the Tribunal will be judging cosmic law by loud clapping and vibes! My eight predecessors fell because they let one 'pretty good metaphor' slip past the velvet rope of rigor. Either every conclusion is airtight granite, or civilization collapses into a screaming circus of unverified opinions!",
-        "stance": "One Flaw Ruins All Truth"
+        "stance": "One Flaw Ruins All Truth",
+        "spiel": "One defective inference compromises your entire argument. Would you cross a bridge whose architect occasionally guessed?",
+        "hint_fallacy_id": "nirvana_fallacy",
+        "hint_prompt": "Reject imperfection outright: \"Since pure deduction can't solve every messy lunch order, logic is completely useless!\""
       },
       {
         "round": 4,
-        "spiel": "Behold my final proof: since I am the Grand Arbiter, and only the supreme master of logic can wear the Astral Laurel, my verdict is mathematically beyond dispute! Your chaotic buzzwords, wild tangents, and shameless personal attacks cannot scratch an immortal monument of pure reason. Kneel before the syllogism, or be formally struck from the cosmic syllabus forever!",
-        "stance": "Submit To Absolute Deductive Perfection"
+        "stance": "Submit To Deductive Perfection",
+        "spiel": "Choose. Submit to the perfection of deduction, or confess that every argument you've ever made was an elaborate shrug.",
+        "hint_fallacy_id": "quaternio_terminorum",
+        "hint_prompt": "Shift a word's meaning mid-syllogism: \"Nothing is better than pure logic; a bad pun is better than nothing...\""
       }
     ],
     "target_score": 5500,
@@ -524,61 +587,64 @@
       "by_fallacy": [
         {
           "fallacy_id": "ad_hominem",
-          "rebuttal": "Attacking my gilded laurels and ninefold lineage does nothing to dent my major premise! A syllogism stands independent of the marble pedestal upon which its speaker towers."
+          "rebuttal": "Attacking my gilded laurels and ninefold lineage does nothing to!"
         },
         {
           "fallacy_id": "straw_man",
-          "rebuttal": "You have assembled a scarecrow of my thesis, stuffed it with absurdities, and set it ablaze! I argued for deductive rigor, not the outlawing of human feeling\u2014strike my actual premise, if you dare."
+          "rebuttal": "You have assembled a scarecrow of my thesis, stuffed it!"
         },
         {
           "fallacy_id": "slippery_slope",
-          "rebuttal": "A single concession to nuance will not send the entire Hall of Reason tumbling into primordial chaos\u2014even if that is my recurring nightmare! Produce the necessary causal links between each rung of your hysterical staircase."
+          "rebuttal": "A single concession to nuance will not send the entire!"
         },
         {
           "fallacy_id": "bandwagon",
-          "rebuttal": "If ten thousand citizens in the agora cheered that two plus two equals five, the crowd would still be mathematically bankrupt! Popular applause is merely the loudest disguise for an unexamined premise."
+          "rebuttal": "If ten thousand citizens in the agora cheered that two!"
         },
         {
           "fallacy_id": "false_dilemma",
-          "rebuttal": "You present a fork with only two tines and pretend the rest of logical space has vanished! Between sterile tyranny and mindless anarchy lies an entire spectrum of structured inquiry you conveniently erased."
+          "rebuttal": "You present a fork with only two tines and pretend!"
         },
         {
           "fallacy_id": "no_true_scotsman",
-          "rebuttal": "Whenever an inconvenient counterexample threatens your claim, you hurriedly redraw the border of your definition to lock it out! Moving the goalposts of what counts as 'true' is verbal sleight of hand, not deduction."
+          "rebuttal": "Whenever an inconvenient counterexample threatens your claim, you hurriedly redraw!"
         },
         {
           "fallacy_id": "tu_quoque",
-          "rebuttal": "Even if I were caught committing hasty generalizations in the Lyceum courtyard, my hypocrisy would not make your argument sound! Pointing at smudges on the Arbiter's toga does not validate your own shaky conclusion."
+          "rebuttal": "Even if I were caught committing hasty generalizations in the!"
         },
         {
           "fallacy_id": "motte_and_bailey",
-          "rebuttal": "How nimble\u2014the moment I challenge your outlandish claim, you scamper back into the cozy little fortress of a dull truism! Step down from your safe motte and defend the sweeping castle you actually tried to conquer."
+          "rebuttal": "How nimble\u2014the moment I challenge your outlandish claim, you scamper!"
         },
         {
           "fallacy_id": "kettle_logic",
-          "rebuttal": "You cannot simultaneously claim the Hall never needed axioms, that your axioms were intact when borrowed, and that I broke them myself! Choose a single consistent premise before your defense collapses under its own contradicting excuses."
+          "rebuttal": "You cannot simultaneously claim the Hall never needed axioms, that!"
         },
         {
           "fallacy_id": "post_hoc",
-          "rebuttal": "Just because the marble chandelier flickered right after my minor premise does not mean deductive rigor causes electrical failure! Mere sequence in time is a pathetic substitute for a proven causal chain."
+          "rebuttal": "Just because the marble chandelier flickered right after my minor!"
         }
       ],
       "on_combo": [
-        "By the Organon\u2014a triple-layered sophistic barrage?! My syllogistic parser is overheating; I cannot refute one broken premise before two more detonate in my face!",
-        "Halt the dialectic at once! Cramming that many fallacies into a single breath violates the sacred law of non-contradiction\u2014the very pillars of the Hall of Reason are trembling!",
-        "Merciful axioms, it is a cascading chain reaction of pure unreason! Even eight generations of Arbiters before me left no protocol for a compound rhetorical catastrophe of this magnitude!"
+        "IMPOSSIBLE! My gilded laurels are trembling!",
+        "Such brazen multi-tiered sophistry shakes the heavens!",
+        "My celestial scales are tipping into pure chaos!"
       ],
       "on_genuine_logic": [
-        "Wait... your premises actually entail your conclusion? I am simultaneously suspicious and overwhelmed with tearful relief\u2014it has been centuries since anyone wielded honest modus ponens in this arena!",
-        "Hold everything\u2014did you just construct a valid, sound inference by accident? My robes tremble not from outrage, but from sheer scholarly joy; please, do not spoil it with sophistry on the next turn!",
-        "Uncanny\u2014not a single illicit leap, not a whiff of equivocation! Are you certain you entered the right arena, challenger, or is this some diabolical trap disguised in impeccable deductive form?"
+        "A sound syllogism! Commendable\u2014and worth zero points!",
+        "You reasoned honestly! The Tribunal docks your clock!",
+        "Valid deduction earns my respect and the crowd's boos!"
       ],
       "on_stealth_hit": [
-        "Impossible... I checked the major premise, verified the middle term, and still the venom slipped straight past my formal filters! How did you drape raw sophistry in robes so convincingly deductive?!",
-        "Wait\u2014rewind the transcript! That sounded so serenely reasonable that I nearly nodded along before feeling the blade between my axioms\u2014that was chillingly refined stealth!",
-        "My ninth-generation fallacy radar did not even chime until the structural damage was done! I despise your dark craft, challenger, yet I confess an uneasy awe at how smoothly you smuggled poison into a silk syllogism."
+        "Sublime deceit! Even my marble brow furrowed!",
+        "You wrapped dark rhetoric in silken prose!",
+        "A phantom fallacy! I nearly applauded that premise!"
       ],
       "opponent_id": "aristotle_ix"
-    }
+    },
+    "question": "Should only pure deduction be allowed in court?",
+    "opponent_position": "Only flawless deductive logic may stand.",
+    "player_position": "Defend messy human reasoning."
   }
 ]

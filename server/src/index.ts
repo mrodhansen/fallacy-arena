@@ -214,12 +214,13 @@ export function createServer(): http.Server {
                 latestOpponent: data.opponent_argument,
                 latestPlayer: data.player_argument,
               })
-            : Promise.resolve<string | null>(null);
+            : Promise.resolve<{ reaction: string; reply: string } | null>(null);
 
-        const [verdict, opponentReply] = await Promise.all([judgePromise, replyPromise]);
+        const [verdict, opponentTurn] = await Promise.all([judgePromise, replyPromise]);
         sendJson(res, 200, {
           ...verdict,
-          opponent_reply: opponentReply,
+          opponent_reply: opponentTurn?.reply ?? null,
+          opponent_reaction: opponentTurn?.reaction ?? null,
         });
       } catch (err) {
         if (err instanceof UpstreamError) {
@@ -266,7 +267,7 @@ export function createServer(): http.Server {
           personaId: parsed.data.persona_id,
           topic: parsed.data.topic,
         });
-        sendJson(res, 200, { opening_spiel: opening });
+        sendJson(res, 200, opening);
       } catch (err) {
         if (err instanceof UpstreamError) {
           sendJson(res, err.statusCode, { error: err.message });

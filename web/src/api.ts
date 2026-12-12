@@ -1,6 +1,7 @@
 import {
   FreePlayOpenResponseSchema,
   JudgeApiResponseSchema,
+  type FreePlayOpenResponse,
   type JudgeApiResponse,
 } from './schemas';
 
@@ -122,7 +123,7 @@ export async function submitArgumentToJudge(
 export async function openCustomFreePlayTopic(
   params: { personaId: string; topic: string },
   userSignal?: AbortSignal,
-): Promise<string> {
+): Promise<FreePlayOpenResponse> {
   const timed = createTimedSignal(userSignal);
   try {
     const res = await fetch('/api/freeplay/open', {
@@ -154,7 +155,7 @@ export async function openCustomFreePlayTopic(
     if (!validated.success) {
       throw new ApiError(502, 'Unexpected response format when generating opening argument.');
     }
-    return validated.data.opening_spiel;
+    return validated.data;
   } catch (err) {
     if (err instanceof ApiError) throw err;
     if (err instanceof DOMException && err.name === 'AbortError') {
