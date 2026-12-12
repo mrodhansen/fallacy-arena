@@ -57,7 +57,7 @@ export function DefeatSequenceOverlay({
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 flex flex-col items-center justify-end bg-gradient-to-t from-velvet-950 via-velvet-950/90 to-transparent px-4 pb-6 pt-16"
+      className="fixed inset-x-0 bottom-0 z-40 flex max-h-dvh flex-col items-center justify-end bg-gradient-to-t from-velvet-950 via-velvet-950/90 to-transparent px-3 pb-4 pt-8 sm:px-4 sm:pb-6 sm:pt-16"
       role="status"
       aria-live="polite"
       onClick={() => {
@@ -65,21 +65,21 @@ export function DefeatSequenceOverlay({
       }}
     >
       <div
-        className="w-full max-w-2xl animate-banner-drop rounded-lg border-2 border-brass-400 bg-velvet-950/95 p-4 shadow-2xl sm:p-5"
+        className="flex max-h-full w-full max-w-2xl animate-banner-drop flex-col overflow-hidden rounded-lg border-2 border-brass-400 bg-velvet-950/95 p-3.5 shadow-2xl sm:p-5"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-velvet-700 pb-2.5">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-velvet-700 pb-2">
           <span className="font-pixel text-xs text-spotlight-300">
             KNOCKOUT! · OPPONENT DEFEATED
           </span>
-          <span className="font-mono text-xl font-bold text-paper-200">
+          <span className="font-mono text-lg font-bold text-paper-200 sm:text-xl">
             {finalScore.toLocaleString()} / {targetScore.toLocaleString()} PTS
           </span>
         </div>
 
-        <div className="mt-3.5 flex items-center gap-4">
+        <div className="mt-3 flex min-h-0 items-center gap-3 overflow-y-auto overscroll-contain sm:mt-3.5 sm:gap-4">
           <div
-            className={`shrink-0 rounded border-2 p-1.5 transition ${
+            className={`shrink-0 rounded border-2 p-1 transition sm:p-1.5 ${
               collapsed
                 ? 'border-wax-500 bg-mahogany-950'
                 : 'animate-pulse border-spotlight-300 bg-velvet-900'
@@ -89,24 +89,24 @@ export function DefeatSequenceOverlay({
               spriteId={opponentSpriteId}
               pose={collapsed ? 'fainted' : 'react'}
               alt={`${opponentName} defeated`}
-              sizeClass="h-24 w-24"
+              sizeClass="h-16 w-16 sm:h-24 sm:w-24"
             />
           </div>
 
           <div className="min-w-0 flex-1">
             <div className="font-pixel text-xs text-wax-400">{opponentName.toUpperCase()}</div>
-            <p className="mt-1.5 font-serif text-lg font-bold leading-snug text-paper-100 sm:text-xl">
+            <p className="mt-1 font-serif text-base font-bold leading-snug text-paper-100 sm:mt-1.5 sm:text-xl">
               &ldquo;I&apos;ve been defeated! {defeatQuote}&rdquo;
             </p>
           </div>
         </div>
 
-        <div className="mt-3.5 flex justify-end">
+        <div className="mt-3 flex shrink-0 justify-end sm:mt-3.5">
           <button
             type="button"
             disabled={!canSkip}
             onClick={onDone}
-            className="rounded border border-brass-400 bg-paper-100 px-4 py-1.5 text-xs font-bold text-ink-950 hover:bg-paper-200 disabled:opacity-50"
+            className="w-full rounded border border-brass-400 bg-paper-100 px-4 py-2 text-xs font-bold text-ink-950 hover:bg-paper-200 disabled:opacity-50 sm:w-auto sm:py-1.5"
           >
             View Verdict ▸
           </button>
