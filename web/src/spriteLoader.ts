@@ -1,3 +1,5 @@
+import { assetUrl } from './assetUrl';
+
 export interface DecodedRgba {
   width: number;
   height: number;
@@ -52,7 +54,7 @@ export function loadBustPortraitFrames(spriteId: string): Promise<string[]> {
   if (cached) return cached;
 
   const p = (async () => {
-    const img = await loadHtmlImage(`/ui/portraits/${spriteId}.png`);
+    const img = await loadHtmlImage(assetUrl(`ui/portraits/${spriteId}.png`));
     const frameW = Math.floor(img.naturalWidth / 4);
     const frameH = img.naturalHeight;
     const urls: string[] = [];

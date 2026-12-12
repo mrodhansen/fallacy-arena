@@ -6,6 +6,8 @@ import {
 } from './schemas';
 
 const REQUEST_TIMEOUT_MS = 25_000;
+const RAW_API_BASE = import.meta.env.VITE_API_URL?.trim() || '/api';
+const API_BASE = RAW_API_BASE.replace(/\/+$/, '');
 
 export class ApiError extends Error {
   constructor(
@@ -84,7 +86,7 @@ export async function submitArgumentToJudge(
 ): Promise<JudgeApiResponse> {
   const timed = createTimedSignal(userSignal);
   try {
-    const res = await fetch('/api/judge', {
+    const res = await fetch(`${API_BASE}/judge`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -139,7 +141,7 @@ export async function openCustomFreePlayTopic(
 ): Promise<FreePlayOpenResponse> {
   const timed = createTimedSignal(userSignal);
   try {
-    const res = await fetch('/api/freeplay/open', {
+    const res = await fetch(`${API_BASE}/freeplay/open`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

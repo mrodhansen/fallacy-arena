@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ALL_SFX, soundManager } from '../audio';
+import { assetUrl } from '../assetUrl';
 
 interface StudioModalProps {
   open: boolean;
@@ -53,7 +54,7 @@ export function StudioModal({ open, onClose }: StudioModalProps) {
             <div className="rounded border border-mahogany-700 bg-velvet-950 p-3">
               <div className="mb-2 font-pixel text-xs text-brass-400">STAGE ALBEDO (192-COLOR SNAP)</div>
               <img
-                src="/sprites/stage_bg.png"
+                src={assetUrl('sprites/stage_bg.png')}
                 alt="Pixel-grid snapped tribunal stage"
                 className="w-full rounded border border-velvet-700 pixelated"
               />
@@ -61,7 +62,7 @@ export function StudioModal({ open, onClose }: StudioModalProps) {
             <div className="rounded border border-mahogany-700 bg-velvet-950 p-3">
               <div className="mb-2 font-pixel text-xs text-logic-400">STAGE NORMAL MAP (WASM 2D LIT)</div>
               <img
-                src="/sprites/stage_normal.png"
+                src={assetUrl('sprites/stage_normal.png')}
                 alt="Tangent-space normal map used by WebAssembly lighting"
                 className="w-full rounded border border-velvet-700 pixelated"
               />

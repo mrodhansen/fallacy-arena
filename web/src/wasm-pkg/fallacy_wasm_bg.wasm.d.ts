@@ -20,6 +20,7 @@ export const fallacyarenawasm_stage_width: (a: number) => number;
 export const fallacyarenawasm_start_freeplay_match: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
 export const fallacyarenawasm_start_story_match: (a: number, b: number, c: number) => [number, number, number, number];
 export const fallacyarenawasm_tick_and_render: (a: number, b: number, c: any) => [number, number];
+export const fallacyarenawasm_trigger_defeat_animation: (a: number) => void;
 export const fallacyarenawasm_trigger_gavel_slam: (a: number) => void;
 export const __wbindgen_exn_store: (a: number) => void;
 export const __externref_table_alloc: () => number;

@@ -22,6 +22,7 @@ export class FallacyArenaWasm {
     start_freeplay_match(persona_id: string, question: string, opponent_position: string, player_position: string, opening_spiel: string): string;
     start_story_match(opponent_id: string): string;
     tick_and_render(dt_ms: number, ctx: CanvasRenderingContext2D): void;
+    trigger_defeat_animation(): void;
     trigger_gavel_slam(): void;
 }
 
@@ -48,6 +49,7 @@ export interface InitOutput {
     readonly fallacyarenawasm_start_freeplay_match: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
     readonly fallacyarenawasm_start_story_match: (a: number, b: number, c: number) => [number, number, number, number];
     readonly fallacyarenawasm_tick_and_render: (a: number, b: number, c: any) => [number, number];
+    readonly fallacyarenawasm_trigger_defeat_animation: (a: number) => void;
     readonly fallacyarenawasm_trigger_gavel_slam: (a: number) => void;
     readonly __wbindgen_exn_store: (a: number) => void;
     readonly __externref_table_alloc: () => number;

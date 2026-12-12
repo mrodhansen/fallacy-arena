@@ -171,6 +171,12 @@ impl FallacyArenaWasm {
     }
 
     #[wasm_bindgen]
+    pub fn trigger_defeat_animation(&mut self) {
+        self.engine.replay_victory_poses();
+        self.renderer.trigger_knockout_finale();
+    }
+
+    #[wasm_bindgen]
     pub fn tick_and_render(
         &mut self,
         dt_ms: u32,

@@ -17,6 +17,7 @@ import {
   type TurnScoreBreakdown,
 } from './schemas';
 import { loadImageRgba } from './spriteLoader';
+import { assetUrl } from './assetUrl';
 import { ApiError, openCustomFreePlayTopic, submitArgumentToJudge } from './api';
 import { soundManager } from './audio';
 import { ModeSelectView } from './components/ModeSelectView';
@@ -25,6 +26,7 @@ import { GrimoireDrawer } from './components/GrimoireDrawer';
 import { StudioModal } from './components/StudioModal';
 import { CaseIntroductionModal } from './components/CaseIntroductionModal';
 import { ScoreSequenceOverlay } from './components/ScoreSequenceOverlay';
+import { DefeatSequenceOverlay } from './components/DefeatSequenceOverlay';
 import { CourtRecordModal } from './components/CourtRecordModal';
 import { JudgmentModal } from './components/JudgmentModal';
 
@@ -72,6 +74,7 @@ export function App() {
     breakdown: TurnScoreBreakdown;
     reaction: string | null;
   } | null>(null);
+  const [postTurnStage, setPostTurnStage] = useState<'none' | 'score' | 'defeat_anim' | 'final_card'>('none');
 
   const [muted, setMuted] = useState<boolean>(() => soundManager.isMuted());
   const [draft, setDraft] = useState('');
@@ -100,7 +103,7 @@ export function App() {
   const ensureOpponentSprite = useCallback(
     async (wasm: FallacyArenaWasm, spriteId: string) => {
       if (loadedOpponentSpriteRef.current === spriteId) return;
-      const strip = await loadImageRgba(`/sprites/${spriteId}.png`);
+      const strip = await loadImageRgba(assetUrl(`sprites/${spriteId}.png`));
       wasm.load_character_strip(false, strip.width, strip.height, strip.rgba);
       loadedOpponentSpriteRef.current = spriteId;
     },
@@ -109,7 +112,13 @@ export function App() {
 
   // Track whether any modal or overlay is currently covering the courtroom textarea
   const anyOverlayOpen = Boolean(
-    pendingIntro || verdictBanner || grimoireOpen || recordOpen || studioOpen,
+    pendingIntro ||
+      verdictBanner ||
+      postTurnStage === 'defeat_anim' ||
+      postTurnStage === 'final_card' ||
+      grimoireOpen ||
+      recordOpen ||
+      studioOpen,
   );
 
   // Boot WASM module + stage albedo + stage normal map + player sprite + persisted progress
@@ -141,10 +150,10 @@ export function App() {
         }
 
         const [bg, normal, playerStrip, barnabyStrip] = await Promise.all([
-          loadImageRgba('/sprites/stage_bg.png'),
-          loadImageRgba('/sprites/stage_normal.png'),
-          loadImageRgba('/sprites/player.png'),
-          loadImageRgba('/sprites/barnaby.png'),
+          loadImageRgba(assetUrl('sprites/stage_bg.png')),
+          loadImageRgba(assetUrl('sprites/stage_normal.png')),
+          loadImageRgba(assetUrl('sprites/player.png')),
+          loadImageRgba(assetUrl('sprites/barnaby.png')),
         ]);
 
         if (cancelled) return;
@@ -195,6 +204,7 @@ export function App() {
       setSubmitError(null);
       setOpeningError(null);
       setVerdictBanner(null);
+      setPostTurnStage('none');
       setPendingIntro(null);
       setDraft('');
       try {
@@ -224,6 +234,7 @@ export function App() {
       setSubmitError(null);
       setOpeningError(null);
       setVerdictBanner(null);
+      setPostTurnStage('none');
       setPendingIntro(null);
       setDraft('');
       try {
@@ -348,12 +359,35 @@ export function App() {
     judgeAbortRef.current = null;
     setSubmitError(null);
     setVerdictBanner(null);
+    setPostTurnStage('none');
     setRecordOpen(false);
     setPendingIntro(null);
     if (!boot) return;
     const nextSnap = parseJsonBoundary(boot.wasm.return_to_menu(), MatchStateSnapshotSchema);
     setSnapshot(nextSnap);
   }, [boot]);
+
+  const advanceFromScoreStage = useCallback(() => {
+    setVerdictBanner(null);
+    if (snapshot?.phase === 'victory') {
+      boot?.wasm.trigger_defeat_animation();
+      void soundManager.play('victory_chime');
+      setPostTurnStage('defeat_anim');
+      return;
+    }
+    if (snapshot?.phase === 'defeat') {
+      setPostTurnStage('final_card');
+      return;
+    }
+    setPostTurnStage('none');
+  }, [boot, snapshot?.phase]);
+
+  const handleCloseCourtRecord = useCallback(() => {
+    setRecordOpen(false);
+    if (postTurnStage === 'score') {
+      advanceFromScoreStage();
+    }
+  }, [postTurnStage, advanceFromScoreStage]);
 
   const handleCancelSubmission = useCallback(() => {
     judgeAbortRef.current?.abort();
@@ -414,12 +448,20 @@ export function App() {
       setDraft('');
       setSnapshot(nextSnap);
 
-      // Show theatrical stamp celebration when match continues (Victory goes straight to JudgmentModal)
-      if (nextSnap.phase === 'active' && nextSnap.last_breakdown) {
+      // Always show Stage 1 (score stamps for the response) first, even on a winning or final-round move!
+      if (nextSnap.last_breakdown) {
         setVerdictBanner({
           breakdown: nextSnap.last_breakdown,
           reaction: nextSnap.opponent_reaction,
         });
+        setPostTurnStage('score');
+      } else if (nextSnap.phase === 'victory') {
+        boot.wasm.trigger_defeat_animation();
+        setPostTurnStage('defeat_anim');
+      } else if (nextSnap.phase === 'defeat') {
+        setPostTurnStage('final_card');
+      } else {
+        setPostTurnStage('none');
       }
     } catch (err) {
       const restored = parseJsonBoundary(boot.wasm.cancel_judging(), MatchStateSnapshotSchema);
@@ -511,7 +553,7 @@ export function App() {
       <div className="flex min-h-screen items-center justify-center bg-velvet-950 p-6">
         <div className="text-center">
           <img
-            src="/ui/logo_fallacy_arena.png"
+            src={assetUrl('ui/logo_fallacy_arena.png')}
             alt="FALLACY ARENA"
             className="mx-auto h-24 w-auto pixelated"
           />
@@ -594,22 +636,39 @@ export function App() {
         breakdown={verdictBanner?.breakdown ?? null}
         opponentName={snapshot.opponent_name}
         opponentReaction={verdictBanner?.reaction ?? null}
-        onDone={() => setVerdictBanner(null)}
+        onDone={advanceFromScoreStage}
         onInspectDetails={() => {
           setVerdictBanner(null);
           setRecordOpen(true);
         }}
       />
 
-      <CourtRecordModal
-        open={recordOpen}
+      <DefeatSequenceOverlay
+        open={
+          postTurnStage === 'defeat_anim' &&
+          snapshot.phase === 'victory' &&
+          !verdictBanner &&
+          !recordOpen &&
+          !grimoireOpen &&
+          !studioOpen
+        }
         opponentName={snapshot.opponent_name}
-        question={snapshot.question || snapshot.topic}
-        history={snapshot.history}
-        onClose={() => setRecordOpen(false)}
+        opponentSpriteId={snapshot.opponent_sprite_id}
+        defeatQuote={snapshot.current_opponent_text}
+        finalScore={snapshot.score}
+        targetScore={snapshot.target_score}
+        onDone={() => setPostTurnStage('final_card')}
       />
 
       <JudgmentModal
+        open={
+          (snapshot.phase === 'victory' || snapshot.phase === 'defeat') &&
+          postTurnStage === 'final_card' &&
+          !verdictBanner &&
+          !recordOpen &&
+          !grimoireOpen &&
+          !studioOpen
+        }
         snapshot={snapshot}
         nextStoryOpponent={nextStoryOpponent}
         newUnlocks={newUnlocksThisMatch}
@@ -621,6 +680,14 @@ export function App() {
         onNewRandomFreePlay={handleNewRandomFreePlay}
         onOpenRecord={() => setRecordOpen(true)}
         onReturnToMenu={handleReturnToMenu}
+      />
+
+      <CourtRecordModal
+        open={recordOpen}
+        opponentName={snapshot.opponent_name}
+        question={snapshot.question || snapshot.topic}
+        history={snapshot.history}
+        onClose={handleCloseCourtRecord}
       />
 
       <GrimoireDrawer

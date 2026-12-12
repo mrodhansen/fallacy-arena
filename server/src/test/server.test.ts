@@ -11,7 +11,7 @@ import {
   parseAndFilterVerdict,
   sanitizeForXmlTag,
 } from '../gemini.js';
-import { createServer } from '../index.js';
+import { createServer, resolveCorsHeaders } from '../index.js';
 
 test('Dockerfile.server copies all required catalog JSON files into the image', () => {
   const testDir = path.dirname(fileURLToPath(import.meta.url));
@@ -216,4 +216,18 @@ test('HTTP endpoints validate health, unknown fields, and 16 KB body limit', asy
   } finally {
     await new Promise<void>((resolve) => srv.close(() => resolve()));
   }
+});
+
+test('resolveCorsHeaders supports comma-separated allowlist for GitHub Pages and custom domain', () => {
+  const allow = 'https://mrodhansen.github.io,https://fallacy.mrodhansen.com';
+  const gh = resolveCorsHeaders('https://mrodhansen.github.io', allow);
+  assert.equal(gh['Access-Control-Allow-Origin'], 'https://mrodhansen.github.io');
+  assert.equal(gh.Vary, 'Origin');
+
+  const custom = resolveCorsHeaders('https://fallacy.mrodhansen.com', allow);
+  assert.equal(custom['Access-Control-Allow-Origin'], 'https://fallacy.mrodhansen.com');
+  assert.equal(custom.Vary, 'Origin');
+
+  const other = resolveCorsHeaders('https://evil.example', allow);
+  assert.equal(other['Access-Control-Allow-Origin'], 'https://mrodhansen.github.io');
 });

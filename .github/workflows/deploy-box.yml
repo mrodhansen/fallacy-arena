@@ -59,16 +59,13 @@ jobs:
           npm --prefix server test
 
       - name: Web install, WASM build, typecheck, bundle, and tests
+        env:
+          VITE_API_URL: https://fallacy-api.mrodhansen.com/api
+          VITE_BASE: /fallacy-arena/
         run: |
           npm --prefix web ci
           npm --prefix web run build
           npm --prefix web test
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fallacy-web
-          path: web/dist
-          if-no-files-found: error
 
   deploy:
     needs: build_and_test
@@ -77,11 +74,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: fallacy-web
-          path: fallacy-web-dist
 
       - uses: webfactory/ssh-agent@v0.9.1
         with:
@@ -98,20 +90,12 @@ jobs:
       - name: Build server Docker image offloaded on GitHub runner
         run: docker build -f Dockerfile.server -t box-fallacy:latest -t "box-fallacy:${GITHUB_SHA}" .
 
-      - name: Sync static WebAssembly frontend to Caddy
-        env:
-          BOX_HOST: ${{ secrets.BOX_HOST }}
-          BOX_USER: ${{ secrets.BOX_USER }}
-        run: |
-          ssh "${BOX_USER}@${BOX_HOST}" "mkdir -p /opt/box/apps/fallacy-web /opt/box/apps/fallacy/server /opt/box/apps/fallacy/data"
-          rsync -az --delete -e ssh fallacy-web-dist/ "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy-web/"
-          ssh "${BOX_USER}@${BOX_HOST}" "chmod -R a+rX /opt/box/apps/fallacy-web"
-
       - name: Sync minimal server context and load prebuilt image onto box
         env:
           BOX_HOST: ${{ secrets.BOX_HOST }}
           BOX_USER: ${{ secrets.BOX_USER }}
         run: |
+          ssh "${BOX_USER}@${BOX_HOST}" "mkdir -p /opt/box/apps/fallacy/server /opt/box/apps/fallacy/data"
           rsync -az -e ssh Dockerfile.server "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy/Dockerfile.server"
           rsync -az -e ssh server/package.json server/package-lock.json "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy/server/"
           rsync -az -e ssh data/fallacies.json data/freeplay.json data/story_opponents.json "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy/data/"
@@ -124,25 +108,13 @@ jobs:
             docker image prune -f
           "
 
-      - name: Verify static frontend HTML
-        run: |
-          set -euo pipefail
-          for i in $(seq 1 20); do
-            if curl -fsS --max-time 15 https://fallacy.mrodhansen.com/ | grep -q 'FALLACY ARENA'; then
-              exit 0
-            fi
-            sleep 2
-          done
-          echo "Frontend did not return expected HTML" >&2
-          exit 1
-
       - name: Verify Sablier on-demand wakeup and API health
         run: |
           set -euo pipefail
           hdr="$(mktemp)"
           body="$(mktemp)"
           for i in $(seq 1 30); do
-            if curl -sS -D "$hdr" -o "$body" --max-time 15 https://fallacy.mrodhansen.com/api/health \
+            if curl -sS -D "$hdr" -o "$body" --max-time 15 https://fallacy-api.mrodhansen.com/api/health \
               && grep -qi '^content-type:[[:space:]]*application/json' "$hdr" \
               && jq -e '.ok == true and .fallacies_count == 85 and .has_api_key == true' "$body"; then
               exit 0

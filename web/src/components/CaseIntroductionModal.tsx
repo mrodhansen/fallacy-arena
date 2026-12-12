@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { CharacterPortrait } from './CharacterPortrait';
+import { assetUrl } from '../assetUrl';
 
 interface CaseIntroductionModalProps {
   open: boolean;
@@ -62,7 +63,7 @@ export function CaseIntroductionModal({
     >
       <div className="relative w-full max-w-2xl animate-banner-drop rounded border-2 border-paper-400 bg-paper-100 p-6 text-ink-950 shadow-2xl sm:p-8">
         <img
-          src="/ui/wax_seal.png"
+          src={assetUrl('ui/wax_seal.png')}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rotate-6 pixelated drop-shadow-lg"

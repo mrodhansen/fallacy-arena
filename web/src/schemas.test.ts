@@ -139,4 +139,26 @@ describe('Data & Boundary Schemas', () => {
       expect(content, `Inline style prop in ${file}`).not.toMatch(/\bstyle=\{\{/);
     }
   });
+
+  it('enforces base-path-safe assetUrl() helper for all static assets (GitHub Pages ready)', () => {
+    const srcDir = path.join(REPO_ROOT, 'web', 'src');
+    const codeFiles: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if ((entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) && !entry.name.endsWith('.test.ts')) {
+          codeFiles.push(full);
+        }
+      }
+    };
+    walk(srcDir);
+
+    for (const file of codeFiles) {
+      const content = fs.readFileSync(file, 'utf-8');
+      expect(content, `Hardcoded root-relative asset path in ${file}`).not.toMatch(
+        /['"`]\/(?:ui|sprites|sfx)\//,
+      );
+    }
+  });
 });

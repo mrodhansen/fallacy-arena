@@ -4,6 +4,7 @@ import type { FallacyEntry, MatchStateSnapshot } from '../schemas';
 import { StageCanvas } from './StageCanvas';
 import { CharacterPortrait } from './CharacterPortrait';
 import { soundManager } from '../audio';
+import { assetUrl } from '../assetUrl';
 
 interface DebateArenaViewProps {
   wasm: FallacyArenaWasm;
@@ -165,7 +166,7 @@ export function DebateArenaView({
               className="h-auto max-h-arena w-auto max-w-4xl object-contain"
             />
             <img
-              src="/ui/curtain_wings.png"
+              src={assetUrl('ui/curtain_wings.png')}
               alt=""
               aria-hidden="true"
               className="absolute inset-x-0 top-0 h-auto max-h-arena w-full object-fill pixelated"
@@ -325,7 +326,7 @@ export function DebateArenaView({
           {/* FOREGROUND WALNUT LAWYER'S DESK + CREAM LEGAL STATIONERY */}
           <section className="relative overflow-hidden rounded-t-lg border-2 border-b-0 border-mahogany-600 bg-mahogany-950 px-3 pb-3 pt-2.5 shadow-2xl sm:px-6 sm:pb-3.5">
             <img
-              src="/ui/lawyer_desk.png"
+              src={assetUrl('ui/lawyer_desk.png')}
               alt=""
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 pixelated"

@@ -269,6 +269,70 @@ impl StageRenderer {
         }
     }
 
+    pub fn trigger_knockout_finale(&mut self) {
+        for i in 0..5 {
+            let fi = i as f32;
+            let spread_y = (fi - 2.0) * 16.0;
+            let is_gold = i % 2 == 0;
+            self.projectiles.push(Projectile {
+                x: 192.0 - fi * 18.0,
+                y: 168.0 + spread_y,
+                vx: 580.0 + fi * 28.0,
+                vy: -spread_y * 0.55,
+                target_x: 472.0,
+                r: 1.0,
+                g: if is_gold { 0.80 } else { 0.30 },
+                b: if is_gold { 0.22 } else { 0.28 },
+                life: 0.0,
+                max_life: 0.62,
+            });
+        }
+        self.shockwaves.push(Shockwave {
+            cx: 320.0,
+            cy: 174.0,
+            radius: 12.0,
+            max_radius: 185.0,
+            r: 255,
+            g: 214,
+            b: 102,
+            life: 0.0,
+            max_life: 0.42,
+        });
+        self.shockwaves.push(Shockwave {
+            cx: 472.0,
+            cy: 170.0,
+            radius: 10.0,
+            max_radius: 145.0,
+            r: 255,
+            g: 112,
+            b: 88,
+            life: 0.0,
+            max_life: 0.48,
+        });
+        for _ in 0..40 {
+            let angle = self.next_rand() * std::f32::consts::TAU;
+            let speed = 60.0 + self.next_rand() * 190.0;
+            let max_life = 0.55 + self.next_rand() * 0.35;
+            let size = if self.next_rand() > 0.45 { 3 } else { 2 };
+            let gold = self.next_rand() > 0.35;
+            self.particles.push(Particle {
+                x: 472.0,
+                y: 168.0,
+                vx: angle.cos() * speed,
+                vy: angle.sin() * speed - 35.0,
+                r: 255,
+                g: if gold { 214 } else { 96 },
+                b: if gold { 92 } else { 78 },
+                size,
+                life: 0.0,
+                max_life,
+            });
+        }
+        self.hit_flash_right = 0.55;
+        self.shake_mag = 7.5;
+        self.shake_timer = 0.45;
+    }
+
     pub fn update_and_render(
         &mut self,
         dt_ms: u64,

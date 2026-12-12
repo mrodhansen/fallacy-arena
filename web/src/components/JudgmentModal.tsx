@@ -1,8 +1,10 @@
 import type { MatchStateSnapshot, ScoredFallacy, StoryOpponent } from '../schemas';
 import { RARITY_BADGE_CLASS } from '../rarityStyles';
+import { assetUrl } from '../assetUrl';
 import { CharacterPortrait } from './CharacterPortrait';
 
 interface JudgmentModalProps {
+  open: boolean;
   snapshot: MatchStateSnapshot;
   nextStoryOpponent: StoryOpponent | null;
   newUnlocks: ScoredFallacy[];
@@ -14,6 +16,7 @@ interface JudgmentModalProps {
 }
 
 export function JudgmentModal({
+  open,
   snapshot,
   nextStoryOpponent,
   newUnlocks,
@@ -23,7 +26,7 @@ export function JudgmentModal({
   onOpenRecord,
   onReturnToMenu,
 }: JudgmentModalProps) {
-  if (snapshot.phase !== 'victory' && snapshot.phase !== 'defeat') return null;
+  if (!open || (snapshot.phase !== 'victory' && snapshot.phase !== 'defeat')) return null;
 
   const isVictory = snapshot.phase === 'victory';
   const totalFallacies = snapshot.history.reduce((acc, t) => acc + t.breakdown.items.length, 0);
@@ -41,7 +44,7 @@ export function JudgmentModal({
     >
       <div className="relative w-full max-w-xl animate-banner-drop rounded border-2 border-paper-400 bg-paper-100 p-6 text-ink-950 shadow-2xl sm:p-8">
         <img
-          src="/ui/wax_seal.png"
+          src={assetUrl('ui/wax_seal.png')}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 -rotate-6 pixelated drop-shadow-lg"

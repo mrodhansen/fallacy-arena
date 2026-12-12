@@ -18,6 +18,30 @@ const RATE_LIMIT_MAX_REQ = 30;
 const RATE_LIMIT_MAX_KEYS = 1000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 
+export function resolveCorsHeaders(
+  reqOrigin: string | undefined,
+  configured: string = CORS_ORIGIN,
+): Record<string, string> {
+  const allowed = configured
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+  if (allowed.length === 0 || allowed.includes('*')) {
+    return {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+    };
+  }
+  const matched = reqOrigin && allowed.includes(reqOrigin) ? reqOrigin : allowed[0]!;
+  return {
+    'Access-Control-Allow-Origin': matched,
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  };
+}
+
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 
 function checkRateLimit(ip: string): { ok: true } | { ok: false; retryAfterSec: number } {
@@ -53,6 +77,7 @@ function getClientIp(req: http.IncomingMessage): string {
 }
 
 function sendJson(
+  req: http.IncomingMessage,
   res: http.ServerResponse,
   status: number,
   body: unknown,
@@ -61,9 +86,7 @@ function sendJson(
   const payload = JSON.stringify(body);
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': CORS_ORIGIN,
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    ...resolveCorsHeaders(req.headers.origin),
     'Cache-Control': 'no-store',
     ...extraHeaders,
   });
@@ -153,17 +176,13 @@ export function createServer(): http.Server {
     const urlPath = (req.url || '/').split('?')[0] || '/';
 
     if (req.method === 'OPTIONS') {
-      res.writeHead(204, {
-        'Access-Control-Allow-Origin': CORS_ORIGIN,
-        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
-      });
+      res.writeHead(204, resolveCorsHeaders(req.headers.origin));
       res.end();
       return;
     }
 
     if (req.method === 'GET' && (urlPath === '/health' || urlPath === '/api/health')) {
-      sendJson(res, 200, {
+      sendJson(req, res, 200, {
         ok: true,
         judge_model: DEFAULT_JUDGE_MODEL,
         opponent_model: DEFAULT_OPPONENT_MODEL,
@@ -177,6 +196,7 @@ export function createServer(): http.Server {
       const rl = checkRateLimit(getClientIp(req));
       if (!rl.ok) {
         sendJson(
+          req,
           res,
           429,
           { error: 'Too many arguments submitted too quickly. Take a breath and retry.' },
@@ -190,7 +210,7 @@ export function createServer(): http.Server {
         rawBody = await readJsonBody(req);
       } catch (err) {
         const isLarge = err instanceof Error && err.message === 'BODY_TOO_LARGE';
-        sendJson(res, isLarge ? 413 : 400, {
+        sendJson(req, res, isLarge ? 413 : 400, {
           error: isLarge ? 'Request body exceeds 16 KB limit.' : 'Request body must be valid JSON.',
         });
         return;
@@ -198,7 +218,7 @@ export function createServer(): http.Server {
 
       const parsed = JudgeRequestSchema.safeParse(rawBody);
       if (!parsed.success) {
-        sendJson(res, 400, {
+        sendJson(req, res, 400, {
           error: 'Invalid debate submission.',
           details: parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`),
         });
@@ -208,13 +228,13 @@ export function createServer(): http.Server {
       const data = parsed.data;
       if (data.mode === 'freeplay') {
         if (!data.persona_id || !catalog.personasById.has(data.persona_id)) {
-          sendJson(res, 400, { error: 'Free Play requires a valid persona_id.' });
+          sendJson(req, res, 400, { error: 'Free Play requires a valid persona_id.' });
           return;
         }
       }
       if (data.mode === 'story' && data.story_context) {
         if (!catalog.storyOpponentsById.has(data.story_context.opponent_id)) {
-          sendJson(res, 400, { error: 'Story Mode requires a valid opponent_id.' });
+          sendJson(req, res, 400, { error: 'Story Mode requires a valid opponent_id.' });
           return;
         }
       }
@@ -253,18 +273,18 @@ export function createServer(): http.Server {
               : Promise.resolve<{ reaction: string; reply: string } | null>(null);
 
         const [verdict, opponentTurn] = await Promise.all([judgePromise, replyPromise]);
-        sendJson(res, 200, {
+        sendJson(req, res, 200, {
           ...verdict,
           opponent_reply: opponentTurn?.reply ?? null,
           opponent_reaction: opponentTurn?.reaction ?? null,
         });
       } catch (err) {
         if (err instanceof UpstreamError) {
-          sendJson(res, err.statusCode, { error: err.message });
+          sendJson(req, res, err.statusCode, { error: err.message });
           return;
         }
         console.error('[server] Unexpected /judge failure:', err instanceof Error ? err.message : 'unknown');
-        sendJson(res, 500, { error: 'Internal server error while judging argument.' });
+        sendJson(req, res, 500, { error: 'Internal server error while judging argument.' });
       }
       return;
     }
@@ -273,6 +293,7 @@ export function createServer(): http.Server {
       const rl = checkRateLimit(getClientIp(req));
       if (!rl.ok) {
         sendJson(
+          req,
           res,
           429,
           { error: 'Rate limit reached. Please wait a moment.' },
@@ -286,7 +307,7 @@ export function createServer(): http.Server {
         rawBody = await readJsonBody(req);
       } catch (err) {
         const isLarge = err instanceof Error && err.message === 'BODY_TOO_LARGE';
-        sendJson(res, isLarge ? 413 : 400, {
+        sendJson(req, res, isLarge ? 413 : 400, {
           error: isLarge ? 'Request body exceeds 16 KB limit.' : 'Request body must be valid JSON.',
         });
         return;
@@ -294,7 +315,7 @@ export function createServer(): http.Server {
 
       const parsed = OpenFreePlaySchema.safeParse(rawBody);
       if (!parsed.success || !catalog.personasById.has(parsed.data.persona_id)) {
-        sendJson(res, 400, { error: 'Valid persona_id and topic (3-200 chars) are required.' });
+        sendJson(req, res, 400, { error: 'Valid persona_id and topic (3-200 chars) are required.' });
         return;
       }
 
@@ -303,18 +324,18 @@ export function createServer(): http.Server {
           personaId: parsed.data.persona_id,
           topic: parsed.data.topic,
         });
-        sendJson(res, 200, opening);
+        sendJson(req, res, 200, opening);
       } catch (err) {
         if (err instanceof UpstreamError) {
-          sendJson(res, err.statusCode, { error: err.message });
+          sendJson(req, res, err.statusCode, { error: err.message });
           return;
         }
-        sendJson(res, 500, { error: 'Failed to generate Free Play opening argument.' });
+        sendJson(req, res, 500, { error: 'Failed to generate Free Play opening argument.' });
       }
       return;
     }
 
-    sendJson(res, 404, { error: 'Not found' });
+    sendJson(req, res, 404, { error: 'Not found' });
   });
 }
 

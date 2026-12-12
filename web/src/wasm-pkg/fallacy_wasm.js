@@ -320,6 +320,9 @@ export class FallacyArenaWasm {
             throw takeFromExternrefTable0(ret[0]);
         }
     }
+    trigger_defeat_animation() {
+        wasm.fallacyarenawasm_trigger_defeat_animation(this.__wbg_ptr);
+    }
     trigger_gavel_slam() {
         wasm.fallacyarenawasm_trigger_gavel_slam(this.__wbg_ptr);
     }

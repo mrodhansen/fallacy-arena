@@ -1,3 +1,5 @@
+import { assetUrl } from './assetUrl';
+
 export type SfxName =
   | 'fallacy_hit'
   | 'gavel_slam'
@@ -17,43 +19,43 @@ export const ALL_SFX: ReadonlyArray<{
     id: 'fallacy_hit',
     label: 'Fallacy Zap',
     description: 'Vertical lightning strike into twin descending harmonic ribbons.',
-    wavUrl: '/sfx/fallacy_hit.wav',
-    spectrogramUrl: '/sfx/spectrograms/fallacy_hit.png',
+    wavUrl: assetUrl('sfx/fallacy_hit.wav'),
+    spectrogramUrl: assetUrl('sfx/spectrograms/fallacy_hit.png'),
   },
   {
     id: 'gavel_slam',
     label: 'Gavel Slam',
     description: 'Full-spectrum crack tapering into a heavy low-frequency wood thump.',
-    wavUrl: '/sfx/gavel_slam.wav',
-    spectrogramUrl: '/sfx/spectrograms/gavel_slam.png',
+    wavUrl: assetUrl('sfx/gavel_slam.wav'),
+    spectrogramUrl: assetUrl('sfx/spectrograms/gavel_slam.png'),
   },
   {
     id: 'combo_fanfare',
     label: 'Combo Fanfare',
     description: 'Three rising stepped harmonic ribbon stacks.',
-    wavUrl: '/sfx/combo_fanfare.wav',
-    spectrogramUrl: '/sfx/spectrograms/combo_fanfare.png',
+    wavUrl: assetUrl('sfx/combo_fanfare.wav'),
+    spectrogramUrl: assetUrl('sfx/spectrograms/combo_fanfare.png'),
   },
   {
     id: 'mythic_strike',
     label: 'Mythic Strike',
     description: 'Sub-bass rumble ignited with high crystalline star sparks.',
-    wavUrl: '/sfx/mythic_strike.wav',
-    spectrogramUrl: '/sfx/spectrograms/mythic_strike.png',
+    wavUrl: assetUrl('sfx/mythic_strike.wav'),
+    spectrogramUrl: assetUrl('sfx/spectrograms/mythic_strike.png'),
   },
   {
     id: 'logic_boo',
     label: 'Genuine Logic Boo',
     description: 'Sad drooping downward trombone ledges.',
-    wavUrl: '/sfx/logic_boo.wav',
-    spectrogramUrl: '/sfx/spectrograms/logic_boo.png',
+    wavUrl: assetUrl('sfx/logic_boo.wav'),
+    spectrogramUrl: assetUrl('sfx/spectrograms/logic_boo.png'),
   },
   {
     id: 'victory_chime',
     label: 'Victory Chime',
     description: 'Four staggered ascending chord bars sustaining together.',
-    wavUrl: '/sfx/victory_chime.wav',
-    spectrogramUrl: '/sfx/spectrograms/victory_chime.png',
+    wavUrl: assetUrl('sfx/victory_chime.wav'),
+    spectrogramUrl: assetUrl('sfx/spectrograms/victory_chime.png'),
   },
 ];
 

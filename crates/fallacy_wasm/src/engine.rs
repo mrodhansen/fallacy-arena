@@ -400,7 +400,27 @@ impl GameEngine {
         }
 
         if self.score >= self.target_score {
-            self.opponent_reaction = None;
+            let cleaned_reaction = verdict
+                .opponent_reaction
+                .as_deref()
+                .map(str::trim)
+                .filter(|r| !r.is_empty())
+                .map(str::to_string);
+            if cleaned_reaction.is_some() {
+                self.opponent_reaction = cleaned_reaction;
+            } else if self.mode == GameMode::Story {
+                if let Some(opp) = find_opponent(&self.opponent_id) {
+                    let reaction = self.pick_story_reaction(opp, &breakdown);
+                    self.opponent_reaction = if reaction.is_empty() {
+                        None
+                    } else {
+                        Some(reaction)
+                    };
+                }
+            } else {
+                self.opponent_reaction =
+                    Some("Impossible—my argument circuits are overloading!".into());
+            }
             self.enter_victory();
         } else {
             self.advance_opponent_turn(&breakdown, verdict.opponent_reply, verdict.opponent_reaction);
@@ -522,6 +542,13 @@ impl GameEngine {
             }
         }
         String::new()
+    }
+
+    pub fn replay_victory_poses(&mut self) {
+        self.player_pose = SpritePose::React;
+        self.opponent_pose = SpritePose::Fainted;
+        self.pose_timer_ms = 0;
+        self.active_speaker = ActiveSpeaker::Player;
     }
 
     fn enter_victory(&mut self) {
@@ -736,6 +763,7 @@ mod tests {
         };
         engine.apply_verdict("All I'm saying is families deserve weekend trails!", v4).unwrap();
         assert_eq!(engine.phase, MatchPhase::Victory);
+        assert!(engine.opponent_reaction.is_some());
         assert!(engine.progress.defeated_opponents.contains("barnaby"));
     }
 

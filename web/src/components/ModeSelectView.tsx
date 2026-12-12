@@ -4,6 +4,7 @@ import type { AiPersona, FreePlayData, MatchStateSnapshot, StoryOpponent } from 
 import { StageCanvas } from './StageCanvas';
 import { CharacterPortrait } from './CharacterPortrait';
 import { soundManager } from '../audio';
+import { assetUrl } from '../assetUrl';
 
 interface ModeSelectViewProps {
   wasm: FallacyArenaWasm;
@@ -114,7 +115,7 @@ export function ModeSelectView({
             className="h-full w-full object-cover opacity-55"
           />
           <img
-            src="/ui/curtain_wings.png"
+            src={assetUrl('ui/curtain_wings.png')}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover pixelated"
@@ -159,7 +160,7 @@ export function ModeSelectView({
         {/* Center Hanging Logo & Mode Switch */}
         <div className="flex flex-col items-center text-center">
           <img
-            src="/ui/logo_fallacy_arena.png"
+            src={assetUrl('ui/logo_fallacy_arena.png')}
             alt="FALLACY ARENA"
             className="h-24 w-auto pixelated drop-shadow-2xl sm:h-28"
           />
@@ -212,7 +213,7 @@ export function ModeSelectView({
                 />
                 {defeatedSet.has(selectedOpponent.id) && (
                   <img
-                    src="/ui/wax_seal.png"
+                    src={assetUrl('ui/wax_seal.png')}
                     alt="Defeated"
                     className="absolute -right-2 bottom-2 h-14 w-14 rotate-12 pixelated drop-shadow-lg"
                   />
@@ -462,7 +463,7 @@ export function ModeSelectView({
                     <span className="font-mono text-sm text-paper-300">Case 0{opp.tier}</span>
                     {beaten && (
                       <img
-                        src="/ui/wax_seal.png"
+                        src={assetUrl('ui/wax_seal.png')}
                         alt="Defeated"
                         className="absolute -right-1.5 -top-1.5 h-7 w-7 rotate-12 pixelated"
                       />
