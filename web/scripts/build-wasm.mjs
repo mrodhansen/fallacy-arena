@@ -17,7 +17,7 @@ const env = {
 
 execFileSync(
   'cargo',
-  ['build', '--offline', '--release', '--target', 'wasm32-unknown-unknown', '-p', 'fallacy_wasm'],
+  ['build', '--locked', '--release', '--target', 'wasm32-unknown-unknown', '-p', 'fallacy_wasm'],
   { cwd: REPO_DIR, stdio: 'inherit', env },
 );
 
