@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CharacterPortrait } from './CharacterPortrait';
 
 interface DefeatSequenceOverlayProps {
@@ -22,6 +22,8 @@ export function DefeatSequenceOverlay({
 }: DefeatSequenceOverlayProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [canSkip, setCanSkip] = useState(false);
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
 
   useEffect(() => {
     if (!open) return;
@@ -30,12 +32,12 @@ export function DefeatSequenceOverlay({
 
     const skipGuardId = window.setTimeout(() => setCanSkip(true), 450);
     const collapseId = window.setTimeout(() => setCollapsed(true), 650);
-    const doneId = window.setTimeout(() => onDone(), 3400);
+    const doneId = window.setTimeout(() => onDoneRef.current(), 3400);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') {
         e.preventDefault();
-        onDone();
+        onDoneRef.current();
       }
     };
     const attachKeyId = window.setTimeout(() => {
@@ -49,7 +51,7 @@ export function DefeatSequenceOverlay({
       window.clearTimeout(attachKeyId);
       window.removeEventListener('keydown', onKey);
     };
-  }, [open, onDone]);
+  }, [open]);
 
   if (!open) return null;
 

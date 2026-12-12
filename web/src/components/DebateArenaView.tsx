@@ -297,7 +297,11 @@ export function DebateArenaView({
         )}
 
         {/* Lower Performance Stack: RPG Character Dialogue Window + Foreground Walnut Lawyer's Desk */}
-        <div className="mx-auto flex w-full max-w-4xl shrink-0 flex-col gap-2">
+        <div
+          className={`mx-auto flex w-full max-w-4xl shrink-0 flex-col gap-2 ${
+            isEnded ? 'pointer-events-none invisible' : ''
+          }`}
+        >
           {/* WIDE CHARACTER DIALOGUE WINDOW — ZERO INTERNAL SCROLLBAR */}
           <section
             aria-label="Opponent argument"

@@ -382,6 +382,10 @@ export function App() {
     setPostTurnStage('none');
   }, [boot, snapshot?.phase]);
 
+  const handleFinishDefeatAnim = useCallback(() => {
+    setPostTurnStage('final_card');
+  }, []);
+
   const handleCloseCourtRecord = useCallback(() => {
     setRecordOpen(false);
     if (postTurnStage === 'score') {
@@ -657,7 +661,7 @@ export function App() {
         defeatQuote={snapshot.current_opponent_text}
         finalScore={snapshot.score}
         targetScore={snapshot.target_score}
-        onDone={() => setPostTurnStage('final_card')}
+        onDone={handleFinishDefeatAnim}
       />
 
       <JudgmentModal

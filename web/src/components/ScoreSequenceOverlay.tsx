@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { TurnScoreBreakdown } from '../schemas';
 import { RARITY_BADGE_CLASS, RARITY_LABEL } from '../rarityStyles';
 
@@ -18,6 +18,8 @@ export function ScoreSequenceOverlay({
   onInspectDetails,
 }: ScoreSequenceOverlayProps) {
   const [revealedCount, setRevealedCount] = useState(0);
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
 
   useEffect(() => {
     if (!breakdown) return;
@@ -29,12 +31,12 @@ export function ScoreSequenceOverlay({
       timers.push(window.setTimeout(() => setRevealedCount(i + 1), 130 * (i + 1)));
     }
     const autoCloseDelay = itemCount > 0 ? Math.min(2600, 1200 + itemCount * 300) : 1900;
-    timers.push(window.setTimeout(() => onDone(), autoCloseDelay));
+    timers.push(window.setTimeout(() => onDoneRef.current(), autoCloseDelay));
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') {
         e.preventDefault();
-        onDone();
+        onDoneRef.current();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -42,7 +44,7 @@ export function ScoreSequenceOverlay({
       for (const id of timers) window.clearTimeout(id);
       window.removeEventListener('keydown', onKey);
     };
-  }, [breakdown, onDone]);
+  }, [breakdown]);
 
   if (!breakdown) return null;
 
