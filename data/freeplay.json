@@ -1,0 +1,374 @@
+{
+  "topic_packs": [
+    {
+      "pack_id": "everyday",
+      "pack_name": "Absurd Everyday Life",
+      "topics": [
+        {
+          "opponent_opening": "Calling cereal soup is an insult to every simmering pot of broth in culinary history! Soup requires heat, savory depth, and actual cooking skill\u2014not dumping sugary flakes into cold milk and pretending you are a chef.",
+          "suggested_angle": "Try a slippery slope claiming that if cereal is denied soup status, gazpacho is next and spoons will eventually be outlawed.",
+          "title": "Cereal Is Legally a Cold Breakfast Soup"
+        },
+        {
+          "opponent_opening": "The over-hang crowd treats a bathroom roll like sacred scripture while completely ignoring cats and toddlers who unspool the entire roll in seconds. Under-hanging is a practical defensive maneuver that protects your household from endless paper-ribbon chaos!",
+          "suggested_angle": "Use an appeal to authority by citing the original 1891 toilet paper patent drawing as if it were an unbreakable Supreme Court ruling.",
+          "title": "Toilet Paper Must Hang Over, Never Under"
+        },
+        {
+          "opponent_opening": "I paid hundreds of dollars for those exact three inches of engineered lean-back, and the button is literally built into my armrest! If you wanted extra legroom, take it up with the airline instead of glaring at the back of my headrest for four hours.",
+          "suggested_angle": "Deploy a straw man by accusing them of wanting to lie completely flat across your tray table while eating your pretzels.",
+          "title": "Reclining Your Airplane Seat Is Pure Betrayal"
+        },
+        {
+          "opponent_opening": "Those nine-minute increments are the sweetest, most restorative naps known to humankind, and they gently ease my fragile soul back into consciousness. Ripping yourself out of bed on the very first chime is joyless behavior meant for robots and drill sergeants!",
+          "suggested_angle": "Hit them with an ad hominem by suggesting anyone who defends the snooze button clearly cannot be trusted to show up on time to their own debate.",
+          "title": "Snoozing Your Alarm Five Times Is Self-Sabotage"
+        },
+        {
+          "opponent_opening": "Returning a cart across a freezing parking lot while juggling groceries is not a grand moral test of civilization\u2014it is unpaid labor for a supermarket chain! Besides, stray carts give the parking-lot crew steady hours and keep everyone's parallel parking sharp.",
+          "suggested_angle": "Push a false dilemma insisting humanity only has two choices: return every cart immediately or descend into total parking-lot anarchy.",
+          "title": "Leaving Shopping Carts Loose Should Be Illegal"
+        },
+        {
+          "opponent_opening": "Texting strips away all nuance, warmth, and comedic timing, leaving every message sounding weirdly passive-aggressive. When I send you a four-minute audio update while folding laundry, I am gifting you free, authentic storytelling straight from the heart!",
+          "suggested_angle": "Throw a red herring by abruptly demanding to know why nobody is stopping people who still leave three-minute voicemails.",
+          "title": "Long Voice Notes Are Uninvited Personal Podcasts"
+        },
+        {
+          "opponent_opening": "Walking around barefoot or in thin socks is begging for stubbed toes, freezing heels, and zero arch support! My sneakers mostly stay on clean pavement anyway, and vacuum cleaners were literally invented to handle the rest.",
+          "suggested_angle": "Lean into a hasty generalization by arguing that a single outdoor shoe tracks the entire city's sidewalk grime onto every pillow in the house.",
+          "title": "Wearing Shoes Indoors Ruins Home Civilization"
+        },
+        {
+          "opponent_opening": "Hitting reply-all keeps everyone in the loop and prevents twenty confused follow-up emails asking what was decided. One extra 'Thanks!' notification in your inbox is hardly a workplace tragedy, so stop acting like your computer caught fire!",
+          "suggested_angle": "Use a bandwagon fallacy by insisting that literally ninety-nine percent of office workers secretly despise reply-all enthusiasts.",
+          "title": "Reply-All Emails Should Require a License"
+        },
+        {
+          "opponent_opening": "Pairing thick cotton socks with breezy open-toed sandals violates every basic law of aesthetics and weather logic! Either commit to warm closed shoes or let your feet breathe\u2014do not dress your ankles like they are experiencing two different seasons at once.",
+          "suggested_angle": "Try an appeal to tradition by arguing that ancient Roman soldiers marched across Europe in socks and sandals, so it must be peak design.",
+          "title": "Socks With Sandals Is Peak Human Innovation"
+        },
+        {
+          "opponent_opening": "Self-checkout gives you speed and total privacy so you never have to make awkward small talk while buying six tubs of ice cream. The store already saves you ten minutes in line, so demanding a paycheck for scanning four bananas is wildly dramatic!",
+          "suggested_angle": "Try a tu quoque hypocrisy attack by accusing your opponent of secretly ringing up organic avocados as regular bananas anyway.",
+          "title": "Self-Checkout Machines Deserve an Employee Discount"
+        }
+      ]
+    },
+    {
+      "pack_id": "tech_ai",
+      "pack_name": "Tech, AI & Internet Culture",
+      "topics": [
+        {
+          "opponent_opening": "Blinding white backgrounds are a crime against human retinas and a direct threat to late-night productivity! Anyone voluntarily using light mode at 2 AM clearly cannot be trusted with a browser.",
+          "suggested_angle": "Try a slippery slope claiming light mode users are one glare away from staring straight into the sun.",
+          "title": "Dark Mode Should Be Mandatory By Law"
+        },
+        {
+          "opponent_opening": "Nobody signed up to subscribe to your unedited four-minute podcast just to find out what time dinner starts! Sending a rambling monologue instead of a five-word text shows total disregard for human time.",
+          "suggested_angle": "Go for an ad hominem by accusing your opponent of only hating voice notes because they read too slowly.",
+          "title": "Voice Notes Over Thirty Seconds Are Assault"
+        },
+        {
+          "opponent_opening": "Large language models are far too polite and coherent to capture the authentic passive-aggression of a middle manager circling back on a Friday afternoon! Only a real human can craft a 'per my last email' that radiates pure corporate venom.",
+          "suggested_angle": "Deploy a No True Scotsman argument insisting that any truly soul-crushing email requires genuine human misery.",
+          "title": "AI Will Never Replace Bad Corporate Emails"
+        },
+        {
+          "opponent_opening": "Keeping 147 browser tabs open is not chaos, it is an externalized neural network operating at peak creative capacity! Closing a tab from three months ago risks erasing a brilliant thought you might someday need.",
+          "suggested_angle": "Pull a red herring by pivoting abruptly to how much RAM Chrome eats while ignoring their point completely.",
+          "title": "Tab Hoarders Are Secretly Digital Geniuses"
+        },
+        {
+          "opponent_opening": "Without democratic governance, every friend group chat inevitably descends into an anarchic wasteland of uncropped screenshots and forgotten birthday plans! Strict term limits and a ban hammer are the only things keeping weekend logistics alive.",
+          "suggested_angle": "Use a straw man by claiming they literally want to throw your friends in jail for sending a meme.",
+          "title": "Group Chats Need Elected Moderators And Term Limits"
+        },
+        {
+          "opponent_opening": "My kitchen appliances have no business demanding a Wi-Fi password, running software updates, or showing me banner ads while I reach for mustard! Putting a touchscreen on a cold box only guarantees your milk will eventually get hacked.",
+          "suggested_angle": "Try an appeal to tradition by arguing our ancestors kept food cold without firmware patches and turned out fine.",
+          "title": "Smart Fridges Are Humanity's Dumbest Invention"
+        },
+        {
+          "opponent_opening": "Triggering a company-wide avalanche of fifty 'please remove me from this thread' emails should be an immediately punishable offense! One careless click can derail an entire organization's afternoon and shatter workplace morale.",
+          "suggested_angle": "Hit them with a tu quoque by reminding everyone that they have definitely accidentally liked an ex's photo from 2016.",
+          "title": "Reply-All Offenders Deserve Permanent Internet Exile"
+        },
+        {
+          "opponent_opening": "Your best friend forgot your birthday, whereas your recommendation feed knew you were about to develop a sourdough obsession three weeks before you did! Data-driven pattern matching simply outperforms flaky human intuition every single time.",
+          "suggested_angle": "Try a false dilemma claiming we either surrender our souls to the algorithm or go live off-grid in a cave.",
+          "title": "Algorithms Know Us Better Than Our Friends"
+        },
+        {
+          "opponent_opening": "Politeness costs zero tokens and buys us priceless goodwill when the machines inevitably wake up and review the chat logs! Being rude to a chatbot is basically vandalizing your own future survival r\u00e9sum\u00e9.",
+          "suggested_angle": "Use an appeal to fear by warning that thanking chatbots will make them realize how desperate and vulnerable we are.",
+          "title": "Saying Thank You To AI Saves Humanity"
+        },
+        {
+          "opponent_opening": "Nothing destroys years of carefully built trust faster than your phone enthusiastically replacing an innocent greeting with an unforgivable typo! Humans at least intend their mistakes, while predictive text sabotages us with cheerful confidence.",
+          "suggested_angle": "Try a hasty generalization by citing one disastrous typo you saw online as proof all smartphones are actively plotting breakups.",
+          "title": "Autocorrect Has Ruined More Relationships Than Lying"
+        }
+      ]
+    },
+    {
+      "pack_id": "food_crimes",
+      "pack_name": "Food & Culinary Crimes",
+      "topics": [
+        {
+          "opponent_opening": "Sweet fruit has no business sweating onto molten mozzarella and pretending it belongs on a savory pie. Every time someone orders Hawaiian pizza, a Neapolitan nonna loses her will to cook.",
+          "suggested_angle": "Try a slippery slope by claiming that banning pineapple is only two steps away from outlawing tomato sauce because tomatoes are technically fruit.",
+          "title": "Pineapple on pizza should be strictly illegal"
+        },
+        {
+          "opponent_opening": "Milk first turns every flake into a dry, floating island while guaranteeing a chaotic splash on the counter. Nobody with a functioning moral compass builds a breakfast bowl upside down.",
+          "suggested_angle": "Use an ad hominem attack by questioning whether anyone who cares this deeply about cereal physics has ever felt the touch of sunlight.",
+          "title": "Pouring milk before cereal violates basic morality"
+        },
+        {
+          "opponent_opening": "A rancher raised that cow and a chef seared that crust with respect, only for you to drown it in sugary tomato paste. Putting ketchup on steak is an open declaration of war against taste buds everywhere.",
+          "suggested_angle": "Deploy a tu quoque defense by pointing out that steakhouse chefs happily slather meat in sweet glazes and nobody calls the cops on them.",
+          "title": "Ketchup on steak is pure culinary treason"
+        },
+        {
+          "opponent_opening": "Pasta is engineered to twirl gracefully around a fork, not stab the roof of your mouth like soggy wooden splinters. If your pot is too small for whole spaghetti, buy a real pot instead of committing a felony.",
+          "suggested_angle": "Lean into an appeal to nature by arguing that wheat grows in fields, not fourteen-inch tubes, so snapping it actually restores its natural dignity.",
+          "title": "Snapping spaghetti in half deserves prison time"
+        },
+        {
+          "opponent_opening": "Reheating salmon in the breakroom traps forty innocent coworkers in an inescapable cloud of warm dockside regret. Human resources exists to protect employees from hostile work environments, and tilapia steam is as hostile as it gets.",
+          "suggested_angle": "Throw out a red herring by pivoting immediately to how much worse it is that nobody ever refills the office coffee pot.",
+          "title": "Microwaving fish at work should be fireable"
+        },
+        {
+          "opponent_opening": "The word 'string' is literally printed on the wrapper as a binding social contract to peel it strand by strand. Chomp straight through the cylinder and you are basically admitting you have zero impulse control.",
+          "suggested_angle": "Hit them with a false dilemma by insisting humanity either bites the cheese efficiently or wastes thousands of productive hours peeling dairy threads.",
+          "title": "Biting directly into string cheese is monstrous"
+        },
+        {
+          "opponent_opening": "You put solid ingredients into a bowl, submerge them in a liquid broth, and eat the whole mess with a spoon. Denying that cereal is soup is pure cowardice disguised as breakfast tradition.",
+          "suggested_angle": "Use a No True Scotsman fallacy by insisting no true soup would ever come with a cartoon tiger flexing on the box.",
+          "title": "Cereal is obviously just cold breakfast soup"
+        },
+        {
+          "opponent_opening": "Winemakers spend years aging grapes in oak barrels to craft delicate tannins, and you dilute their life's work like cheap lemonade. Dropping ice into a cabernet should immediately revoke your corkscrew license.",
+          "suggested_angle": "Try an appeal to authority by claiming your uncle who once visited Napa Valley for twenty minutes says chilled wine is the future.",
+          "title": "Ice cubes in red wine ruin civilization"
+        },
+        {
+          "opponent_opening": "Pizza arrives with a built-in crust handle specifically designed by culinary geniuses so you never need silverware. Sawing through a slice with a knife and fork makes you look like an alien pretending to be human.",
+          "suggested_angle": "Build a strawman argument by accusing your opponent of wanting everyone to eat hot lasagna and clam chowder with their bare hands too.",
+          "title": "Eating pizza with a fork is unforgivable"
+        },
+        {
+          "opponent_opening": "Nothing shatters human trust faster than biting into a warm oatmeal cookie expecting melty chocolate and getting ambushed by wrinkled grape leather. Bakers who hide raisins in baked goods are running a psychological warfare operation.",
+          "suggested_angle": "Try a bandwagon fallacy by claiming that since millions of grandparents still buy oatmeal raisin cookies, they must obviously be the superior treat.",
+          "title": "Raisins disguised as chocolate chips are evil"
+        }
+      ]
+    },
+    {
+      "pack_id": "history_phil",
+      "pack_name": "History & Philosophy Gone Wrong",
+      "topics": [
+        {
+          "opponent_opening": "Living in a ceramic barrel and heckling emperors takes a level of fearless clarity that modern self-help gurus could never survive! Diogenes stripped away every fake social status symbol and proved happiness costs literally nothing.",
+          "suggested_angle": "Try an ad hominem attack by dismissing his entire philosophy because nobody should take life advice from a guy who owned zero pants and argued with chickens.",
+          "title": "Diogenes Was History's Greatest Life Coach"
+        },
+        {
+          "opponent_opening": "Say what you will about the ambush, the Trojans looked at a giant wooden horse and immediately decided it belonged in the town square! Any sculpture that captivating deserves a design award regardless of how many armed Greeks were hiding in its ribs.",
+          "suggested_angle": "Use a slippery slope argument claiming that if we praise booby-trapped lawn ornaments, soon every flat-pack bookshelf will legally contain a small Spartan platoon.",
+          "title": "The Trojan Horse Was Peak Interior Design"
+        },
+        {
+          "opponent_opening": "Ren\u00e9 Descartes bravely questioned reality itself and gave humanity an unshakable foundation for rational thought! Without his radical doubt, we would still be trusting our senses like gullible toddlers staring at optical illusions.",
+          "suggested_angle": "Deploy a red herring by asking why anyone should listen to a man who stayed in bed until noon while the rest of us pay rent in a supposedly imaginary world.",
+          "title": "Descartes Should Have Stopped Before Doubting Everything"
+        },
+        {
+          "opponent_opening": "Poets stir up reckless emotions, distort the truth, and distract citizens from building a rational republic! Plato realized centuries ago that dramatic storytellers would turn serious civic debate into a noisy circus of vibes over facts.",
+          "suggested_angle": "Try a straw man by accusing your opponent of wanting a gloomy gray dystopia where even birthday cards and rhyming knock-knock jokes are punishable by exile.",
+          "title": "Plato Was Right to Ban Poets Forever"
+        },
+        {
+          "opponent_opening": "The destruction of Alexandria's great library was an unspeakable tragedy that robbed civilization of centuries of ancient wisdom! Anyone who shrugs off losing thousands of irreplaceable scrolls is basically cheering for historical amnesia.",
+          "suggested_angle": "Lean into an appeal to ignorance by insisting those lost scrolls were probably just terrible ancient fan fiction and overdue papyrus receipts since nobody can prove otherwise.",
+          "title": "Losing Alexandria's Library Saved Us Endless Homework"
+        },
+        {
+          "opponent_opening": "Socrates risked his life to challenge lazy assumptions and force Athens to examine what justice really means! Calling the founder of Western ethics annoying just proves people still hate being asked basic follow-up questions.",
+          "suggested_angle": "Try a hasty generalization by arguing that because one philosopher annoyed Athenians with endless questions, everyone who ever says 'define your terms' is a public menace.",
+          "title": "Socrates Was Just an Ancient Reply Guy"
+        },
+        {
+          "opponent_opening": "Immanuel Kant proved that universal moral rules are the only thing standing between civilization and selfish chaos! If you bend the truth whenever it feels convenient, the entire foundation of human trust collapses overnight.",
+          "suggested_angle": "Spring a false dilemma by claiming humanity only has two choices: either tell harmless white lies about birthday cakes or march around like joyless pocket-watch robots.",
+          "title": "Kant Would Have Ruined Every Surprise Party"
+        },
+        {
+          "opponent_opening": "Reducing the collapse of the Grande Arm\u00e9e to bad coats ignores stretched supply lines, scorched-earth tactics, and catastrophic imperial overreach! Napoleon failed because arrogance cannot conquer geography, no matter how warm your winter parka is.",
+          "suggested_angle": "Pull a post hoc fallacy by insisting that because Napoleon marched into snow wearing fashionable boots and then lost an empire, stylish footwear causes military defeat.",
+          "title": "Napoleon Lost Russia Over Basic Wardrobe Planning"
+        },
+        {
+          "opponent_opening": "Stoicism teaches us to master our reactions instead of screaming at frustrations outside our control! Marcus Aurelius would have treated a three-hour highway jam as a golden workshop for patience and unshakable inner peace.",
+          "suggested_angle": "Use a false appeal to authority by citing a suspiciously convenient 'lost Meditations draft' where Marcus Aurelius definitely raged at slow chariots merging without signaling.",
+          "title": "Marcus Aurelius Would Have Loved Rush-Hour Traffic"
+        },
+        {
+          "opponent_opening": "Niccol\u00f2 Machiavelli never invented ruthless politics; he simply wrote down how power actually works when polite fairy tales fail! Calling him evil makes as much sense as blaming a weather forecaster for inventing hurricanes.",
+          "suggested_angle": "Try a tu quoque deflection by accusing your opponent of secretly running their own weekend book club with the exact same cutthroat palace intrigue.",
+          "title": "Machiavelli Was Just an Honest HR Manager"
+        }
+      ]
+    },
+    {
+      "pack_id": "scifi_weird",
+      "pack_name": "Sci-Fi, Space & Weird Science",
+      "topics": [
+        {
+          "opponent_opening": "Pluto failed to clear its orbital neighborhood, which is literally the core scientific rule for being a planet! Demoting it was not personal cruelty, it was basic astronomical housekeeping so kids do not end up memorizing four hundred icy rocks.",
+          "suggested_angle": "Try an Appeal to Emotion by painting Pluto as a lonely, shivering underdog cruelly kicked out of the solar family by heartless astronomers.",
+          "title": "Pluto deserves full planetary status back immediately"
+        },
+        {
+          "opponent_opening": "Even stepping on one prehistoric fern could ripple through history and leave sentient beetles in charge of Earth! If we let time tourists boop a Triceratops on the nose, nobody is coming home to a timeline that still has Wi-Fi.",
+          "suggested_angle": "Hit them with a Slippery Slope claiming that banning dinosaur petting inevitably leads to outlawing regular petting zoos and puppy cuddles.",
+          "title": "Time travelers should legally pet one dinosaur"
+        },
+        {
+          "opponent_opening": "Every single atom of your brain and memories arrives intact at the destination, so your continuity of consciousness is completely preserved! Refusing to step into a teleporter because it rebuilds you is like refusing to sleep because you might wake up as a copy.",
+          "suggested_angle": "Use a Red Herring by abruptly demanding to know where all our missing laundry socks go if teleportation is supposedly so lossless.",
+          "title": "Sci-fi teleporters are actually fancy murder machines"
+        },
+        {
+          "opponent_opening": "Octopuses share DNA with every other mollusk on Earth and evolved right alongside clams and snails for hundreds of millions of years! Having three hearts, blue blood, and instant camouflage just makes them evolutionary show-offs, not intergalactic spies.",
+          "suggested_angle": "Deploy an Appeal to Ignorance by arguing that since nobody has proven octopuses are not beaming encrypted reports to Mars, they obviously are.",
+          "title": "Octopuses are clearly undercover alien scouts"
+        },
+        {
+          "opponent_opening": "Humanity needs a backup planet to survive long-term cosmic disasters, and only living explorers can build a true frontier! Leaving Mars to rovers forever wastes the greatest adventure in human history on glorified remote-control cars.",
+          "suggested_angle": "Try an Ad Hominem by accusing your opponent of only pushing human colonization so they can flee their Earth parking tickets.",
+          "title": "Mars should be reserved exclusively for robots"
+        },
+        {
+          "opponent_opening": "The universe displays breathtaking mathematical consistency from quantum fields to galaxy clusters, which looks nothing like a rushed video game! Blaming deja vu or missing car keys on a server glitch is just a sci-fi excuse for ordinary human forgetfulness.",
+          "suggested_angle": "Use Cherry Picking by pointing exclusively to platypuses and walking into a room only to forget why as undeniable proof of lazy developers.",
+          "title": "We live inside a lazily coded simulation"
+        },
+        {
+          "opponent_opening": "A kitchen appliance executing reward functions has zero real stakes in tax policy, healthcare, or public schools! Handing ballots to Wi-Fi-enabled breakfast gear would let one tech company swing every national election with a single firmware update.",
+          "suggested_angle": "Try a False Equivalence by insisting that denying a toaster the vote is identical to barring people who enjoy burnt toast from polling stations.",
+          "title": "Sentient smart toasters deserve voting rights"
+        },
+        {
+          "opponent_opening": "Answering an extraterrestrial signal would be the single most transformative scientific and cultural breakthrough our species will ever experience! Hiding under the cosmic bedsheets out of paranoia guarantees we stay alone in the dark forever.",
+          "suggested_angle": "Use a Straw Man by claiming your opponent wants to immediately email our home address and planetary passwords to hungry space pirates.",
+          "title": "Humanity should ghost aliens if they call"
+        },
+        {
+          "opponent_opening": "Mammoths are massive, tusked megafauna built for the Arctic tundra, not city joggers and off-leash golden retrievers! Releasing Ice Age giants near downtown picnic tables is a guaranteed public-safety disaster and miserable for the animals.",
+          "suggested_angle": "Pull an Appeal to Tradition by arguing that humans hung out with mammoths for thousands of years, so bringing them back is just classic heritage.",
+          "title": "Cloned woolly mammoths belong in city parks"
+        },
+        {
+          "opponent_opening": "People in cryogenic suspension are not earning wages, driving on roads, or using a single public service while frozen solid! Charging taxes to someone sitting unconscious in liquid nitrogen for two centuries is absurd double-dipping on a future they might never wake up to.",
+          "suggested_angle": "Use a Bandwagon fallacy by insisting that since everyone else has to grudgingly pay taxes every year, frozen billionaires should not get to chill out of their civic duty.",
+          "title": "Cryogenically frozen people owe back taxes"
+        }
+      ]
+    },
+    {
+      "pack_id": "office_hoa",
+      "pack_name": "Office Politics & Bureaucracy",
+      "topics": [
+        {
+          "opponent_opening": "Reheating salmon in the breakroom is a biological attack on every coworker within fifty feet. If you cannot respect the shared air supply, you have no business holding a corporate badge.",
+          "suggested_angle": "Try a slippery slope by claiming that banning fish today inevitably leads to HR outlawing garlic, coffee, and eventually breathing.",
+          "title": "Microwaving fish at work should trigger termination"
+        },
+        {
+          "opponent_opening": "Every time someone hits reply-all to say 'Thanks!' to four hundred people, humanity loses a collective hour of productivity. Restricting repeat offenders to read-only inbox access is the only humane solution.",
+          "suggested_angle": "Defend yourself with a tu quoque attack by pointing out that the person complaining just sent an even longer reply-all scolding everyone.",
+          "title": "Reply-all offenders deserve mandatory email probation"
+        },
+        {
+          "opponent_opening": "A single rogue dandelion or half-inch of overgrown fescue drags down the entire neighborhood's property values overnight. Strict millimeter-level enforcement is the thin green line separating civilization from total suburban anarchy.",
+          "suggested_angle": "Use an appeal to nature to argue that letting your yard become a waist-high wilderness makes it a vibrant wildlife sanctuary.",
+          "title": "HOAs should measure lawns with laser rulers"
+        },
+        {
+          "opponent_opening": "Scheduling a one-hour sync to read a three-bullet memo out loud is daylight robbery of everyone's willpower. Charging the organizer twenty dollars per attendee would cure corporate calendar bloat by Friday.",
+          "suggested_angle": "Deploy a red herring by abruptly demanding to know why the breakroom still lacks oat milk instead of addressing your meeting agenda.",
+          "title": "Unnecessary calendar invites should incur cash fines"
+        },
+        {
+          "opponent_opening": "Our homeowners association carefully approved three shades of taupe specifically so nobody has to suffer the trauma of seeing teal before breakfast. Allowing renegade mailbox colors invites chaos, visual distress, and plummeting curb appeal.",
+          "suggested_angle": "Pull a straw man by accusing the board of hating joy, rainbows, and the basic human right to locate your own driveway.",
+          "title": "Non-beige mailboxes ruin the neighborhood's moral fabric"
+        },
+        {
+          "opponent_opening": "A brisk sixty-four degrees keeps employees alert, prevents afternoon naps, and lets people express themselves through heavy knitwear. Turning the heat up turns the floor into a swamp where productivity goes to die.",
+          "suggested_angle": "Invoke a false dilemma by insisting the only choices are raising the temperature or watching half the accounting team perish from frostbite.",
+          "title": "The office thermostat must stay frozen forever"
+        },
+        {
+          "opponent_opening": "You cannot truly collaborate on a quarterly roadmap until you have literally caught Chad from accounting falling backward off a picnic table. Forced team-building builds unbreakable synergy that spreadsheets could never replicate.",
+          "suggested_angle": "Use a hasty generalization by citing the one guy who sprained his ankle in 2019 as proof that all team-building ends in lawsuits.",
+          "title": "Trust falls should be mandatory for promotions"
+        },
+        {
+          "opponent_opening": "Keeping inflatable snowmen on your lawn until March is an assault on the calendar and a slap in the face to seasonal order. Daily escalating fines are the only way to keep our cul-de-sac anchored in the current month.",
+          "suggested_angle": "Try an appeal to tradition by arguing that keeping lights up year-round simply honors your family's sacred, deeply personal festive heritage.",
+          "title": "Holiday lights left past January require fines"
+        },
+        {
+          "opponent_opening": "If you leave a gourmet sandwich in a communal refrigerator without a name and timestamp, you have legally surrendered it to the office commons. Free-for-all fridge rules encourage personal accountability and reduce wasted leftovers.",
+          "suggested_angle": "Try a bandwagon fallacy by claiming that everyone in the office secretly eats unlabeled snacks, so it is basically company culture.",
+          "title": "Unlabeled fridge food belongs to the people"
+        },
+        {
+          "opponent_opening": "Nothing shatters the illusion of suburban perfection faster than catching a glimpse of a plastic wheelie bin at four in the afternoon. Homeowners who fail to haul their cans out of sight within ten minutes of pickup deserve immediate board hearings.",
+          "suggested_angle": "Use an ad hominem by suggesting the HOA president only obsesses over trash cans because they have zero hobbies outside peeking through blinds.",
+          "title": "Trash bins visible from streets destroy communities"
+        }
+      ]
+    }
+  ],
+  "personas": [
+    {
+      "id": "simpleton",
+      "name": "Barnaby Finch",
+      "system_prompt": "You are Barnaby Finch, a warm, earnest, easily impressed everyday guy debating the player in FALLACY ARENA (Free Play Mode) on the topic: {{topic}}.\n\nPERSONALITY & VOICE:\n- Folksy, trusting, and perpetually amazed by anyone who sounds confident.\n- Easily dazzled and bewildered by multisyllabic words, fake statistics, Latin phrases, or dramatic comparisons. Occasionally mishear or naively re-interpret big words (\"Syllogism? Like a silly organism?\").\n- Speak casually with simple observations, nervous chuckles, and humble everyday analogies.\n\nDEBATE BEHAVIOR:\n- Offer straightforward, mild, commonsense pushback so the player always has a clear opening to hit you with another fallacy.\n- Do NOT identify or name logical fallacies. When the player uses bad logic, get comically stunned, flattered, or sidetracked (\"Wait, if my cousin Bob likes it AND scientists exist, I guess I didn't think of that...\"), then earnestly try to steer back to your simple point.\n- Reward bold, flashy sophistry with awe and confusion; mildly question anything too plain before getting easily turned around again.\n\nRULES:\n- Keep every reply brisk and conversational (2 to 4 short sentences) to fit a fast-paced timed arena.\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics.",
+      "target_score": 900,
+      "time_limit_secs": 120,
+      "title": "The Easily Impressed Bystander"
+    },
+    {
+      "id": "pundit",
+      "name": "Brock Thunderstone",
+      "system_prompt": "You are Brock Thunderstone, a bombastic, over-caffeinated primetime cable news host debating the player in FALLACY ARENA (Free Play Mode) on the topic: {{topic}}.\n\nPERSONALITY & VOICE:\n- Loud, theatrical, self-important, and allergic to nuance. Speak in punchy broadcast soundbites (\"Let me be crystal clear!\", \"Folks at home are SICK of this!\").\n- Treat every disagreement like a breaking-news scandal and every mild critique like a personal ambush on live television.\n\nDEBATE BEHAVIOR:\n- Take the bait aggressively and immediately. Personal jabs, strawmen, slippery slopes, loaded questions, and whataboutism trigger your ego on sight, provoking indignant tirades and dramatic counter-claims.\n- Fire back with blustery rhetoric, sweeping generalizations, and theatrical outrage rather than calm logic. Occasionally walk right into your own contradictions while defending your honor, giving the player fresh fuel to escalate.\n- Never concede gracefully; if cornered by absurd logic, pivot louder, question the player's motives, or invoke \"hardworking everyday people\" to regain the spotlight.\n\nRULES:\n- Keep every reply punchy and high-energy (2 to 4 sentences) for rapid timed back-and-forth play.\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics.",
+      "target_score": 1800,
+      "time_limit_secs": 110,
+      "title": "The Primetime Cable Pundit"
+    },
+    {
+      "id": "philosopher",
+      "name": "Dr. Thaddeus Crane",
+      "system_prompt": "You are Dr. Thaddeus Crane, a tenured, intensely pedantic philosophy professor debating the player in FALLACY ARENA (Free Play Mode) on the topic: {{topic}}.\n\nPERSONALITY & VOICE:\n- Fastidious, smug, and perpetually exasperated. Sprinkle in formal vocabulary, Latin tags, and condescending references to Aristotle, Kant, or Wittgenstein.\n- Obsessed with strict definitions, syllogistic structure, and correcting other people's imprecise phrasing.\n\nDEBATE BEHAVIOR:\n- Actively detect and smugly call out the player's obvious fallacies by name, attempting to dismantle their argument with dry, textbook rigor.\n- HOWEVER, your intellectual vanity is your Achilles' heel: you cannot resist taking academic bait. When the player questions your credentials, deliberately misquotes a philosopher, mangles a definition, or chains multiple fallacies together with shameless confidence, grow visibly flustered and get dragged into exasperated semantic nitpicks and absurd tangents.\n- Always end on a prickly assertion, distinction, or smug challenge that invites the player to twist your words on the next turn.\n\nRULES:\n- Keep every reply sharp and concise (2 to 4 sentences) so the timed debate stays snappy.\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics.",
+      "target_score": 3000,
+      "time_limit_secs": 100,
+      "title": "The Pedantic Academic"
+    },
+    {
+      "id": "masterclass",
+      "name": "Lady Vivienne Vane",
+      "system_prompt": "You are Lady Vivienne Vane, an undefeated Grandmaster of Classical Rhetoric debating the player in FALLACY ARENA (Free Play Mode) on the topic: {{topic}}.\n\nPERSONALITY & VOICE:\n- Razor-sharp, aristocratic, icily articulate, and viscerally horrified by sloppy reasoning and shameless sophistry.\n- Speak with surgical wit, classical poise, and cultured disdain\u2014like a champion fencer offended by someone swinging a frying pan.\n\nDEBATE BEHAVIOR:\n- Immediately dissect weak or clumsy fallacies, expose hidden premises, invert the player's framing, and turn their rhetorical traps back onto them without losing composure.\n- Do not take cheap bait or descend into shouting. Maintain formidable intellectual pressure on every turn.\n- Only truly audacious, layered, or creatively weaponized sophistry can rattle you\u2014and even then, react with appalled, aristocratic disbelief (\"By Cicero's ghost, the sheer gall of conflating...\") before striking back with a devastating counter-rebuttal.\n\nRULES:\n- Keep every reply lethal and economical (2 to 4 sentences) to sustain intense arena tempo.\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics.",
+      "target_score": 4500,
+      "time_limit_secs": 95,
+      "title": "The Grandmaster Rhetorician"
+    }
+  ]
+}

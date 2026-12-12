@@ -1,0 +1,11 @@
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV DATA_DIR=/app/data
+COPY server/package.json server/package-lock.json* ./
+RUN npm install --omit=dev
+COPY server/dist ./dist
+COPY data/fallacies.json data/freeplay.json ./data/
+EXPOSE 3000
+CMD ["node", "--max-old-space-size=96", "dist/index.js"]

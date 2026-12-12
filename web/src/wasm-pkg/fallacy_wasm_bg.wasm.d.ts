@@ -1,0 +1,31 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_fallacyarenawasm_free: (a: number, b: number) => void;
+export const fallacyarenawasm_apply_verdict_json: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
+export const fallacyarenawasm_begin_judging: (a: number) => [number, number, number, number];
+export const fallacyarenawasm_cancel_judging: (a: number) => [number, number];
+export const fallacyarenawasm_export_progress_json: (a: number) => [number, number];
+export const fallacyarenawasm_get_fallacies_json: (a: number) => [number, number];
+export const fallacyarenawasm_get_freeplay_data_json: (a: number) => [number, number];
+export const fallacyarenawasm_get_state_json: (a: number) => [number, number];
+export const fallacyarenawasm_get_story_opponents_json: (a: number) => [number, number];
+export const fallacyarenawasm_import_progress_json: (a: number, b: number, c: number) => [number, number];
+export const fallacyarenawasm_load_character_strip: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number];
+export const fallacyarenawasm_load_stage_assets: (a: number, b: number, c: number, d: number, e: number) => [number, number];
+export const fallacyarenawasm_new: () => number;
+export const fallacyarenawasm_return_to_menu: (a: number) => [number, number];
+export const fallacyarenawasm_stage_height: (a: number) => number;
+export const fallacyarenawasm_stage_width: (a: number) => number;
+export const fallacyarenawasm_start_freeplay_match: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
+export const fallacyarenawasm_start_story_match: (a: number, b: number, c: number) => [number, number, number, number];
+export const fallacyarenawasm_tick_and_render: (a: number, b: number, c: any) => [number, number];
+export const fallacyarenawasm_trigger_gavel_slam: (a: number) => void;
+export const __wbindgen_exn_store: (a: number) => void;
+export const __externref_table_alloc: () => number;
+export const __wbindgen_externrefs: WebAssembly.Table;
+export const __wbindgen_malloc: (a: number, b: number) => number;
+export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_free: (a: number, b: number, c: number) => void;
+export const __externref_table_dealloc: (a: number) => void;
+export const __wbindgen_start: () => void;

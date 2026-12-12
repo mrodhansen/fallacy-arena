@@ -1,0 +1,171 @@
+import { z } from 'zod';
+
+export const RaritySchema = z.enum(['common', 'uncommon', 'rare', 'arcane', 'mythic']);
+export type Rarity = z.infer<typeof RaritySchema>;
+
+export const FallacyEntrySchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  latin_or_alias: z.string(),
+  rarity: RaritySchema,
+  base_points: z.number().int(),
+  short_def: z.string(),
+  example: z.string(),
+  detection_cue: z.string(),
+  subtle_tip: z.string(),
+  judge_quip: z.string(),
+});
+export type FallacyEntry = z.infer<typeof FallacyEntrySchema>;
+
+export const StoryRoundSchema = z.object({
+  round: z.number().int(),
+  stance: z.string(),
+  spiel: z.string(),
+});
+
+export const StoryOpponentSchema = z.object({
+  id: z.string(),
+  tier: z.number().int(),
+  name: z.string(),
+  title: z.string(),
+  venue: z.string(),
+  target_score: z.number().int(),
+  time_limit_secs: z.number().int(),
+  topic: z.string(),
+  bio: z.string(),
+  intro_line: z.string(),
+  rounds: z.array(StoryRoundSchema),
+  victory_line: z.string(),
+  defeat_line: z.string(),
+  visual_prompt_notes: z.string(),
+});
+export type StoryOpponent = z.infer<typeof StoryOpponentSchema>;
+
+export const FreePlayTopicSchema = z.object({
+  title: z.string(),
+  opponent_opening: z.string(),
+  suggested_angle: z.string(),
+});
+export type FreePlayTopic = z.infer<typeof FreePlayTopicSchema>;
+
+export const TopicPackSchema = z.object({
+  pack_id: z.string(),
+  pack_name: z.string(),
+  topics: z.array(FreePlayTopicSchema),
+});
+export type TopicPack = z.infer<typeof TopicPackSchema>;
+
+export const AiPersonaSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  title: z.string(),
+  target_score: z.number().int(),
+  time_limit_secs: z.number().int(),
+  system_prompt: z.string(),
+});
+export type AiPersona = z.infer<typeof AiPersonaSchema>;
+
+export const FreePlayDataSchema = z.object({
+  topic_packs: z.array(TopicPackSchema),
+  personas: z.array(AiPersonaSchema),
+});
+export type FreePlayData = z.infer<typeof FreePlayDataSchema>;
+
+export const ScoredFallacySchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  rarity: RaritySchema,
+  base_points: z.number().int(),
+  use_count_in_match: z.number().int(),
+  decay_multiplier: z.number(),
+  cleverness: z.number().int(),
+  cleverness_multiplier: z.number(),
+  stealth_multiplier: z.number(),
+  subtotal_points: z.number().int(),
+  quote: z.string(),
+  explanation: z.string(),
+  judge_quip: z.string(),
+  is_new_unlock: z.boolean(),
+  is_stealth: z.boolean(),
+  counted_for_combo: z.boolean(),
+});
+export type ScoredFallacy = z.infer<typeof ScoredFallacySchema>;
+
+export const TurnScoreBreakdownSchema = z.object({
+  total_points: z.number().int(),
+  combo_count: z.number().int(),
+  combo_multiplier: z.number(),
+  avg_cleverness: z.number(),
+  stealth_bonus_triggered: z.boolean(),
+  genuine_logic_penalty: z.boolean(),
+  time_penalty_ms: z.number().int(),
+  highest_rarity: RaritySchema.nullable(),
+  items: z.array(ScoredFallacySchema),
+  judge_quip: z.string(),
+});
+export type TurnScoreBreakdown = z.infer<typeof TurnScoreBreakdownSchema>;
+
+export const TranscriptTurnSchema = z.object({
+  turn_index: z.number().int(),
+  opponent_spiel: z.string(),
+  player_argument: z.string(),
+  breakdown: TurnScoreBreakdownSchema,
+});
+export type TranscriptTurn = z.infer<typeof TranscriptTurnSchema>;
+
+export const ProgressSnapshotSchema = z.object({
+  unlocked_fallacies: z.array(z.string()),
+  defeated_opponents: z.array(z.string()),
+  best_scores: z.record(z.string(), z.number().int()),
+});
+export type ProgressSnapshot = z.infer<typeof ProgressSnapshotSchema>;
+
+export const MatchStateSnapshotSchema = z.object({
+  mode: z.enum(['story', 'free_play']),
+  phase: z.enum(['menu', 'active', 'judging', 'victory', 'defeat']),
+  opponent_id: z.string(),
+  opponent_name: z.string(),
+  opponent_title: z.string(),
+  opponent_sprite_id: z.string(),
+  venue: z.string(),
+  topic: z.string(),
+  persona_id: z.string().nullable(),
+  round_index: z.number().int(),
+  score: z.number().int(),
+  target_score: z.number().int(),
+  remaining_ms: z.number().int(),
+  total_ms: z.number().int(),
+  timer_paused: z.boolean(),
+  active_speaker: z.enum(['opponent', 'player', 'judge']),
+  current_opponent_text: z.string(),
+  current_crowd_bark: z.string(),
+  last_breakdown: TurnScoreBreakdownSchema.nullable(),
+  history: z.array(TranscriptTurnSchema),
+  progress: ProgressSnapshotSchema,
+  pending_sfx: z.array(z.string()),
+});
+export type MatchStateSnapshot = z.infer<typeof MatchStateSnapshotSchema>;
+
+export const JudgeApiResponseSchema = z.object({
+  fallacies: z.array(
+    z.object({
+      id: z.string(),
+      cleverness: z.number().int().min(1).max(10),
+      quote: z.string(),
+      explanation: z.string(),
+    }),
+  ),
+  genuine_logic_detected: z.boolean(),
+  judge_quip: z.string(),
+  opponent_reply: z.string().nullable(),
+});
+export type JudgeApiResponse = z.infer<typeof JudgeApiResponseSchema>;
+
+export const FreePlayOpenResponseSchema = z.object({
+  opening_spiel: z.string().min(1),
+});
+
+export function parseJsonBoundary<T>(rawJson: string, schema: z.ZodType<T>): T {
+  const parsed: unknown = JSON.parse(rawJson);
+  return schema.parse(parsed);
+}
