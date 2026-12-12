@@ -49,7 +49,6 @@ interface PendingCaseIntro {
   opponentPosition: string;
   playerPosition: string;
   targetScore: number;
-  timeLimitSecs: number;
   showFirstMatchGuide: boolean;
   freeplayPayload?: {
     personaId: string;
@@ -106,18 +105,10 @@ export function App() {
     [],
   );
 
-  // Sync WASM match clock pause whenever any overlay (intro, verdict stamps, grimoire, record, studio) is open!
-  const anyOverlayPausesClock = Boolean(
+  // Track whether any modal or overlay is currently covering the courtroom textarea
+  const anyOverlayOpen = Boolean(
     pendingIntro || verdictBanner || grimoireOpen || recordOpen || studioOpen,
   );
-  useEffect(() => {
-    if (!boot || !snapshot || snapshot.phase === 'menu') return;
-    const nextSnap = parseJsonBoundary(
-      boot.wasm.set_ui_paused(anyOverlayPausesClock),
-      MatchStateSnapshotSchema,
-    );
-    setSnapshot(nextSnap);
-  }, [boot, anyOverlayPausesClock, snapshot?.phase]);
 
   // Boot WASM module + stage albedo + stage normal map + player sprite + persisted progress
   useEffect(() => {
@@ -270,7 +261,6 @@ export function App() {
         opponentPosition: opp.opponent_position,
         playerPosition: opp.player_position,
         targetScore: opp.target_score,
-        timeLimitSecs: opp.time_limit_secs,
         showFirstMatchGuide: isFirstMatch || opp.tier === 1,
       });
     },
@@ -297,7 +287,6 @@ export function App() {
         opponentPosition,
         playerPosition,
         targetScore: persona.target_score,
-        timeLimitSecs: persona.time_limit_secs,
         showFirstMatchGuide: (snapshot?.progress.unlocked_fallacies.length ?? 0) === 0,
         freeplayPayload: {
           personaId: persona.id,
@@ -408,9 +397,8 @@ export function App() {
       setDraft('');
       setSnapshot(nextSnap);
 
-      // Show theatrical stamp celebration when match continues (Victory/Defeat goes straight to JudgmentModal)
+      // Show theatrical stamp celebration when match continues (Victory goes straight to JudgmentModal)
       if (nextSnap.phase === 'active' && nextSnap.last_breakdown) {
-        boot.wasm.set_ui_paused(true);
         setVerdictBanner({
           breakdown: nextSnap.last_breakdown,
           reaction: nextSnap.opponent_reaction,
@@ -454,8 +442,8 @@ export function App() {
       void launchFreePlayNow({
         personaId,
         question: q,
-        opponentPosition: `Defends: ${topic.title}`,
-        playerPosition: 'Argue the opposite side using terrible logic.',
+        opponentPosition: topic.opponent_position,
+        playerPosition: topic.player_position,
         openingSpiel: topic.opponent_opening,
       });
     }
@@ -550,7 +538,7 @@ export function App() {
           muted={muted}
           submitError={submitError}
           draft={draft}
-          overlayBlocking={anyOverlayPausesClock}
+          overlayBlocking={anyOverlayOpen}
           onDraftChange={setDraft}
           onSnapshotSync={setSnapshot}
           onSubmitArgument={() => void handleSubmitArgument()}
@@ -577,7 +565,6 @@ export function App() {
           opponentPosition={pendingIntro.opponentPosition}
           playerPosition={pendingIntro.playerPosition}
           targetScore={pendingIntro.targetScore}
-          timeLimitSecs={pendingIntro.timeLimitSecs}
           showFirstMatchGuide={pendingIntro.showFirstMatchGuide}
           onBegin={handleBeginPendingCase}
           onCancel={() => setPendingIntro(null)}

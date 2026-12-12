@@ -35,7 +35,6 @@ export const StoryOpponentSchema = z.object({
   title: z.string(),
   venue: z.string(),
   target_score: z.number().int(),
-  time_limit_secs: z.number().int(),
   topic: z.string(),
   question: z.string(),
   opponent_position: z.string(),
@@ -44,13 +43,15 @@ export const StoryOpponentSchema = z.object({
   intro_line: z.string(),
   rounds: z.array(StoryRoundSchema),
   victory_line: z.string(),
-  defeat_line: z.string(),
   visual_prompt_notes: z.string(),
 });
 export type StoryOpponent = z.infer<typeof StoryOpponentSchema>;
 
 export const FreePlayTopicSchema = z.object({
   title: z.string(),
+  stance_side: z.enum(['left', 'right']),
+  opponent_position: z.string(),
+  player_position: z.string(),
   opponent_opening: z.string(),
   suggested_angle: z.string(),
 });
@@ -68,7 +69,6 @@ export const AiPersonaSchema = z.object({
   name: z.string(),
   title: z.string(),
   target_score: z.number().int(),
-  time_limit_secs: z.number().int(),
   system_prompt: z.string(),
 });
 export type AiPersona = z.infer<typeof AiPersonaSchema>;
@@ -106,7 +106,6 @@ export const TurnScoreBreakdownSchema = z.object({
   avg_cleverness: z.number(),
   stealth_bonus_triggered: z.boolean(),
   genuine_logic_penalty: z.boolean(),
-  time_penalty_ms: z.number().int(),
   highest_rarity: RaritySchema.nullable(),
   items: z.array(ScoredFallacySchema),
   judge_quip: z.string(),
@@ -130,7 +129,7 @@ export type ProgressSnapshot = z.infer<typeof ProgressSnapshotSchema>;
 
 export const MatchStateSnapshotSchema = z.object({
   mode: z.enum(['story', 'free_play']),
-  phase: z.enum(['menu', 'active', 'judging', 'victory', 'defeat']),
+  phase: z.enum(['menu', 'active', 'judging', 'victory']),
   opponent_id: z.string(),
   opponent_name: z.string(),
   opponent_title: z.string(),
@@ -146,10 +145,6 @@ export const MatchStateSnapshotSchema = z.object({
   persona_id: z.string().nullable(),
   score: z.number().int(),
   target_score: z.number().int(),
-  remaining_ms: z.number().int(),
-  total_ms: z.number().int(),
-  timer_paused: z.boolean(),
-  ui_paused: z.boolean(),
   active_speaker: z.enum(['opponent', 'player', 'judge']),
   opponent_pose: SpritePoseSchema,
   current_opponent_text: z.string(),

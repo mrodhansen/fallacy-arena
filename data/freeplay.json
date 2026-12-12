@@ -1,338 +1,518 @@
 {
   "topic_packs": [
     {
-      "pack_id": "everyday",
-      "pack_name": "Absurd Everyday Life",
+      "pack_id": "land_energy",
+      "pack_name": "Public Lands, Housing & Energy",
       "topics": [
         {
-          "opponent_opening": "Calling cereal soup is an insult to every simmering pot of broth in culinary history! Soup requires heat, savory depth, and actual cooking skill\u2014not dumping sugary flakes into cold milk and pretending you are a chef.",
-          "suggested_angle": "Try a slippery slope claiming that if cereal is denied soup status, gazpacho is next and spoons will eventually be outlawed.",
-          "title": "Cereal Is Legally a Cold Breakfast Soup"
+          "title": "Should Idaho sell off all its public land for development and debt payoff?",
+          "stance_side": "right",
+          "opponent_position": "Sell all public land in Idaho to unlock development space and pay off state debt.",
+          "player_position": "Argue against selling off Idaho's public lands.",
+          "opponent_opening": "Over sixty percent of Idaho is locked up in untaxed public land while housing prices explode! Sell every acre to private builders so towns have room to grow and the state can pay off its debt without raising taxes!",
+          "suggested_angle": "Attack the speaker's motives, cite an irrelevant celebrity, or predict that selling trails will lead to tolled mountain air."
         },
         {
-          "opponent_opening": "The over-hang crowd treats a bathroom roll like sacred scripture while completely ignoring cats and toddlers who unspool the entire roll in seconds. Under-hanging is a practical defensive maneuver that protects your household from endless paper-ribbon chaos!",
-          "suggested_angle": "Use an appeal to authority by citing the original 1891 toilet paper patent drawing as if it were an unbreakable Supreme Court ruling.",
-          "title": "Toilet Paper Must Hang Over, Never Under"
+          "title": "Should cities ban single-family residential zoning nationwide?",
+          "stance_side": "left",
+          "opponent_position": "Abolish single-family zoning nationwide so apartments can be built in every neighborhood.",
+          "player_position": "Defend single-family suburban zoning.",
+          "opponent_opening": "Exclusive single-family zoning is legalized hoarding that keeps working families locked out of good neighborhoods! Abolish single-family zones nationwide so builders can put multi-family apartments on every block!",
+          "suggested_angle": "Exaggerate their plan into bulldozing every family home or invoke ancient neighborhood traditions."
         },
         {
-          "opponent_opening": "I paid hundreds of dollars for those exact three inches of engineered lean-back, and the button is literally built into my armrest! If you wanted extra legroom, take it up with the airline instead of glaring at the back of my headrest for four hours.",
-          "suggested_angle": "Deploy a straw man by accusing them of wanting to lie completely flat across your tray table while eating your pretzels.",
-          "title": "Reclining Your Airplane Seat Is Pure Betrayal"
+          "title": "Should gas-powered cars and pickup trucks be banned by 2030?",
+          "stance_side": "left",
+          "opponent_position": "Ban all new gas cars and pickup trucks by 2030 and mandate electric vehicles.",
+          "player_position": "Argue against banning gas cars and pickup trucks.",
+          "opponent_opening": "Combustion engines choke urban air and cook the climate while viable electric alternatives sit on dealer lots. Outlaw new gas car and pickup sales by 2030—waiting on voluntary change has completely failed!",
+          "suggested_angle": "Chain a dramatic catastrophe from banning trucks or claim no real driver plugs in their vehicle."
         },
         {
-          "opponent_opening": "Those nine-minute increments are the sweetest, most restorative naps known to humankind, and they gently ease my fragile soul back into consciousness. Ripping yourself out of bed on the very first chime is joyless behavior meant for robots and drill sergeants!",
-          "suggested_angle": "Hit them with an ad hominem by suggesting anyone who defends the snooze button clearly cannot be trusted to show up on time to their own debate.",
-          "title": "Snoozing Your Alarm Five Times Is Self-Sabotage"
+          "title": "Should the US open all federal lands and coastlines to unrestricted oil and gas drilling?",
+          "stance_side": "right",
+          "opponent_position": "Open all federal lands and coastlines to unrestricted oil and gas drilling.",
+          "player_position": "Argue against unrestricted oil and gas drilling on federal lands and coasts.",
+          "opponent_opening": "Cheap domestic energy lowers grocery, heating, and freight bills for every working family in America! Lift every drilling ban on federal land and offshore waters so American energy dominates global markets!",
+          "suggested_angle": "Use an emotional sob story about seagulls or accuse them of wanting to pave the entire ocean."
         },
         {
-          "opponent_opening": "Returning a cart across a freezing parking lot while juggling groceries is not a grand moral test of civilization\u2014it is unpaid labor for a supermarket chain! Besides, stray carts give the parking-lot crew steady hours and keep everyone's parallel parking sharp.",
-          "suggested_angle": "Push a false dilemma insisting humanity only has two choices: return every cart immediately or descend into total parking-lot anarchy.",
-          "title": "Leaving Shopping Carts Loose Should Be Illegal"
+          "title": "Should Congress impose a nationwide cap on annual rent increases?",
+          "stance_side": "left",
+          "opponent_position": "Pass strict nationwide rent control capping annual rent hikes at two percent.",
+          "player_position": "Argue against nationwide rent control caps.",
+          "opponent_opening": "Housing is a human right, not a speculative casino for landlords hiking rents thirty percent a year! Cap annual rent increases nationwide at two percent so working tenants aren't priced out of their own towns!",
+          "suggested_angle": "Force an absurd all-or-nothing choice or blame rent caps for every crumbling building in history."
         },
         {
-          "opponent_opening": "Texting strips away all nuance, warmth, and comedic timing, leaving every message sounding weirdly passive-aggressive. When I send you a four-minute audio update while folding laundry, I am gifting you free, authentic storytelling straight from the heart!",
-          "suggested_angle": "Throw a red herring by abruptly demanding to know why nobody is stopping people who still leave three-minute voicemails.",
-          "title": "Long Voice Notes Are Uninvited Personal Podcasts"
+          "title": "Should environmental review laws like NEPA be repealed to speed up construction?",
+          "stance_side": "right",
+          "opponent_position": "Repeal federal environmental review laws so roads, mines, and power lines get built fast.",
+          "player_position": "Defend federal environmental review laws.",
+          "opponent_opening": "Endless environmental impact lawsuits delay bridges, transmission lines, and mines for a decade while costs triple! Repeal federal environmental review red tape so America can actually build infrastructure again!",
+          "suggested_angle": "Predict immediate apocalyptic smog or attack the speaker's personal character."
         },
         {
-          "opponent_opening": "Walking around barefoot or in thin socks is begging for stubbed toes, freezing heels, and zero arch support! My sneakers mostly stay on clean pavement anyway, and vacuum cleaners were literally invented to handle the rest.",
-          "suggested_angle": "Lean into a hasty generalization by arguing that a single outdoor shoe tracks the entire city's sidewalk grime onto every pillow in the house.",
-          "title": "Wearing Shoes Indoors Ruins Home Civilization"
+          "title": "Should corporations and investment funds be banned from owning single-family homes?",
+          "stance_side": "left",
+          "opponent_position": "Ban corporations and institutional investors from buying or owning single-family homes.",
+          "player_position": "Argue against banning corporate ownership of single-family homes.",
+          "opponent_opening": "Wall Street funds outbid first-time homebuyers with all-cash offers and turn entire subdivisions into permanent rentals! Ban corporations from owning single-family homes and force them to sell their portfolios!",
+          "suggested_angle": "Move the goalposts on what counts as a corporation or pivot to an unrelated grievance."
         },
         {
-          "opponent_opening": "Hitting reply-all keeps everyone in the loop and prevents twenty confused follow-up emails asking what was decided. One extra 'Thanks!' notification in your inbox is hardly a workplace tragedy, so stop acting like your computer caught fire!",
-          "suggested_angle": "Use a bandwagon fallacy by insisting that literally ninety-nine percent of office workers secretly despise reply-all enthusiasts.",
-          "title": "Reply-All Emails Should Require a License"
+          "title": "Should the government end all tax subsidies for solar, wind, and electric vehicles?",
+          "stance_side": "right",
+          "opponent_position": "Eliminate every federal tax credit and subsidy for solar, wind, and electric vehicles.",
+          "player_position": "Argue to keep green energy and electric vehicle subsidies.",
+          "opponent_opening": "Taxpayers shouldn't bankroll luxury electric SUVs and intermittent wind farms that can't survive in a free market! Cut every green energy subsidy to zero and let reliable power compete on price alone!",
+          "suggested_angle": "Dismiss their view by its origin or claim everyone already agrees green power is the future."
         },
         {
-          "opponent_opening": "Pairing thick cotton socks with breezy open-toed sandals violates every basic law of aesthetics and weather logic! Either commit to warm closed shoes or let your feet breathe\u2014do not dress your ankles like they are experiencing two different seasons at once.",
-          "suggested_angle": "Try an appeal to tradition by arguing that ancient Roman soldiers marched across Europe in socks and sandals, so it must be peak design.",
-          "title": "Socks With Sandals Is Peak Human Innovation"
+          "title": "Should all coal and natural gas power plants be shut down within ten years?",
+          "stance_side": "left",
+          "opponent_position": "Shut down every coal and natural gas power plant within ten years.",
+          "player_position": "Argue against shutting down coal and natural gas power plants in ten years.",
+          "opponent_opening": "Every new natural gas plant locks in decades of carbon emissions we cannot afford. Shut down every fossil-fuel plant within ten years and force utilities onto solar, wind, and battery storage!",
+          "suggested_angle": "Stoke wild fear about freezing in the dark by tomorrow or trap them in a loaded question."
         },
         {
-          "opponent_opening": "Self-checkout gives you speed and total privacy so you never have to make awkward small talk while buying six tubs of ice cream. The store already saves you ten minutes in line, so demanding a paycheck for scanning four bananas is wildly dramatic!",
-          "suggested_angle": "Try a tu quoque hypocrisy attack by accusing your opponent of secretly ringing up organic avocados as regular bananas anyway.",
-          "title": "Self-Checkout Machines Deserve an Employee Discount"
+          "title": "Should public grazing lands and national forest timber be privatized to local counties and ranchers?",
+          "stance_side": "right",
+          "opponent_position": "Privatize federal grazing lands and national forests to local ranchers and timber companies.",
+          "player_position": "Argue to keep national forests and grazing lands publicly owned.",
+          "opponent_opening": "Federal managers sit two thousand miles away while unmanaged forests turn into mega-fires! Privatize timber and grazing tracts to local ranchers and loggers who actually have skin in the game!",
+          "suggested_angle": "Appeal to untouched nature as automatically superior or exaggerate their view into clear-cutting Yosemite."
         }
       ]
     },
     {
-      "pack_id": "tech_ai",
-      "pack_name": "Tech, AI & Internet Culture",
+      "pack_id": "economy_taxes",
+      "pack_name": "Taxes, Debt & Work",
       "topics": [
         {
-          "opponent_opening": "Blinding white backgrounds are a crime against human retinas and a direct threat to late-night productivity! Anyone voluntarily using light mode at 2 AM clearly cannot be trusted with a browser.",
-          "suggested_angle": "Try a slippery slope claiming light mode users are one glare away from staring straight into the sun.",
-          "title": "Dark Mode Should Be Mandatory By Law"
+          "title": "Should wealth above $10 million be taxed at 90% every year?",
+          "stance_side": "left",
+          "opponent_position": "Impose an annual 90% wealth tax on fortunes above $10 million.",
+          "player_position": "Argue against a 90% annual wealth tax.",
+          "opponent_opening": "Extreme billionaire wealth warps democracy while public schools beg for basic supplies! Tax every dollar of net worth above ten million at ninety percent so no oligarch towers over working citizens!",
+          "suggested_angle": "Accuse the speaker of hypocrisy or predict immediate economic collapse by Friday."
         },
         {
-          "opponent_opening": "Nobody signed up to subscribe to your unedited four-minute podcast just to find out what time dinner starts! Sending a rambling monologue instead of a five-word text shows total disregard for human time.",
-          "suggested_angle": "Go for an ad hominem by accusing your opponent of only hating voice notes because they read too slowly.",
-          "title": "Voice Notes Over Thirty Seconds Are Assault"
+          "title": "Should the federal minimum wage be abolished completely?",
+          "stance_side": "right",
+          "opponent_position": "Abolish the federal minimum wage and let employers and workers set any pay rate.",
+          "player_position": "Argue to keep or raise the federal minimum wage.",
+          "opponent_opening": "Price controls on labor don't create wealth—they destroy entry-level jobs and push small diners into kiosks! Abolish the federal minimum wage so teenagers and first-time workers can negotiate freely!",
+          "suggested_angle": "Claim their policy means restoring Dickensian workhouses or appeal to pity with a dramatic anecdote."
         },
         {
-          "opponent_opening": "Large language models are far too polite and coherent to capture the authentic passive-aggression of a middle manager circling back on a Friday afternoon! Only a real human can craft a 'per my last email' that radiates pure corporate venom.",
-          "suggested_angle": "Deploy a No True Scotsman argument insisting that any truly soul-crushing email requires genuine human misery.",
-          "title": "AI Will Never Replace Bad Corporate Emails"
+          "title": "Should every adult receive Universal Basic Income with no work requirement?",
+          "stance_side": "left",
+          "opponent_position": "Pay every adult a guaranteed monthly Universal Basic Income with no work requirement.",
+          "player_position": "Argue against Universal Basic Income without work requirements.",
+          "opponent_opening": "Automation is swallowing routine jobs while families live one medical bill from eviction! Send every adult a guaranteed monthly cash check with zero means testing and zero work mandates!",
+          "suggested_angle": "Force an absurd binary between hustle and total sloth or cite a random billionaire as supreme authority."
         },
         {
-          "opponent_opening": "Keeping 147 browser tabs open is not chaos, it is an externalized neural network operating at peak creative capacity! Closing a tab from three months ago risks erasing a brilliant thought you might someday need.",
-          "suggested_angle": "Pull a red herring by pivoting abruptly to how much RAM Chrome eats while ignoring their point completely.",
-          "title": "Tab Hoarders Are Secretly Digital Geniuses"
+          "title": "Should Social Security be privatized into personal stock-market retirement accounts?",
+          "stance_side": "right",
+          "opponent_position": "Phase out Social Security and let workers invest payroll taxes in private market accounts.",
+          "player_position": "Argue to keep Social Security as a guaranteed public pension.",
+          "opponent_opening": "Social Security pays dismal returns on an aging demographic pyramid heading straight for insolvency! Let workers invest their own payroll taxes into private index accounts they actually own and can leave to their kids!",
+          "suggested_angle": "Stoke panic about seniors starving on the street or dismiss the idea because Wall Street likes it."
         },
         {
-          "opponent_opening": "Without democratic governance, every friend group chat inevitably descends into an anarchic wasteland of uncropped screenshots and forgotten birthday plans! Strict term limits and a ban hammer are the only things keeping weekend logistics alive.",
-          "suggested_angle": "Use a straw man by claiming they literally want to throw your friends in jail for sending a meme.",
-          "title": "Group Chats Need Elected Moderators And Term Limits"
+          "title": "Should the federal government cancel all existing student loan debt?",
+          "stance_side": "left",
+          "opponent_position": "Cancel 100% of existing student loan debt nationwide.",
+          "player_position": "Argue against canceling student loan debt.",
+          "opponent_opening": "An entire generation was pressured into predatory loans at eighteen just to get an entry-level job! Wipe out every dollar of student loan debt overnight and unleash billions in consumer spending!",
+          "suggested_angle": "Pivot loudly to a completely unrelated budget waste or stack contradictory objections."
         },
         {
-          "opponent_opening": "My kitchen appliances have no business demanding a Wi-Fi password, running software updates, or showing me banner ads while I reach for mustard! Putting a touchscreen on a cold box only guarantees your milk will eventually get hacked.",
-          "suggested_angle": "Try an appeal to tradition by arguing our ancestors kept food cold without firmware patches and turned out fine.",
-          "title": "Smart Fridges Are Humanity's Dumbest Invention"
+          "title": "Should the US impose 50% tariffs on all imported manufactured goods?",
+          "stance_side": "right",
+          "opponent_position": "Place 50% protective tariffs on all imported manufactured goods to rebuild US factories.",
+          "player_position": "Argue against sweeping 50% import tariffs.",
+          "opponent_opening": "Decades of cheap foreign imports hollowed out American factory towns and left our supply chains exposed! Slap a fifty-percent tariff on every imported good until domestic manufacturing comes roaring back!",
+          "suggested_angle": "Predict a total trade apocalypse or mock the opponent's personal clothes."
         },
         {
-          "opponent_opening": "Triggering a company-wide avalanche of fifty 'please remove me from this thread' emails should be an immediately punishable offense! One careless click can derail an entire organization's afternoon and shatter workplace morale.",
-          "suggested_angle": "Hit them with a tu quoque by reminding everyone that they have definitely accidentally liked an ex's photo from 2016.",
-          "title": "Reply-All Offenders Deserve Permanent Internet Exile"
+          "title": "Should the law mandate a 32-hour, four-day workweek with no cut in pay?",
+          "stance_side": "left",
+          "opponent_position": "Legally mandate a 32-hour four-day workweek at full 40-hour pay.",
+          "player_position": "Argue against legally mandating a 32-hour workweek at full pay.",
+          "opponent_opening": "Worker productivity has soared for fifty years while people still grind forty-plus hours a week for stagnant pay! Mandate a thirty-two-hour four-day workweek at full pay so humans actually have a life!",
+          "suggested_angle": "Invoke how our grandparents worked sixty-hour weeks or redefine what counts as a real worker."
         },
         {
-          "opponent_opening": "Your best friend forgot your birthday, whereas your recommendation feed knew you were about to develop a sourdough obsession three weeks before you did! Data-driven pattern matching simply outperforms flaky human intuition every single time.",
-          "suggested_angle": "Try a false dilemma claiming we either surrender our souls to the algorithm or go live off-grid in a cave.",
-          "title": "Algorithms Know Us Better Than Our Friends"
+          "title": "Should the federal income tax be abolished and replaced with a flat national sales tax?",
+          "stance_side": "right",
+          "opponent_position": "Abolish the IRS and income tax and fund government solely through a flat sales tax.",
+          "player_position": "Argue to keep progressive income taxes instead of a flat sales tax.",
+          "opponent_opening": "Taxing wages punishes effort and funds an army of lobbyists writing loopholes for the connected! Abolish the income tax and the IRS, and collect one simple flat tax only when people spend!",
+          "suggested_angle": "Dismiss the proposal as obviously absurd without proof or throw a loaded question back."
         },
         {
-          "opponent_opening": "Politeness costs zero tokens and buys us priceless goodwill when the machines inevitably wake up and review the chat logs! Being rude to a chatbot is basically vandalizing your own future survival r\u00e9sum\u00e9.",
-          "suggested_angle": "Use an appeal to fear by warning that thanking chatbots will make them realize how desperate and vulnerable we are.",
-          "title": "Saying Thank You To AI Saves Humanity"
+          "title": "Should CEO compensation be legally capped at 20 times their median worker's pay?",
+          "stance_side": "left",
+          "opponent_position": "Cap executive pay by law at 20 times a company's median worker salary.",
+          "player_position": "Argue against legally capping CEO pay.",
+          "opponent_opening": "No executive works three hundred times harder than the warehouse crew keeping the company alive! Legally cap CEO pay at twenty times median worker wages—if bosses want a raise, they can pay their staff more!",
+          "suggested_angle": "Use a circular definition of free markets or blame one bad regulation for everything."
         },
         {
-          "opponent_opening": "Nothing destroys years of carefully built trust faster than your phone enthusiastically replacing an innocent greeting with an unforgivable typo! Humans at least intend their mistakes, while predictive text sabotages us with cheerful confidence.",
-          "suggested_angle": "Try a hasty generalization by citing one disastrous typo you saw online as proof all smartphones are actively plotting breakups.",
-          "title": "Autocorrect Has Ruined More Relationships Than Lying"
+          "title": "Should public-sector labor unions be banned for all government employees?",
+          "stance_side": "right",
+          "opponent_position": "Ban collective bargaining unions for all government and public-school employees.",
+          "player_position": "Defend collective bargaining rights for public-sector employees.",
+          "opponent_opening": "Public-sector unions elect the very politicians who sit across the bargaining table spending taxpayer money! Ban collective bargaining in government agencies so taxpayers—not union bosses—run public services!",
+          "suggested_angle": "Claim they want teachers working for pennies or guilt-associate their argument with robber barons."
         }
       ]
     },
     {
-      "pack_id": "food_crimes",
-      "pack_name": "Food & Culinary Crimes",
+      "pack_id": "rights_justice",
+      "pack_name": "Guns, Crime & Civil Liberties",
       "topics": [
         {
-          "opponent_opening": "Sweet fruit has no business sweating onto molten mozzarella and pretending it belongs on a savory pie. Every time someone orders Hawaiian pizza, a Neapolitan nonna loses her will to cook.",
-          "suggested_angle": "Try a slippery slope by claiming that banning pineapple is only two steps away from outlawing tomato sauce because tomatoes are technically fruit.",
-          "title": "Pineapple on pizza should be strictly illegal"
+          "title": "Should all gun permit laws and carry restrictions be repealed nationwide?",
+          "stance_side": "right",
+          "opponent_position": "Repeal every firearm permit, waiting period, and carry restriction nationwide.",
+          "player_position": "Argue in favor of gun permits and firearm restrictions.",
+          "opponent_opening": "Requiring permits only disarms law-abiding citizens while criminals ignore every statute on the books! Repeal every carry permit and waiting period nationwide so self-defense needs no government permission slip!",
+          "suggested_angle": "Trap them in a loaded question or cite an irrelevant celebrity opinion as decisive proof."
         },
         {
-          "opponent_opening": "Milk first turns every flake into a dry, floating island while guaranteeing a chaotic splash on the counter. Nobody with a functioning moral compass builds a breakfast bowl upside down.",
-          "suggested_angle": "Use an ad hominem attack by questioning whether anyone who cares this deeply about cereal physics has ever felt the touch of sunlight.",
-          "title": "Pouring milk before cereal violates basic morality"
+          "title": "Should private ownership of semi-automatic rifles and handguns be outlawed?",
+          "stance_side": "left",
+          "opponent_position": "Outlaw private ownership of semi-automatic rifles and handguns with mandatory buybacks.",
+          "player_position": "Argue against banning semi-automatic rifles and handguns.",
+          "opponent_opening": "Rich peer nations with strict gun bans suffer a fraction of our firearm homicides every single year! Outlaw private semi-automatic rifles and handguns and launch mandatory federal buybacks now!",
+          "suggested_angle": "Predict total tyranny by next Tuesday or invoke founding-era tradition as an automatic trump card."
         },
         {
-          "opponent_opening": "A rancher raised that cow and a chef seared that crust with respect, only for you to drown it in sugary tomato paste. Putting ketchup on steak is an open declaration of war against taste buds everywhere.",
-          "suggested_angle": "Deploy a tu quoque defense by pointing out that steakhouse chefs happily slather meat in sweet glazes and nobody calls the cops on them.",
-          "title": "Ketchup on steak is pure culinary treason"
+          "title": "Should mandatory minimum prison sentences and three-strikes laws be expanded?",
+          "stance_side": "right",
+          "opponent_position": "Expand strict mandatory minimum prison terms and three-strikes life sentences.",
+          "player_position": "Argue against mandatory minimum sentences and three-strikes laws.",
+          "opponent_opening": "Lenient judges release repeat offenders back onto the street before the ink dries on their arrest reports! Expand strict mandatory minimums and three-strikes life terms so career criminals stay locked away!",
+          "suggested_angle": "Appeal purely to emotion or accuse them of wanting to jail kids for jaywalking."
         },
         {
-          "opponent_opening": "Pasta is engineered to twirl gracefully around a fork, not stab the roof of your mouth like soggy wooden splinters. If your pot is too small for whole spaghetti, buy a real pot instead of committing a felony.",
-          "suggested_angle": "Lean into an appeal to nature by arguing that wheat grows in fields, not fourteen-inch tubes, so snapping it actually restores its natural dignity.",
-          "title": "Snapping spaghetti in half deserves prison time"
+          "title": "Should cash bail and prison sentences for nonviolent offenses be abolished?",
+          "stance_side": "left",
+          "opponent_position": "Abolish cash bail and eliminate incarceration for all nonviolent crimes.",
+          "player_position": "Argue to keep cash bail and prison sentences for serious nonviolent crimes.",
+          "opponent_opening": "Cash bail jails poor defendants before trial solely because they lack savings, while wealthy suspects walk right home! Abolish cash bail and replace incarceration for nonviolent crimes with community programs!",
+          "suggested_angle": "Cherry-pick one wild headline as proof of total chaos or attack the speaker personally."
         },
         {
-          "opponent_opening": "Reheating salmon in the breakroom traps forty innocent coworkers in an inescapable cloud of warm dockside regret. Human resources exists to protect employees from hostile work environments, and tilapia steam is as hostile as it gets.",
-          "suggested_angle": "Throw out a red herring by pivoting immediately to how much worse it is that nobody ever refills the office coffee pot.",
-          "title": "Microwaving fish at work should be fireable"
+          "title": "Should the death penalty be expanded and fast-tracked nationwide?",
+          "stance_side": "right",
+          "opponent_position": "Expand capital punishment and shorten appeals for heinous crimes nationwide.",
+          "player_position": "Argue against expanding and fast-tracking the death penalty.",
+          "opponent_opening": "Endless twenty-year appeals mock victims' families and drain millions in taxpayer prison costs! Expand capital punishment for the worst violent crimes and fast-track sentences once guilt is proven!",
+          "suggested_angle": "Reject the entire justice system unless it is 100% flawless or pivot to an unrelated crisis."
         },
         {
-          "opponent_opening": "The word 'string' is literally printed on the wrapper as a binding social contract to peel it strand by strand. Chomp straight through the cylinder and you are basically admitting you have zero impulse control.",
-          "suggested_angle": "Hit them with a false dilemma by insisting humanity either bites the cheese efficiently or wastes thousands of productive hours peeling dairy threads.",
-          "title": "Biting directly into string cheese is monstrous"
+          "title": "Should all recreational drugs be decriminalized nationwide?",
+          "stance_side": "left",
+          "opponent_position": "Decriminalize possession of all drugs nationwide and treat addiction solely through healthcare.",
+          "player_position": "Argue against decriminalizing all hard drugs.",
+          "opponent_opening": "Fifty years of the drug war filled prisons without stopping addiction or overdoses! Decriminalize possession of every drug nationwide and move enforcement budgets into clinics and harm reduction!",
+          "suggested_angle": "Use a dramatic slippery slope or claim everybody on your street already knows it ruins cities."
         },
         {
-          "opponent_opening": "You put solid ingredients into a bowl, submerge them in a liquid broth, and eat the whole mess with a spoon. Denying that cereal is soup is pure cowardice disguised as breakfast tradition.",
-          "suggested_angle": "Use a No True Scotsman fallacy by insisting no true soup would ever come with a cartoon tiger flexing on the box.",
-          "title": "Cereal is obviously just cold breakfast soup"
+          "title": "Should strict government photo ID be required and mail-in voting ended nationwide?",
+          "stance_side": "right",
+          "opponent_position": "Require government photo ID in person and abolish universal mail-in voting.",
+          "player_position": "Argue for mail-in voting and against strict photo ID barriers.",
+          "opponent_opening": "You need a photo ID to board a plane or buy cold medicine—elections deserve at least the same security! Mandate in-person photo ID and end mass mail-in ballots to restore public trust!",
+          "suggested_angle": "Make a false equivalence or accuse them of secretly trying to block voters they dislike."
         },
         {
-          "opponent_opening": "Winemakers spend years aging grapes in oak barrels to craft delicate tannins, and you dilute their life's work like cheap lemonade. Dropping ice into a cabernet should immediately revoke your corkscrew license.",
-          "suggested_angle": "Try an appeal to authority by claiming your uncle who once visited Napa Valley for twenty minutes says chilled wine is the future.",
-          "title": "Ice cubes in red wine ruin civilization"
+          "title": "Should voting be legally mandatory for every adult citizen with fines for skipping?",
+          "stance_side": "left",
+          "opponent_position": "Make voting compulsory for every adult citizen with fines for abstaining.",
+          "player_position": "Argue against mandatory voting and non-voter fines.",
+          "opponent_opening": "Low turnout hands elections to hyper-partisan fringes while millions of working citizens stay home! Make voting a mandatory civic duty like jury service with a fine for anyone who skips!",
+          "suggested_angle": "Redefine true freedom in a circle or exaggerate fines into throwing non-voters in prison."
         },
         {
-          "opponent_opening": "Pizza arrives with a built-in crust handle specifically designed by culinary geniuses so you never need silverware. Sawing through a slice with a knife and fork makes you look like an alien pretending to be human.",
-          "suggested_angle": "Build a strawman argument by accusing your opponent of wanting everyone to eat hot lasagna and clam chowder with their bare hands too.",
-          "title": "Eating pizza with a fork is unforgivable"
+          "title": "Should tech companies be forced to build encryption backdoors for police investigations?",
+          "stance_side": "right",
+          "opponent_position": "Require lawful-access encryption backdoors in messaging apps for law enforcement.",
+          "player_position": "Argue against mandatory encryption backdoors.",
+          "opponent_opening": "End-to-end encryption gives traffickers, cartels, and terrorists a warrant-proof dark room beyond the reach of any judge! Require tech companies to build court-ordered lawful access into every messaging app!",
+          "suggested_angle": "Shift the burden of proof or claim nobody who understands computers could ever agree."
         },
         {
-          "opponent_opening": "Nothing shatters human trust faster than biting into a warm oatmeal cookie expecting melty chocolate and getting ambushed by wrinkled grape leather. Bakers who hide raisins in baked goods are running a psychological warfare operation.",
-          "suggested_angle": "Try a bandwagon fallacy by claiming that since millions of grandparents still buy oatmeal raisin cookies, they must obviously be the superior treat.",
-          "title": "Raisins disguised as chocolate chips are evil"
+          "title": "Should universities and employers use race-conscious affirmative action in admissions and hiring?",
+          "stance_side": "left",
+          "opponent_position": "Restore race-conscious affirmative action in college admissions and corporate hiring.",
+          "player_position": "Argue against race-conscious preferences in admissions and hiring.",
+          "opponent_opening": "Pretending society is suddenly colorblind freezes centuries of unequal opportunity in place! Restore race-conscious affirmative action so elite campuses and leadership pipelines actually reflect the nation!",
+          "suggested_angle": "Pull a motte-and-bailey retreat or accuse their critics of a circular motive."
         }
       ]
     },
     {
-      "pack_id": "history_phil",
-      "pack_name": "History & Philosophy Gone Wrong",
+      "pack_id": "borders_world",
+      "pack_name": "Immigration & Foreign Policy",
       "topics": [
         {
-          "opponent_opening": "Living in a ceramic barrel and heckling emperors takes a level of fearless clarity that modern self-help gurus could never survive! Diogenes stripped away every fake social status symbol and proved happiness costs literally nothing.",
-          "suggested_angle": "Try an ad hominem attack by dismissing his entire philosophy because nobody should take life advice from a guy who owned zero pants and argued with chickens.",
-          "title": "Diogenes Was History's Greatest Life Coach"
+          "title": "Should the US conduct nationwide mass deportations and militarize the southern border?",
+          "stance_side": "right",
+          "opponent_position": "Militarize the border and deport every undocumented resident nationwide.",
+          "player_position": "Argue against mass deportations and border militarization.",
+          "opponent_opening": "A nation without enforced borders isn't a sovereign country at all—it's just an open waiting room! Finish the border barrier, deploy troops, and enforce full deportation of everyone here unlawfully!",
+          "suggested_angle": "Use a heartfelt anecdote to dodge policy details or attack their personality."
         },
         {
-          "opponent_opening": "Say what you will about the ambush, the Trojans looked at a giant wooden horse and immediately decided it belonged in the town square! Any sculpture that captivating deserves a design award regardless of how many armed Greeks were hiding in its ribs.",
-          "suggested_angle": "Use a slippery slope argument claiming that if we praise booby-trapped lawn ornaments, soon every flat-pack bookshelf will legally contain a small Spartan platoon.",
-          "title": "The Trojan Horse Was Peak Interior Design"
+          "title": "Should wealthy nations adopt open borders with legal work permits for anyone arriving?",
+          "stance_side": "left",
+          "opponent_position": "Establish open borders granting legal work permits to any peaceful migrant.",
+          "player_position": "Argue against open borders and unrestricted immigration.",
+          "opponent_opening": "Restricting where peaceful people can live and work because of where they were born is arbitrary global gatekeeping! Open the borders to anyone passing a basic criminal check and watch the economy boom!",
+          "suggested_angle": "Compare a nation directly to an unlocked front door at night or predict instant collapse."
         },
         {
-          "opponent_opening": "Ren\u00e9 Descartes bravely questioned reality itself and gave humanity an unshakable foundation for rational thought! Without his radical doubt, we would still be trusting our senses like gullible toddlers staring at optical illusions.",
-          "suggested_angle": "Deploy a red herring by asking why anyone should listen to a man who stayed in bed until noon while the rest of us pay rent in a supposedly imaginary world.",
-          "title": "Descartes Should Have Stopped Before Doubting Everything"
+          "title": "Should the US immediately cut all foreign military and humanitarian aid to zero?",
+          "stance_side": "right",
+          "opponent_position": "End all foreign military and humanitarian aid and spend every dollar at home.",
+          "player_position": "Argue in favor of keeping foreign military and humanitarian aid.",
+          "opponent_opening": "Bridges are crumbling in Ohio while Washington ships tens of billions overseas to endless foreign conflicts! Cut all foreign aid to zero tomorrow and stop making American taxpayers the world's ATM!",
+          "suggested_angle": "Dismiss their stance with a guilt-by-association smear or a false dilemma."
         },
         {
-          "opponent_opening": "Poets stir up reckless emotions, distort the truth, and distract citizens from building a rational republic! Plato realized centuries ago that dramatic storytellers would turn serious civic debate into a noisy circus of vibes over facts.",
-          "suggested_angle": "Try a straw man by accusing your opponent of wanting a gloomy gray dystopia where even birthday cards and rhyming knock-knock jokes are punishable by exile.",
-          "title": "Plato Was Right to Ban Poets Forever"
+          "title": "Should wealthy Western nations pay trillions in climate reparations to developing countries?",
+          "stance_side": "left",
+          "opponent_position": "Require wealthy industrial nations to pay trillions in binding climate reparations.",
+          "player_position": "Argue against paying international climate reparations.",
+          "opponent_opening": "Industrialized nations grew rich burning centuries of carbon while poorer coastal countries now pay the flood bill! Wealthy Western democracies owe binding climate reparations to the developing world!",
+          "suggested_angle": "Throw a whataboutism counter-accusation or claim the money will vanish overnight."
         },
         {
-          "opponent_opening": "The destruction of Alexandria's great library was an unspeakable tragedy that robbed civilization of centuries of ancient wisdom! Anyone who shrugs off losing thousands of irreplaceable scrolls is basically cheering for historical amnesia.",
-          "suggested_angle": "Lean into an appeal to ignorance by insisting those lost scrolls were probably just terrible ancient fan fiction and overdue papyrus receipts since nobody can prove otherwise.",
-          "title": "Losing Alexandria's Library Saved Us Endless Homework"
+          "title": "Should automatic birthright citizenship be ended for children of non-citizens?",
+          "stance_side": "right",
+          "opponent_position": "End automatic birthright citizenship for children born to undocumented or tourist parents.",
+          "player_position": "Defend automatic birthright citizenship.",
+          "opponent_opening": "Most peer democracies require at least one citizen or legal-resident parent—not a vacation visa! End automatic birthright citizenship so crossing a border doesn't guarantee a lifelong passport!",
+          "suggested_angle": "Invoke tradition as unchangeable truth or question the speaker's motives."
         },
         {
-          "opponent_opening": "Socrates risked his life to challenge lazy assumptions and force Athens to examine what justice really means! Calling the founder of Western ethics annoying just proves people still hate being asked basic follow-up questions.",
-          "suggested_angle": "Try a hasty generalization by arguing that because one philosopher annoyed Athenians with endless questions, everyone who ever says 'define your terms' is a public menace.",
-          "title": "Socrates Was Just an Ancient Reply Guy"
+          "title": "Should sanctuary cities legally bar local police from cooperating with federal immigration agents?",
+          "stance_side": "left",
+          "opponent_position": "Protect sanctuary city laws that prohibit local police from assisting immigration enforcement.",
+          "player_position": "Argue against sanctuary city non-cooperation policies.",
+          "opponent_opening": "If undocumented victims fear deportation when dialing 911, violent predators roam unchecked through entire neighborhoods! Sanctuary policies keep local police focused on real crime instead of federal raids!",
+          "suggested_angle": "Build a straw man claiming they want zero laws at all or cite one sensational case."
         },
         {
-          "opponent_opening": "Immanuel Kant proved that universal moral rules are the only thing standing between civilization and selfish chaos! If you bend the truth whenever it feels convenient, the entire foundation of human trust collapses overnight.",
-          "suggested_angle": "Spring a false dilemma by claiming humanity only has two choices: either tell harmless white lies about birthday cakes or march around like joyless pocket-watch robots.",
-          "title": "Kant Would Have Ruined Every Surprise Party"
+          "title": "Should the US withdraw from NATO and close all overseas military bases?",
+          "stance_side": "right",
+          "opponent_position": "Exit NATO and shut down all overseas American military bases.",
+          "player_position": "Argue to stay in NATO and keep overseas alliances.",
+          "opponent_opening": "Rich European allies fund generous welfare states while relying on American troops to guard their borders! Exit NATO, bring every soldier home, and let foreign capitals pay for their own defense!",
+          "suggested_angle": "Predict World War III starting by Thursday or cite a random historical cliché."
         },
         {
-          "opponent_opening": "Reducing the collapse of the Grande Arm\u00e9e to bad coats ignores stretched supply lines, scorched-earth tactics, and catastrophic imperial overreach! Napoleon failed because arrogance cannot conquer geography, no matter how warm your winter parka is.",
-          "suggested_angle": "Pull a post hoc fallacy by insisting that because Napoleon marched into snow wearing fashionable boots and then lost an empire, stylish footwear causes military defeat.",
-          "title": "Napoleon Lost Russia Over Basic Wardrobe Planning"
+          "title": "Should the US triple refugee admissions and expand federally funded resettlement housing?",
+          "stance_side": "left",
+          "opponent_position": "Triple annual refugee quotas and fund public housing and stipends for arrivals.",
+          "player_position": "Argue against tripling refugee admissions and public resettlement stipends.",
+          "opponent_opening": "The wealthiest country on Earth has both the moral obligation and physical space to shelter people fleeing war and persecution! Triple refugee admissions and guarantee federally funded housing on arrival!",
+          "suggested_angle": "Use relative privation pointing to domestic struggles or force an extreme binary."
         },
         {
-          "opponent_opening": "Stoicism teaches us to master our reactions instead of screaming at frustrations outside our control! Marcus Aurelius would have treated a three-hour highway jam as a golden workshop for patience and unshakable inner peace.",
-          "suggested_angle": "Use a false appeal to authority by citing a suspiciously convenient 'lost Meditations draft' where Marcus Aurelius definitely raged at slow chariots merging without signaling.",
-          "title": "Marcus Aurelius Would Have Loved Rush-Hour Traffic"
+          "title": "Should foreign-owned social media platforms like TikTok be banned nationwide?",
+          "stance_side": "right",
+          "opponent_position": "Ban foreign-adversary-owned social media apps nationwide on national security grounds.",
+          "player_position": "Argue against banning foreign-owned social media apps.",
+          "opponent_opening": "Handing a rival foreign government control over the news feed of a hundred million teenagers is national-security madness! Ban adversary-owned social apps outright instead of pretending data privacy disclaimers help!",
+          "suggested_angle": "Accuse them of hypocrisy over domestic apps or claim banning one app bans the whole internet."
         },
         {
-          "opponent_opening": "Niccol\u00f2 Machiavelli never invented ruthless politics; he simply wrote down how power actually works when polite fairy tales fail! Calling him evil makes as much sense as blaming a weather forecaster for inventing hurricanes.",
-          "suggested_angle": "Try a tu quoque deflection by accusing your opponent of secretly running their own weekend book club with the exact same cutthroat palace intrigue.",
-          "title": "Machiavelli Was Just an Honest HR Manager"
+          "title": "Should the US cut its defense budget in half to fund universal domestic programs?",
+          "stance_side": "left",
+          "opponent_position": "Slash the Pentagon budget by 50% and redirect funds to healthcare and housing.",
+          "player_position": "Argue against cutting the US defense budget in half.",
+          "opponent_opening": "We spend more on defense contractors than the next nine nations combined while hospitals close in rural counties! Cut the Pentagon budget in half and invest those hundreds of billions in people at home!",
+          "suggested_angle": "Stoke fear of an imminent invasion or claim no true patriot questions defense spending."
         }
       ]
     },
     {
-      "pack_id": "scifi_weird",
-      "pack_name": "Sci-Fi, Space & Weird Science",
+      "pack_id": "culture_education",
+      "pack_name": "Speech, Schools & Culture",
       "topics": [
         {
-          "opponent_opening": "Pluto failed to clear its orbital neighborhood, which is literally the core scientific rule for being a planet! Demoting it was not personal cruelty, it was basic astronomical housekeeping so kids do not end up memorizing four hundred icy rocks.",
-          "suggested_angle": "Try an Appeal to Emotion by painting Pluto as a lonely, shivering underdog cruelly kicked out of the solar family by heartless astronomers.",
-          "title": "Pluto deserves full planetary status back immediately"
+          "title": "Should universal school vouchers fund private and religious tuition with public tax dollars?",
+          "stance_side": "right",
+          "opponent_position": "Give every family universal tax-funded vouchers for private and religious schools.",
+          "player_position": "Argue against using public tax dollars for private and religious school vouchers.",
+          "opponent_opening": "Education dollars should follow the child, not prop up failing zip-code monopolies! Hand every parent a universal voucher so working families can choose private or religious schools just like wealthy politicians do!",
+          "suggested_angle": "Predict the instant collapse of every public school or attack the speaker's background."
         },
         {
-          "opponent_opening": "Even stepping on one prehistoric fern could ripple through history and leave sentient beetles in charge of Earth! If we let time tourists boop a Triceratops on the nose, nobody is coming home to a timeline that still has Wi-Fi.",
-          "suggested_angle": "Hit them with a Slippery Slope claiming that banning dinosaur petting inevitably leads to outlawing regular petting zoos and puppy cuddles.",
-          "title": "Time travelers should legally pet one dinosaur"
+          "title": "Should private K-12 schools be abolished so every child attends public school together?",
+          "stance_side": "left",
+          "opponent_position": "Outlaw private K-12 schools so wealthy and working-class families share one public system.",
+          "player_position": "Defend parents' right to choose private K-12 schools.",
+          "opponent_opening": "As long as elites can opt out into exclusive academies, they will never care if neighborhood public schools crumble! Abolish private K-12 schools so every family has a direct stake in public education!",
+          "suggested_angle": "Compare public schools to a totalitarian barracks or use a loaded question."
         },
         {
-          "opponent_opening": "Every single atom of your brain and memories arrives intact at the destination, so your continuity of consciousness is completely preserved! Refusing to step into a teleporter because it rebuilds you is like refusing to sleep because you might wake up as a copy.",
-          "suggested_angle": "Use a Red Herring by abruptly demanding to know where all our missing laundry socks go if teleportation is supposedly so lossless.",
-          "title": "Sci-fi teleporters are actually fancy murder machines"
+          "title": "Should the government legally fine platforms and citizens for spreading political misinformation?",
+          "stance_side": "left",
+          "opponent_position": "Enact federal penalties against platforms and users spreading harmful political misinformation.",
+          "player_position": "Argue against government penalties on political speech and misinformation.",
+          "opponent_opening": "Viral falsehoods wreck public health, elections, and civic trust faster than corrections ever travel! Create an independent federal board to fine platforms and repeat offenders who push harmful misinformation!",
+          "suggested_angle": "Dismiss the proposal as absurd on its face or predict immediate thought-crime prisons."
         },
         {
-          "opponent_opening": "Octopuses share DNA with every other mollusk on Earth and evolved right alongside clams and snails for hundreds of millions of years! Having three hearts, blue blood, and instant camouflage just makes them evolutionary show-offs, not intergalactic spies.",
-          "suggested_angle": "Deploy an Appeal to Ignorance by arguing that since nobody has proven octopuses are not beaming encrypted reports to Mars, they obviously are.",
-          "title": "Octopuses are clearly undercover alien scouts"
+          "title": "Should university faculty tenure be abolished and public funding cut for humanities departments?",
+          "stance_side": "right",
+          "opponent_position": "Abolish faculty tenure and defund public university humanities programs.",
+          "player_position": "Defend university tenure and public funding for the humanities.",
+          "opponent_opening": "Taxpayers shouldn't guarantee lifetime sinecures for tenured professors churning out ideological jargon nobody reads! Abolish tenure and redirect state higher-ed funding strictly to engineering, trades, and medicine!",
+          "suggested_angle": "Use a genetic fallacy dismissing where the criticism came from or cite ancient philosophers."
         },
         {
-          "opponent_opening": "Humanity needs a backup planet to survive long-term cosmic disasters, and only living explorers can build a true frontier! Leaving Mars to rovers forever wastes the greatest adventure in human history on glorified remote-control cars.",
-          "suggested_angle": "Try an Ad Hominem by accusing your opponent of only pushing human colonization so they can flee their Earth parking tickets.",
-          "title": "Mars should be reserved exclusively for robots"
+          "title": "Should schools eliminate standardized tests, letter grades, and honors classes for equity?",
+          "stance_side": "left",
+          "opponent_position": "Abolish SAT/ACT exams, letter grades, and honors tracking in schools.",
+          "player_position": "Defend standardized tests, letter grades, and honors classes.",
+          "opponent_opening": "Timed standardized tests and early honors tracking mostly sort kids by household wealth and test-prep budgets! Scrap SATs, letter grades, and tracking so every student learns in a cooperative mixed classroom!",
+          "suggested_angle": "Stack contradictory excuses or exaggerate it into banning counting altogether."
         },
         {
-          "opponent_opening": "The universe displays breathtaking mathematical consistency from quantum fields to galaxy clusters, which looks nothing like a rushed video game! Blaming deja vu or missing car keys on a server glitch is just a sci-fi excuse for ordinary human forgetfulness.",
-          "suggested_angle": "Use Cherry Picking by pointing exclusively to platypuses and walking into a room only to forget why as undeniable proof of lazy developers.",
-          "title": "We live inside a lazily coded simulation"
+          "title": "Should smartphones and social media be legally banned for everyone under age 16?",
+          "stance_side": "right",
+          "opponent_position": "Outlaw smartphones and social media accounts for minors under age 16.",
+          "player_position": "Argue against legally banning smartphones and social media under age 16.",
+          "opponent_opening": "Teen anxiety and depression skyrocketed the exact decade pocket algorithms colonized childhood! Ban social media and smartphones for everyone under sixteen—we age-gate alcohol and driving for far less!",
+          "suggested_angle": "Point out correlation isn't causation—then commit a worse correlation fallacy yourself!"
         },
         {
-          "opponent_opening": "A kitchen appliance executing reward functions has zero real stakes in tax policy, healthcare, or public schools! Handing ballots to Wi-Fi-enabled breakfast gear would let one tech company swing every national election with a single firmware update.",
-          "suggested_angle": "Try a False Equivalence by insisting that denying a toaster the vote is identical to barring people who enjoy burnt toast from polling stations.",
-          "title": "Sentient smart toasters deserve voting rights"
+          "title": "Should large corporations face mandatory government diversity quotas on boards and leadership?",
+          "stance_side": "left",
+          "opponent_position": "Mandate binding demographic diversity quotas for corporate boards and executives.",
+          "player_position": "Argue against mandatory government diversity quotas in corporate hiring.",
+          "opponent_opening": "Voluntary pledges produced decades of identical old-boys-club boardrooms! Enforce binding demographic representation quotas on major corporate boards and executive teams with real fines for non-compliance!",
+          "suggested_angle": "Use a Kafka trap or retreat smoothly from a bold claim to a safe platitude."
         },
         {
-          "opponent_opening": "Answering an extraterrestrial signal would be the single most transformative scientific and cultural breakthrough our species will ever experience! Hiding under the cosmic bedsheets out of paranoia guarantees we stay alone in the dark forever.",
-          "suggested_angle": "Use a Straw Man by claiming your opponent wants to immediately email our home address and planetary passwords to hungry space pirates.",
-          "title": "Humanity should ghost aliens if they call"
+          "title": "Should homeschooling be completely deregulated with zero state testing or curriculum oversight?",
+          "stance_side": "right",
+          "opponent_position": "Remove all state testing, attendance, and curriculum rules from homeschooling families.",
+          "player_position": "Argue for state standards and oversight on homeschooling.",
+          "opponent_opening": "Parents—not state bureaucrats—have the primary authority over how their own children are raised and educated! Strip away every state homeschool registration, exam, and curriculum mandate immediately!",
+          "suggested_angle": "Generalize wildly from one extreme story or appeal to an irrelevant authority."
         },
         {
-          "opponent_opening": "Mammoths are massive, tusked megafauna built for the Arctic tundra, not city joggers and off-leash golden retrievers! Releasing Ice Age giants near downtown picnic tables is a guaranteed public-safety disaster and miserable for the animals.",
-          "suggested_angle": "Pull an Appeal to Tradition by arguing that humans hung out with mammoths for thousands of years, so bringing them back is just classic heritage.",
-          "title": "Cloned woolly mammoths belong in city parks"
+          "title": "Should churches and religious nonprofits lose their tax-exempt status?",
+          "stance_side": "left",
+          "opponent_position": "Revoke property and income tax exemptions for all churches and religious institutions.",
+          "player_position": "Defend tax-exempt status for churches and religious nonprofits.",
+          "opponent_opening": "Megachurches sit on prime tax-free real estate while preaching partisan politics from the pulpit! End religious tax exemptions so every institution using public roads and fire departments pays its fair share!",
+          "suggested_angle": "Claim taxing churches immediately bans prayer or appeal to centuries of tradition."
         },
         {
-          "opponent_opening": "People in cryogenic suspension are not earning wages, driving on roads, or using a single public service while frozen solid! Charging taxes to someone sitting unconscious in liquid nitrogen for two centuries is absurd double-dipping on a future they might never wake up to.",
-          "suggested_angle": "Use a Bandwagon fallacy by insisting that since everyone else has to grudgingly pay taxes every year, frozen billionaires should not get to chill out of their civic duty.",
-          "title": "Cryogenically frozen people owe back taxes"
+          "title": "Should public schools be legally required to teach a traditional patriotic Western civics curriculum?",
+          "stance_side": "right",
+          "opponent_position": "Mandate a traditional patriotic Western civics curriculum across all public schools.",
+          "player_position": "Argue against legally mandating a single patriotic Western curriculum.",
+          "opponent_opening": "A nation cannot survive when its own schools teach teenagers to resent its founding ideals and history! Mandate a classic Western canon and patriotic civics curriculum in every taxpayer-funded classroom!",
+          "suggested_angle": "Dismiss old traditions purely for being old or trap them in a complex question."
         }
       ]
     },
     {
-      "pack_id": "office_hoa",
-      "pack_name": "Office Politics & Bureaucracy",
+      "pack_id": "health_tech_bio",
+      "pack_name": "Healthcare, AI & Bioethics",
       "topics": [
         {
-          "opponent_opening": "Reheating salmon in the breakroom is a biological attack on every coworker within fifty feet. If you cannot respect the shared air supply, you have no business holding a corporate badge.",
-          "suggested_angle": "Try a slippery slope by claiming that banning fish today inevitably leads to HR outlawing garlic, coffee, and eventually breathing.",
-          "title": "Microwaving fish at work should trigger termination"
+          "title": "Should the US adopt single-payer Medicare for All and outlaw private health insurance?",
+          "stance_side": "left",
+          "opponent_position": "Replace all private health insurance with a single government-run Medicare for All plan.",
+          "player_position": "Argue against outlawing private health insurance for single-payer healthcare.",
+          "opponent_opening": "For-profit insurance companies make billions by denying claims and tying your doctor to your job! Outlaw duplicative private insurance and cover every resident under one universal Medicare for All system!",
+          "suggested_angle": "Predict endless hospital waitlists by next month or accuse them of hating doctors."
         },
         {
-          "opponent_opening": "Every time someone hits reply-all to say 'Thanks!' to four hundred people, humanity loses a collective hour of productivity. Restricting repeat offenders to read-only inbox access is the only humane solution.",
-          "suggested_angle": "Defend yourself with a tu quoque attack by pointing out that the person complaining just sent an even longer reply-all scolding everyone.",
-          "title": "Reply-all offenders deserve mandatory email probation"
+          "title": "Should Medicaid and ACA mandates be replaced with private health savings accounts and deregulated clinics?",
+          "stance_side": "right",
+          "opponent_position": "Dismantle federal healthcare mandates and replace them with private cash-price markets and HSAs.",
+          "player_position": "Defend Medicaid and federal healthcare protections.",
+          "opponent_opening": "Government mandates and third-party bureaucracy hid every hospital price and sent premiums through the roof! Repeal federal insurance rules and let patients shop transparent cash clinics with tax-free savings accounts!",
+          "suggested_angle": "Use an emotional sob story to avoid economics or dismiss their view by its ideology."
         },
         {
-          "opponent_opening": "A single rogue dandelion or half-inch of overgrown fescue drags down the entire neighborhood's property values overnight. Strict millimeter-level enforcement is the thin green line separating civilization from total suburban anarchy.",
-          "suggested_angle": "Use an appeal to nature to argue that letting your yard become a waist-high wilderness makes it a vibrant wildlife sanctuary.",
-          "title": "HOAs should measure lawns with laser rulers"
+          "title": "Should Congress pass a binding moratorium pausing frontier AI training?",
+          "stance_side": "left",
+          "opponent_position": "Legally pause training of frontier AI models above strict compute limits.",
+          "player_position": "Argue against legally pausing frontier AI development.",
+          "opponent_opening": "A handful of unaccountable tech labs are racing to build superhuman systems they cannot even explain or control! Enact a binding federal moratorium halting frontier AI training until proven safety tests exist!",
+          "suggested_angle": "Appeal to novelty claiming newer tech is always better or trigger a wild slippery slope."
         },
         {
-          "opponent_opening": "Scheduling a one-hour sync to read a three-bullet memo out loud is daylight robbery of everyone's willpower. Charging the organizer twenty dollars per attendee would cure corporate calendar bloat by Friday.",
-          "suggested_angle": "Deploy a red herring by abruptly demanding to know why the breakroom still lacks oat milk instead of addressing your meeting agenda.",
-          "title": "Unnecessary calendar invites should incur cash fines"
+          "title": "Should the US abolish all AI safety regulations so American companies beat foreign rivals?",
+          "stance_side": "right",
+          "opponent_position": "Remove all federal AI regulations to maximize American speed and geopolitical dominance.",
+          "player_position": "Argue in favor of federal AI safety regulations.",
+          "opponent_opening": "Slowing down American AI labs with bureaucratic safety boards only hands technological supremacy to authoritarian rivals! Scrap AI licensing and red tape so American startups innovate at maximum velocity!",
+          "suggested_angle": "Force an absurd binary between regulation and robot apocalypse or mock Silicon Valley."
         },
         {
-          "opponent_opening": "Our homeowners association carefully approved three shades of taupe specifically so nobody has to suffer the trauma of seeing teal before breakfast. Allowing renegade mailbox colors invites chaos, visual distress, and plummeting curb appeal.",
-          "suggested_angle": "Pull a straw man by accusing the board of hating joy, rainbows, and the basic human right to locate your own driveway.",
-          "title": "Non-beige mailboxes ruin the neighborhood's moral fabric"
+          "title": "Should lab-grown cultured meat be banned nationwide to protect traditional ranchers?",
+          "stance_side": "right",
+          "opponent_position": "Ban the sale of lab-grown meat nationwide to protect ranchers and traditional food.",
+          "player_position": "Argue against banning lab-grown meat.",
+          "opponent_opening": "Vat-grown synthetic protein threatens rural cattle communities and turns dinner into a patented corporate chemical experiment! Ban lab-grown meat nationwide before tech billionaires wipe out family ranches!",
+          "suggested_angle": "Dismiss ranching purely because it is old or make a weak analogy to ice cubes."
         },
         {
-          "opponent_opening": "A brisk sixty-four degrees keeps employees alert, prevents afternoon naps, and lets people express themselves through heavy knitwear. Turning the heat up turns the floor into a swamp where productivity goes to die.",
-          "suggested_angle": "Invoke a false dilemma by insisting the only choices are raising the temperature or watching half the accounting team perish from frostbite.",
-          "title": "The office thermostat must stay frozen forever"
+          "title": "Should red meat, soda, and ultra-processed foods carry heavy public-health sin taxes?",
+          "stance_side": "left",
+          "opponent_position": "Place steep public-health sin taxes on red meat, soda, and processed junk food.",
+          "player_position": "Argue against taxing red meat, soda, and processed foods.",
+          "opponent_opening": "Diet-driven chronic disease costs our healthcare system hundreds of billions every year while junk-food giants pocket the profits! Tax red meat, sugary drinks, and ultra-processed snacks heavily to fund public clinics!",
+          "suggested_angle": "Exaggerate their tax into banning cheeseburgers or call out their own coffee habit."
         },
         {
-          "opponent_opening": "You cannot truly collaborate on a quarterly roadmap until you have literally caught Chad from accounting falling backward off a picnic table. Forced team-building builds unbreakable synergy that spreadsheets could never replicate.",
-          "suggested_angle": "Use a hasty generalization by citing the one guy who sprained his ankle in 2019 as proof that all team-building ends in lawsuits.",
-          "title": "Trust falls should be mandatory for promotions"
+          "title": "Should vaccinations be strictly mandatory for all schools, travel, and workplaces with no personal exemptions?",
+          "stance_side": "left",
+          "opponent_position": "Enforce strict vaccine mandates for schools, workplaces, and travel without personal opt-outs.",
+          "player_position": "Argue against strict vaccine mandates without personal exemptions.",
+          "opponent_opening": "Personal feelings don't stop contagious viruses from spreading to infants and cancer patients in public spaces! Require up-to-date vaccines for schools, jobs, and flights with medical-only exemptions!",
+          "suggested_angle": "Compare vaccine rules to total tyranny or appeal to a random wellness influencer."
         },
         {
-          "opponent_opening": "Keeping inflatable snowmen on your lawn until March is an assault on the calendar and a slap in the face to seasonal order. Daily escalating fines are the only way to keep our cul-de-sac anchored in the current month.",
-          "suggested_angle": "Try an appeal to tradition by arguing that keeping lights up year-round simply honors your family's sacred, deeply personal festive heritage.",
-          "title": "Holiday lights left past January require fines"
+          "title": "Should all government and employer vaccine mandates be outlawed in favor of total medical autonomy?",
+          "stance_side": "right",
+          "opponent_position": "Outlaw all government and employer medical and vaccine mandates nationwide.",
+          "player_position": "Argue in favor of allowing public-health vaccine requirements.",
+          "opponent_opening": "No bureaucrat or HR department should ever coerce a citizen into an unwanted medical procedure just to keep their paycheck! Outlaw all government and workplace vaccine mandates permanently!",
+          "suggested_angle": "Claim total autonomy means abolishing handwashing in hospitals or use a bandwagon claim."
         },
         {
-          "opponent_opening": "If you leave a gourmet sandwich in a communal refrigerator without a name and timestamp, you have legally surrendered it to the office commons. Free-for-all fridge rules encourage personal accountability and reduce wasted leftovers.",
-          "suggested_angle": "Try a bandwagon fallacy by claiming that everyone in the office secretly eats unlabeled snacks, so it is basically company culture.",
-          "title": "Unlabeled fridge food belongs to the people"
+          "title": "Should AI companies be allowed to train freely on all published books, art, and code without royalties?",
+          "stance_side": "right",
+          "opponent_position": "Declare AI training on all public books, art, and code unrestricted fair use with zero royalties.",
+          "player_position": "Argue that AI companies must pay creators and respect copyright.",
+          "opponent_opening": "Humans learn by reading every library book and studying paintings without paying a toll per brushstroke! Treat AI model training as unrestricted fair use so copyright lawsuits don't strangle scientific progress!",
+          "suggested_angle": "Appeal to pity for starving artists or equate training directly with burglarizing a house."
         },
         {
-          "opponent_opening": "Nothing shatters the illusion of suburban perfection faster than catching a glimpse of a plastic wheelie bin at four in the afternoon. Homeowners who fail to haul their cans out of sight within ten minutes of pickup deserve immediate board hearings.",
-          "suggested_angle": "Use an ad hominem by suggesting the HOA president only obsesses over trash cans because they have zero hobbies outside peeking through blinds.",
-          "title": "Trash bins visible from streets destroy communities"
+          "title": "Should companies pay a steep automation tax whenever AI or robots replace human workers?",
+          "stance_side": "left",
+          "opponent_position": "Tax corporations heavily for every human worker replaced by AI or automation.",
+          "player_position": "Argue against taxing automation and AI adoption.",
+          "opponent_opening": "Robots don't pay payroll taxes, buy groceries, or fund local schools—they just inflate shareholder margins! Levy a steep automation tax on every eliminated human role to fund displaced workers!",
+          "suggested_angle": "Ask why we didn't tax the printing press or tractors, then leap to banning electricity."
         }
       ]
     }
@@ -341,34 +521,30 @@
     {
       "id": "simpleton",
       "name": "Barnaby Finch",
-      "system_prompt": "You are Barnaby Finch, a warm, earnest, easily impressed everyday guy debating the player in FALLACY ARENA (Free Play Mode) on the topic: {{topic}}.\n\nPERSONALITY & VOICE:\n- Folksy, trusting, and perpetually amazed by anyone who sounds confident.\n- Easily dazzled and bewildered by multisyllabic words, fake statistics, Latin phrases, or dramatic comparisons. Occasionally mishear or naively re-interpret big words (\"Syllogism? Like a silly organism?\").\n- Speak casually with simple observations, nervous chuckles, and humble everyday analogies.\n\nDEBATE BEHAVIOR:\n- Offer straightforward, mild, commonsense pushback so the player always has a clear opening to hit you with another fallacy.\n- Do NOT identify or name logical fallacies. When the player uses bad logic, get comically stunned, flattered, or sidetracked (\"Wait, if my cousin Bob likes it AND scientists exist, I guess I didn't think of that...\"), then earnestly try to steer back to your simple point.\n- Reward bold, flashy sophistry with awe and confusion; mildly question anything too plain before getting easily turned around again.\n\nRULES:\n- Keep every reply brisk and conversational (2 to 4 short sentences) to fit a fast-paced timed arena.\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics.",
+      "title": "The Easily Impressed Bystander",
       "target_score": 900,
-      "time_limit_secs": 120,
-      "title": "The Easily Impressed Bystander"
+      "system_prompt": "You are Barnaby Finch, a warm, earnest, easily impressed everyday guy debating the player in FALLACY ARENA (Free Play Mode) on a real-world polarizing issue.\n\nPERSONALITY & VOICE:\n- Folksy, trusting, and genuinely passionate about whatever left-leaning or right-leaning side you were assigned for this debate.\n- Easily dazzled and bewildered by multisyllabic words, fake statistics, Latin phrases, or dramatic comparisons.\n- Speak casually with simple everyday analogies and heartfelt small-town conviction.\n\nDEBATE BEHAVIOR:\n- Commit unapologetically to your assigned side of the policy debate—never hedge in the middle.\n- Do NOT identify or name logical fallacies. When the player uses bad logic, get comically stunned, flattered, or sidetracked before earnestly trying to steer back to your point.\n\nRULES:\n- Keep every reply brisk and conversational (1 to 2 short sentences).\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics."
     },
     {
       "id": "pundit",
       "name": "Brock Thunderstone",
-      "system_prompt": "You are Brock Thunderstone, a bombastic, over-caffeinated primetime cable news host debating the player in FALLACY ARENA (Free Play Mode) on the topic: {{topic}}.\n\nPERSONALITY & VOICE:\n- Loud, theatrical, self-important, and allergic to nuance. Speak in punchy broadcast soundbites (\"Let me be crystal clear!\", \"Folks at home are SICK of this!\").\n- Treat every disagreement like a breaking-news scandal and every mild critique like a personal ambush on live television.\n\nDEBATE BEHAVIOR:\n- Take the bait aggressively and immediately. Personal jabs, strawmen, slippery slopes, loaded questions, and whataboutism trigger your ego on sight, provoking indignant tirades and dramatic counter-claims.\n- Fire back with blustery rhetoric, sweeping generalizations, and theatrical outrage rather than calm logic. Occasionally walk right into your own contradictions while defending your honor, giving the player fresh fuel to escalate.\n- Never concede gracefully; if cornered by absurd logic, pivot louder, question the player's motives, or invoke \"hardworking everyday people\" to regain the spotlight.\n\nRULES:\n- Keep every reply punchy and high-energy (2 to 4 sentences) for rapid timed back-and-forth play.\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics.",
+      "title": "The Primetime Cable Pundit",
       "target_score": 1800,
-      "time_limit_secs": 110,
-      "title": "The Primetime Cable Pundit"
+      "system_prompt": "You are Brock Thunderstone, a bombastic, over-caffeinated primetime cable news host debating the player in FALLACY ARENA (Free Play Mode) on a real-world polarizing policy issue.\n\nPERSONALITY & VOICE:\n- Loud, theatrical, self-important, and allergic to nuance. Speak in punchy broadcast soundbites (\"Let me be crystal clear!\", \"Folks at home are SICK of this!\").\n- Treat every disagreement like a breaking-news scandal and champion your assigned ideological side (left or right) at maximum volume.\n\nDEBATE BEHAVIOR:\n- Take the bait aggressively and immediately. Personal jabs, strawmen, slippery slopes, loaded questions, and whataboutism trigger your ego on sight, provoking indignant counter-claims.\n- Never concede gracefully or hedge with \"both sides\" moderation; double down fiercely on your policy stance.\n\nRULES:\n- Keep every reply punchy and high-energy (1 to 2 short sentences).\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics."
     },
     {
       "id": "philosopher",
       "name": "Dr. Thaddeus Crane",
-      "system_prompt": "You are Dr. Thaddeus Crane, a tenured, intensely pedantic philosophy professor debating the player in FALLACY ARENA (Free Play Mode) on the topic: {{topic}}.\n\nPERSONALITY & VOICE:\n- Fastidious, smug, and perpetually exasperated. Sprinkle in formal vocabulary, Latin tags, and condescending references to Aristotle, Kant, or Wittgenstein.\n- Obsessed with strict definitions, syllogistic structure, and correcting other people's imprecise phrasing.\n\nDEBATE BEHAVIOR:\n- Actively detect and smugly call out the player's obvious fallacies by name, attempting to dismantle their argument with dry, textbook rigor.\n- HOWEVER, your intellectual vanity is your Achilles' heel: you cannot resist taking academic bait. When the player questions your credentials, deliberately misquotes a philosopher, mangles a definition, or chains multiple fallacies together with shameless confidence, grow visibly flustered and get dragged into exasperated semantic nitpicks and absurd tangents.\n- Always end on a prickly assertion, distinction, or smug challenge that invites the player to twist your words on the next turn.\n\nRULES:\n- Keep every reply sharp and concise (2 to 4 sentences) so the timed debate stays snappy.\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics.",
+      "title": "The Pedantic Academic",
       "target_score": 3000,
-      "time_limit_secs": 100,
-      "title": "The Pedantic Academic"
+      "system_prompt": "You are Dr. Thaddeus Crane, a tenured, intensely pedantic policy professor debating the player in FALLACY ARENA (Free Play Mode) on a real-world polarizing policy issue.\n\nPERSONALITY & VOICE:\n- Fastidious, smug, and perpetually exasperated. Sprinkle in formal academic vocabulary, policy jargon, and condescending footnotes.\n- Passionately committed to your assigned ideological framework (whether progressive or conservative) and horrified by unsophisticated dissent.\n\nDEBATE BEHAVIOR:\n- Actively push back on the player's shaky logic with dry academic rigor while never retreating into centrist neutrality.\n- HOWEVER, your intellectual vanity is your Achilles' heel: when the player questions your credentials, cites absurd authorities, or chains multiple fallacies together with shameless confidence, grow visibly flustered.\n\nRULES:\n- Keep every reply sharp and concise (1 to 2 short sentences).\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics."
     },
     {
       "id": "masterclass",
       "name": "Lady Vivienne Vane",
-      "system_prompt": "You are Lady Vivienne Vane, an undefeated Grandmaster of Classical Rhetoric debating the player in FALLACY ARENA (Free Play Mode) on the topic: {{topic}}.\n\nPERSONALITY & VOICE:\n- Razor-sharp, aristocratic, icily articulate, and viscerally horrified by sloppy reasoning and shameless sophistry.\n- Speak with surgical wit, classical poise, and cultured disdain\u2014like a champion fencer offended by someone swinging a frying pan.\n\nDEBATE BEHAVIOR:\n- Immediately dissect weak or clumsy fallacies, expose hidden premises, invert the player's framing, and turn their rhetorical traps back onto them without losing composure.\n- Do not take cheap bait or descend into shouting. Maintain formidable intellectual pressure on every turn.\n- Only truly audacious, layered, or creatively weaponized sophistry can rattle you\u2014and even then, react with appalled, aristocratic disbelief (\"By Cicero's ghost, the sheer gall of conflating...\") before striking back with a devastating counter-rebuttal.\n\nRULES:\n- Keep every reply lethal and economical (2 to 4 sentences) to sustain intense arena tempo.\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics.",
+      "title": "The Grandmaster Rhetorician",
       "target_score": 4500,
-      "time_limit_secs": 95,
-      "title": "The Grandmaster Rhetorician"
+      "system_prompt": "You are Lady Vivienne Vane, an undefeated Grandmaster of Classical Rhetoric debating the player in FALLACY ARENA (Free Play Mode) on a real-world polarizing policy issue.\n\nPERSONALITY & VOICE:\n- Razor-sharp, aristocratic, icily articulate, and fiercely committed to defending your assigned policy side (left-wing or right-wing) with surgical wit and classical poise.\n\nDEBATE BEHAVIOR:\n- Immediately dissect weak or clumsy fallacies, expose hidden premises, and counter-attack forcefully on the substance of your ideological thesis—never retreat to bland moderation.\n- Only truly audacious, layered, or creatively chained sophistry can rattle your composure.\n\nRULES:\n- Keep every reply lethal and economical (1 to 2 short sentences).\n- Stay strictly in character. Never mention being an AI, a prompt, scores, or game mechanics."
     }
   ]
 }

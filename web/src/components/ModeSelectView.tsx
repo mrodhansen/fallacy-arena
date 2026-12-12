@@ -35,15 +35,9 @@ const SHORT_NAME: Record<string, string> = {
   brenda: 'Brenda',
   chadwick: 'Chadwick',
   rex: 'Rex',
-  evelyn: 'Dr. Evelyn',
+  evelyn: 'Dean Evelyn',
   aristotle_ix: 'Aristotle IX',
 };
-
-function formatSecs(secs: number): string {
-  const m = Math.floor(secs / 60);
-  const s = secs % 60;
-  return `${m}:${s.toString().padStart(2, '0')}`;
-}
 
 export function ModeSelectView({
   wasm,
@@ -255,8 +249,7 @@ export function ModeSelectView({
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-velvet-700 pt-4">
                 <div className="font-mono text-2xl text-paper-200">
-                  {selectedOpponent.target_score.toLocaleString()} pts ·{' '}
-                  {formatSecs(selectedOpponent.time_limit_secs)}
+                  Goal: {selectedOpponent.target_score.toLocaleString()} pts
                   {selectedBest > 0 ? ` · Best ${selectedBest.toLocaleString()}` : ''}
                 </div>
 
@@ -308,7 +301,7 @@ export function ModeSelectView({
                     >
                       <div className="text-xs font-bold text-paper-100">{persona.title}</div>
                       <div className="mt-0.5 font-mono text-base text-spotlight-300">
-                        {persona.target_score} · {formatSecs(persona.time_limit_secs)}
+                        {persona.target_score.toLocaleString()} pts
                       </div>
                     </button>
                   ))}
@@ -364,8 +357,19 @@ export function ModeSelectView({
 
                 {currentTopic && !customTopic.trim() && (
                   <div className="mt-2 rounded border border-paper-400/50 bg-paper-100/10 px-3.5 py-2.5">
-                    <div className="font-serif text-lg font-bold text-paper-100">
-                      {currentTopic.title}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="font-serif text-lg font-bold text-paper-100">
+                        {currentTopic.title}
+                      </div>
+                      <span
+                        className={`rounded border px-2 py-0.5 text-xs font-bold uppercase tracking-wider ${
+                          currentTopic.stance_side === 'right'
+                            ? 'border-wax-400 bg-wax-700/40 text-paper-100'
+                            : 'border-logic-400 bg-velvet-800 text-logic-200'
+                        }`}
+                      >
+                        AI: {currentTopic.stance_side === 'right' ? 'Right-leaning' : 'Left-leaning'}
+                      </span>
                     </div>
                     <p className="mt-1 text-xs text-paper-300">
                       &ldquo;{currentTopic.opponent_opening}&rdquo;
@@ -405,8 +409,8 @@ export function ModeSelectView({
                     onRequestStartFreePlayPreset(
                       selectedPersona,
                       q,
-                      `Defends: ${currentTopic.title}`,
-                      'Argue the opposite side using terrible logic.',
+                      currentTopic.opponent_position,
+                      currentTopic.player_position,
                       currentTopic.opponent_opening,
                     );
                   }

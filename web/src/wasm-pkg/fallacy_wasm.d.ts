@@ -17,7 +17,6 @@ export class FallacyArenaWasm {
     load_stage_assets(albedo_rgba: Uint8Array | number[], normal_rgba: Uint8Array | number[]): void;
     constructor();
     return_to_menu(): string;
-    set_ui_paused(paused: boolean): string;
     stage_height(): number;
     stage_width(): number;
     start_freeplay_match(persona_id: string, question: string, opponent_position: string, player_position: string, opening_spiel: string): string;
@@ -44,7 +43,6 @@ export interface InitOutput {
     readonly fallacyarenawasm_load_stage_assets: (a: number, b: number, c: number, d: number, e: number) => [number, number];
     readonly fallacyarenawasm_new: () => number;
     readonly fallacyarenawasm_return_to_menu: (a: number) => [number, number];
-    readonly fallacyarenawasm_set_ui_paused: (a: number, b: number) => [number, number];
     readonly fallacyarenawasm_stage_height: (a: number) => number;
     readonly fallacyarenawasm_stage_width: (a: number) => number;
     readonly fallacyarenawasm_start_freeplay_match: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];

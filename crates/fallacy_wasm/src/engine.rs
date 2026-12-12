@@ -17,7 +17,6 @@ pub enum MatchPhase {
     Active,
     Judging,
     Victory,
-    Defeat,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -71,10 +70,6 @@ pub struct MatchStateSnapshot {
     pub persona_id: Option<String>,
     pub score: u32,
     pub target_score: u32,
-    pub remaining_ms: u64,
-    pub total_ms: u64,
-    pub timer_paused: bool,
-    pub ui_paused: bool,
     pub active_speaker: ActiveSpeaker,
     pub opponent_pose: SpritePose,
     pub current_opponent_text: String,
@@ -104,9 +99,6 @@ pub struct GameEngine {
     pub round_index: u32,
     pub score: u32,
     pub target_score: u32,
-    pub remaining_ms: u64,
-    pub total_ms: u64,
-    pub ui_paused: bool,
     pub active_speaker: ActiveSpeaker,
     pub player_pose: SpritePose,
     pub opponent_pose: SpritePose,
@@ -119,7 +111,6 @@ pub struct GameEngine {
     pub match_uses: BTreeMap<String, u32>,
     pub progress: ProgressSnapshot,
     pub pending_sfx: Vec<String>,
-    low_time_warned: bool,
     bark_counter: usize,
 }
 
@@ -149,9 +140,6 @@ impl GameEngine {
             round_index: 0,
             score: 0,
             target_score: 750,
-            remaining_ms: 120_000,
-            total_ms: 120_000,
-            ui_paused: false,
             active_speaker: ActiveSpeaker::Opponent,
             player_pose: SpritePose::Idle,
             opponent_pose: SpritePose::Idle,
@@ -164,7 +152,6 @@ impl GameEngine {
             match_uses: BTreeMap::new(),
             progress: ProgressSnapshot::default(),
             pending_sfx: Vec::new(),
-            low_time_warned: false,
             bark_counter: 0,
         }
     }
@@ -187,9 +174,6 @@ impl GameEngine {
         self.round_index = 0;
         self.score = 0;
         self.target_score = opp.target_score;
-        self.total_ms = (opp.time_limit_secs as u64) * 1000;
-        self.remaining_ms = self.total_ms;
-        self.ui_paused = false;
         self.active_speaker = ActiveSpeaker::Opponent;
         self.player_pose = SpritePose::Idle;
         self.opponent_pose = SpritePose::Argue;
@@ -208,7 +192,6 @@ impl GameEngine {
         self.last_breakdown = None;
         self.history.clear();
         self.match_uses.clear();
-        self.low_time_warned = false;
         self.pending_sfx.push("gavel_slam".into());
         Ok(())
     }
@@ -253,9 +236,6 @@ impl GameEngine {
         self.round_index = 0;
         self.score = 0;
         self.target_score = persona.target_score;
-        self.total_ms = (persona.time_limit_secs as u64) * 1000;
-        self.remaining_ms = self.total_ms;
-        self.ui_paused = false;
         self.active_speaker = ActiveSpeaker::Opponent;
         self.player_pose = SpritePose::Idle;
         self.opponent_pose = SpritePose::Argue;
@@ -266,13 +246,8 @@ impl GameEngine {
         self.last_breakdown = None;
         self.history.clear();
         self.match_uses.clear();
-        self.low_time_warned = false;
         self.pending_sfx.push("gavel_slam".into());
         Ok(())
-    }
-
-    pub fn set_ui_paused(&mut self, paused: bool) {
-        self.ui_paused = paused;
     }
 
     pub fn begin_judging(&mut self) -> Result<(), String> {
@@ -296,7 +271,6 @@ impl GameEngine {
 
     pub fn return_to_menu(&mut self) {
         self.phase = MatchPhase::Menu;
-        self.ui_paused = false;
         self.opponent_reaction = None;
         self.player_pose = SpritePose::Idle;
         self.opponent_pose = SpritePose::Idle;
@@ -309,25 +283,6 @@ impl GameEngine {
                 self.player_pose = SpritePose::Idle;
                 self.opponent_pose = SpritePose::Idle;
             }
-        }
-
-        // Timer ONLY ticks during Active phase when not paused by UI overlays (case intro, verdict stamps, grimoire, pause menu).
-        if self.phase != MatchPhase::Active || self.ui_paused {
-            return;
-        }
-
-        self.remaining_ms = self.remaining_ms.saturating_sub(dt_ms);
-        if self.remaining_ms <= 20_000 && !self.low_time_warned && self.remaining_ms > 0 {
-            self.low_time_warned = true;
-            let barks = &catalog().barks.low_time_panic;
-            if !barks.is_empty() {
-                self.current_crowd_bark = barks[self.bark_counter % barks.len()].clone();
-                self.bark_counter += 1;
-            }
-        }
-
-        if self.remaining_ms == 0 {
-            self.enter_defeat();
         }
     }
 
@@ -359,7 +314,6 @@ impl GameEngine {
         self.last_breakdown = Some(breakdown.clone());
 
         if breakdown.genuine_logic_penalty {
-            self.remaining_ms = self.remaining_ms.saturating_sub(breakdown.time_penalty_ms);
             self.player_pose = SpritePose::Fainted;
             self.opponent_pose = SpritePose::Argue;
             self.pose_timer_ms = 2400;
@@ -415,9 +369,6 @@ impl GameEngine {
         if self.score >= self.target_score {
             self.opponent_reaction = None;
             self.enter_victory();
-        } else if self.remaining_ms == 0 {
-            self.opponent_reaction = None;
-            self.enter_defeat();
         } else {
             self.phase = MatchPhase::Active;
             self.advance_opponent_turn(&breakdown, verdict.opponent_reply, verdict.opponent_reaction);
@@ -501,7 +452,6 @@ impl GameEngine {
 
     fn enter_victory(&mut self) {
         self.phase = MatchPhase::Victory;
-        self.ui_paused = false;
         self.player_pose = SpritePose::React;
         self.opponent_pose = SpritePose::Fainted;
         self.pose_timer_ms = 0;
@@ -515,7 +465,7 @@ impl GameEngine {
             }
         } else {
             self.current_opponent_text =
-                "CRITICAL DIALECTIC OVERLOAD! Your shameless sophistry has shattered my logic circuits! You win!".into();
+                "CRITICAL DIALECTIC OVERLOAD! Your shameless sophistry has shattered my policy brief! You win!".into();
         }
 
         let best = self
@@ -532,25 +482,6 @@ impl GameEngine {
             self.current_crowd_bark = wins[self.bark_counter % wins.len()].clone();
             self.bark_counter += 1;
         }
-    }
-
-    fn enter_defeat(&mut self) {
-        self.phase = MatchPhase::Defeat;
-        self.ui_paused = false;
-        self.player_pose = SpritePose::Fainted;
-        self.opponent_pose = SpritePose::Argue;
-        self.pose_timer_ms = 0;
-        self.active_speaker = ActiveSpeaker::Opponent;
-        self.pending_sfx.push("gavel_slam".into());
-        if self.mode == GameMode::Story {
-            if let Some(opp) = find_opponent(&self.opponent_id) {
-                self.current_opponent_text = opp.defeat_line.clone();
-            }
-        } else {
-            self.current_opponent_text =
-                "Time expired! My impeccably reasoned thesis stands undefeated. Better luck next fallacy!".into();
-        }
-        self.current_crowd_bark = "TIME'S UP! LOGIC PREVAILS (UNFORTUNATELY)!".into();
     }
 
     pub fn import_progress(&mut self, snap: ProgressSnapshot) {
@@ -590,10 +521,6 @@ impl GameEngine {
             persona_id: self.persona_id.clone(),
             score: self.score,
             target_score: self.target_score,
-            remaining_ms: self.remaining_ms,
-            total_ms: self.total_ms,
-            timer_paused: self.phase != MatchPhase::Active || self.ui_paused,
-            ui_paused: self.ui_paused,
             active_speaker: self.active_speaker,
             opponent_pose: self.opponent_pose,
             current_opponent_text: self.current_opponent_text.clone(),
@@ -613,43 +540,65 @@ mod tests {
     use crate::scoring::DetectedFallacyInput;
 
     #[test]
-    fn timer_pauses_during_judging_and_ui_pause_and_separates_reaction() {
+    fn story_match_has_no_timer_expiration_and_separates_reaction_and_wins_on_target_score() {
         let mut engine = GameEngine::new();
-        engine.start_story_match("brenda").unwrap();
-        assert_eq!(engine.question, "Should lawns be allowed above 2.4 inches?");
-        let initial_ms = engine.remaining_ms;
+        engine.start_story_match("barnaby").unwrap();
+        assert!(engine.question.contains("Idaho"));
+        assert!(engine.question.to_lowercase().contains("public land"));
 
-        engine.set_ui_paused(true);
-        engine.tick(10_000);
-        assert_eq!(engine.remaining_ms, initial_ms);
-
-        engine.set_ui_paused(false);
-        engine.tick(1000);
-        assert_eq!(engine.remaining_ms, initial_ms - 1000);
+        // Even after ticking for 10 minutes, the match stays active with no time-limit defeat!
+        engine.tick(600_000);
+        assert_eq!(engine.phase, MatchPhase::Active);
 
         engine.begin_judging().unwrap();
-        engine.tick(30_000);
-        assert_eq!(engine.remaining_ms, initial_ms - 1000);
-
         let verdict = JudgeVerdictInput {
-            fallacies: vec![DetectedFallacyInput {
-                id: "ad_hominem".into(),
-                cleverness: 5,
-                quote: "obsessed with calipers".into(),
-                explanation: "personal attack".into(),
-            }],
+            fallacies: vec![
+                DetectedFallacyInput {
+                    id: "appeal_to_authority".into(),
+                    cleverness: 5,
+                    quote: "my dentist says".into(),
+                    explanation: "irrelevant authority".into(),
+                },
+                DetectedFallacyInput {
+                    id: "ad_hominem".into(),
+                    cleverness: 2,
+                    quote: "muddy overalls".into(),
+                    explanation: "personal attack".into(),
+                },
+            ],
             genuine_logic_detected: false,
-            judge_quip: "Petty!".into(),
+            judge_quip: "Double fallacy strike!".into(),
             opponent_reply: None,
             opponent_reaction: None,
         };
-        engine.apply_verdict("You are obsessed with calipers!", verdict).unwrap();
-        // Reaction MUST be separate from round 2 spiel!
+        let b1 = engine
+            .apply_verdict("My dentist says keep it, and nice muddy overalls!", verdict)
+            .unwrap();
+        assert_eq!(b1.items.len(), 2);
+        assert_eq!(b1.combo_count, 2);
+        assert_eq!(engine.phase, MatchPhase::Active);
         assert!(engine.opponent_reaction.is_some());
-        assert!(engine.current_opponent_text.contains("raccoons"));
         assert!(!engine
             .current_opponent_text
             .contains(engine.opponent_reaction.as_deref().unwrap_or("NONE")));
+
+        // Reaching target score triggers Victory
+        engine.begin_judging().unwrap();
+        let knockout = JudgeVerdictInput {
+            fallacies: vec![DetectedFallacyInput {
+                id: "kettle_logic".into(),
+                cleverness: 8,
+                quote: "contradictory excuses".into(),
+                explanation: "mythic finisher".into(),
+            }],
+            genuine_logic_detected: false,
+            judge_quip: "Knockout!".into(),
+            opponent_reply: None,
+            opponent_reaction: None,
+        };
+        engine.apply_verdict("Contradictory excuses!", knockout).unwrap();
+        assert_eq!(engine.phase, MatchPhase::Victory);
+        assert!(engine.progress.defeated_opponents.contains("barnaby"));
     }
 
     #[test]

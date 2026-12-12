@@ -12,16 +12,9 @@ interface CaseIntroductionModalProps {
   opponentPosition: string;
   playerPosition: string;
   targetScore: number;
-  timeLimitSecs: number;
   showFirstMatchGuide: boolean;
   onBegin: () => void;
   onCancel: () => void;
-}
-
-function formatSecs(secs: number): string {
-  const m = Math.floor(secs / 60);
-  const s = secs % 60;
-  return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
 export function CaseIntroductionModal({
@@ -35,7 +28,6 @@ export function CaseIntroductionModal({
   opponentPosition,
   playerPosition,
   targetScore,
-  timeLimitSecs,
   showFirstMatchGuide,
   onBegin,
   onCancel,
@@ -131,7 +123,7 @@ export function CaseIntroductionModal({
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <div className="font-mono text-2xl font-bold text-ink-800">
-            Goal: {targetScore.toLocaleString()} pts in {formatSecs(timeLimitSecs)}
+            Goal: {targetScore.toLocaleString()} pts · No time limit
           </div>
           <div className="flex items-center gap-2">
             <button

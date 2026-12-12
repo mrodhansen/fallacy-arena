@@ -34,13 +34,6 @@ const UNDISCOVERED_TACTIC_HINTS: readonly [string, ...string[]] = [
   'Stack two excuses that completely contradict each other and act confident about both.',
 ];
 
-function formatClock(ms: number): string {
-  const totalSec = Math.ceil(Math.max(0, ms) / 1000);
-  const mins = Math.floor(totalSec / 60);
-  const secs = totalSec % 60;
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
-}
-
 export function DebateArenaView({
   wasm,
   snapshot,
@@ -150,9 +143,8 @@ export function DebateArenaView({
     100,
     Math.max(0, Math.round((snapshot.score / Math.max(1, snapshot.target_score)) * 100)),
   );
-  const lowTime = snapshot.remaining_ms <= 20_000 && snapshot.phase === 'active';
   const isJudging = snapshot.phase === 'judging';
-  const isEnded = snapshot.phase === 'victory' || snapshot.phase === 'defeat';
+  const isEnded = snapshot.phase === 'victory';
   const lastTurn = snapshot.history[snapshot.history.length - 1] ?? null;
 
   return (
@@ -214,7 +206,7 @@ export function DebateArenaView({
                 <span>
                   Last turn{' '}
                   {lastTurn.breakdown.genuine_logic_penalty
-                    ? '0 (−5s)'
+                    ? '0 (logic penalty)'
                     : `+${lastTurn.breakdown.total_points}`}
                 </span>
                 <span aria-hidden="true">▸</span>
@@ -231,31 +223,13 @@ export function DebateArenaView({
             </div>
           </div>
 
-          {/* Right: Brass Pocket Watch Clock + Quiet Menu */}
+          {/* Right: Turn Counter + Quiet Menu */}
           <div className="order-2 col-span-7 flex items-center justify-end gap-2 sm:order-3 sm:col-span-3">
-            <div className="flex items-center gap-2 rounded border border-brass-500/70 bg-velvet-950/90 px-2.5 py-1 shadow-lg">
-              <img
-                src="/ui/pocket_watch.png"
-                alt=""
-                aria-hidden="true"
-                className="h-7 w-auto pixelated"
-              />
-              <div className="text-right">
-                <div
-                  className={`font-mono text-2xl font-bold leading-none sm:text-3xl ${
-                    snapshot.timer_paused
-                      ? 'text-brass-300'
-                      : lowTime
-                        ? 'animate-pulse text-wax-400'
-                        : 'text-paper-100'
-                  }`}
-                >
-                  {formatClock(snapshot.remaining_ms)}
-                </div>
-                {snapshot.timer_paused && (
-                  <div className="font-pixel text-xs text-brass-400">PAUSED</div>
-                )}
+            <div className="rounded border border-brass-500/70 bg-velvet-950/90 px-3 py-1.5 text-right shadow-lg">
+              <div className="font-pixel text-xs text-spotlight-300">
+                TURN {snapshot.round_index + 1}
               </div>
+              <div className="mt-0.5 text-xs text-paper-300">No time limit</div>
             </div>
 
             <button

@@ -122,12 +122,6 @@ impl FallacyArenaWasm {
     }
 
     #[wasm_bindgen]
-    pub fn set_ui_paused(&mut self, paused: bool) -> String {
-        self.engine.set_ui_paused(paused);
-        self.get_state_json()
-    }
-
-    #[wasm_bindgen]
     pub fn return_to_menu(&mut self) -> String {
         self.engine.return_to_menu();
         self.get_state_json()

@@ -21,19 +21,52 @@ describe('Data & Boundary Schemas', () => {
     expect(ids.size).toBe(75);
   });
 
-  it('validates all 6 Story Mode opponents in data/story_opponents.json', () => {
+  it('validates all 6 Story Mode opponents with real-world topics including Idaho public land', () => {
+    const fallaciesRaw = fs.readFileSync(path.join(DATA_DIR, 'fallacies.json'), 'utf-8');
+    const fallacies = parseJsonBoundary(fallaciesRaw, z.array(FallacyEntrySchema));
+    const fallacyNames = fallacies.map((f) => f.name.split('(')[0]!.trim().toLowerCase());
+
     const raw = fs.readFileSync(path.join(DATA_DIR, 'story_opponents.json'), 'utf-8');
     const opponents = parseJsonBoundary(raw, z.array(StoryOpponentSchema));
     expect(opponents).toHaveLength(6);
     expect(opponents.map((o) => o.tier)).toEqual([1, 2, 3, 4, 5, 6]);
+
+    // Case 01 is the Idaho public land sale debate
+    expect(opponents[0]!.id).toBe('barnaby');
+    expect(opponents[0]!.question).toMatch(/Idaho/i);
+    expect(opponents[0]!.question).toMatch(/public land/i);
+    expect(opponents[0]!.opponent_position).toMatch(/debt/i);
+
+    // Ensure no Story round hint leaks an undiscovered fallacy's name
+    for (const opp of opponents) {
+      for (const r of opp.rounds) {
+        const lowerHint = r.hint_prompt.toLowerCase();
+        for (const name of fallacyNames) {
+          expect(
+            lowerHint.includes(name),
+            `Hint prompt for ${opp.id} round ${r.round} leaked fallacy name "${name}"`,
+          ).toBe(false);
+        }
+      }
+    }
   });
 
-  it('validates Free Play 60 topics and 4 personas in data/freeplay.json', () => {
+  it('validates Free Play 60 polarizing topics (30 left, 30 right) and 4 personas', () => {
     const raw = fs.readFileSync(path.join(DATA_DIR, 'freeplay.json'), 'utf-8');
     const fp = parseJsonBoundary(raw, FreePlayDataSchema);
     expect(fp.personas).toHaveLength(4);
-    const totalTopics = fp.topic_packs.reduce((acc, p) => acc + p.topics.length, 0);
-    expect(totalTopics).toBe(60);
+    expect(fp.topic_packs).toHaveLength(6);
+    const allTopics = fp.topic_packs.flatMap((p) => p.topics);
+    expect(allTopics).toHaveLength(60);
+
+    const leftCount = allTopics.filter((t) => t.stance_side === 'left').length;
+    const rightCount = allTopics.filter((t) => t.stance_side === 'right').length;
+    expect(leftCount).toBe(30);
+    expect(rightCount).toBe(30);
+
+    expect(
+      allTopics.some((t) => /Idaho/i.test(t.title) && /public land/i.test(t.title)),
+    ).toBe(true);
   });
 
   it('validates golden test cases reference only real fallacy IDs', () => {
