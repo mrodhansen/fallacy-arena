@@ -59,6 +59,17 @@ function createTimedSignal(userSignal?: AbortSignal): {
   };
 }
 
+export interface StoryJudgeContext {
+  opponent_id: string;
+  round_number: number;
+  total_rounds: number;
+  exchange_in_round: number;
+  exchanges_per_round: number;
+  round_lead: 'opponent' | 'player';
+  round_stance: string;
+  needs_ai_reply: boolean;
+}
+
 export async function submitArgumentToJudge(
   params: {
     mode: 'story' | 'freeplay';
@@ -66,6 +77,7 @@ export async function submitArgumentToJudge(
     opponentArgument: string;
     playerArgument: string;
     personaId?: string;
+    storyContext?: StoryJudgeContext;
     history?: Array<{ opponent: string; player: string }>;
   },
   userSignal?: AbortSignal,
@@ -81,6 +93,7 @@ export async function submitArgumentToJudge(
         opponent_argument: params.opponentArgument,
         player_argument: params.playerArgument,
         ...(params.personaId ? { persona_id: params.personaId } : {}),
+        ...(params.storyContext ? { story_context: params.storyContext } : {}),
         ...(params.history && params.history.length > 0 ? { history: params.history } : {}),
       }),
       signal: timed.signal,

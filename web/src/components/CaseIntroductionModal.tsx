@@ -12,6 +12,8 @@ interface CaseIntroductionModalProps {
   opponentPosition: string;
   playerPosition: string;
   targetScore: number;
+  roundsCount?: number;
+  exchangesPerRound?: number;
   showFirstMatchGuide: boolean;
   onBegin: () => void;
   onCancel: () => void;
@@ -28,6 +30,8 @@ export function CaseIntroductionModal({
   opponentPosition,
   playerPosition,
   targetScore,
+  roundsCount,
+  exchangesPerRound,
   showFirstMatchGuide,
   onBegin,
   onCancel,
@@ -123,7 +127,10 @@ export function CaseIntroductionModal({
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <div className="font-mono text-2xl font-bold text-ink-800">
-            Goal: {targetScore.toLocaleString()} pts · No time limit
+            Goal: {targetScore.toLocaleString()} pts
+            {roundsCount && exchangesPerRound
+              ? ` · ${roundsCount} Rounds (${exchangesPerRound}x back-and-forth)`
+              : ' · No time limit'}
           </div>
           <div className="flex items-center gap-2">
             <button

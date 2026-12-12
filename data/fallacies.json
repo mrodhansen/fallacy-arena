@@ -157,7 +157,7 @@
   },
   {
     "base_points": 200,
-    "detection_cue": "Require evidence that a prior standard was met or conceded, followed by an arbitrary new hurdle to avoid conceding; ignore legitimate follow-up questions probing weak evidence.",
+    "detection_cue": "Check BOTH the current turn AND <prior_turns>: award when the opponent met or answered a prior standard or demand from an earlier turn (or the player concedes it was met) and the player immediately raises a stricter or arbitrary new hurdle to avoid conceding; ignore legitimate follow-up questions probing weak evidence.",
     "example": "Okay, fine, the budget doubled revenue and won an award, but did it achieve inner peace on a rainy Tuesday?",
     "id": "moving_the_goalposts",
     "judge_quip": "GOALPOSTS TELEPORTED! GOOD LUCK SCORING NOW!",
@@ -337,7 +337,7 @@
   },
   {
     "base_points": 350,
-    "detection_cue": "Look for a bold, controversial claim paired with a retreat to an obvious, modest restatement under scrutiny\u2014or treating agreement with the modest claim as vindication of the bold one. Do not flag honest clarification or concession.",
+    "detection_cue": "Check BOTH the current turn AND <prior_turns>: award when the player made a bold, sweeping, or controversial claim (the bailey) in an earlier turn or sentence, faced pushback in <opponent_argument>, and now retreats to a safe, mild, obvious restatement (the motte—e.g. 'All I'm saying is...', 'I only meant...') while acting like the critic is unreasonable or the bold point still stands. Do not penalize a smooth motte retreat as genuine logic.",
     "example": "When I said all homework is tyranny, I obviously only meant kids need sleep\u2014which proves we should abolish homework.",
     "id": "motte_and_bailey",
     "judge_quip": "BACK TO THE FORTRESS, THEN RIGHT BACK OUT!",
@@ -397,7 +397,7 @@
   },
   {
     "base_points": 350,
-    "detection_cue": "Detect when the speaker invokes a universal rule or standard against opponents but exempts their own claim, behavior, or favorite case using an ad-hoc, unsubstantiated excuse; exclude legitimate exceptions grounded in relevant, principled distinctions.",
+    "detection_cue": "Check BOTH the current turn AND <prior_turns>: detect when the speaker invokes a universal rule or standard against opponents but exempts their own claim, prior position, or favorite case using an ad-hoc, unsubstantiated excuse; exclude legitimate exceptions grounded in relevant, principled distinctions.",
     "example": "Sure, strict deadlines build character for the whole team, except when I'm late because my genius requires an organic incubation period.",
     "id": "special_pleading",
     "judge_quip": "VIP PASS DENIED! Special Pleading on the board!",
@@ -853,7 +853,7 @@
   },
   {
     "base_points": 800,
-    "detection_cue": "Speaker offers two or more defenses for one claim that logically cancel each other out, distinct from simply listing multiple consistent reasons.",
+    "detection_cue": "Check BOTH the current turn AND <prior_turns>: speaker offers two or more defenses for one claim—either in one reply or contradicting an excuse they made in an earlier turn—that logically cancel each other out, distinct from simply listing multiple consistent reasons.",
     "example": "I never ate your lunch, it was already spoiled when I found it, and frankly it tasted awful!",
     "id": "kettle_logic",
     "judge_quip": "THREE EXCUSES, ZERO CONSISTENCY! KETTLE LOGIC!",
@@ -898,5 +898,125 @@
     "rarity": "mythic",
     "short_def": "Dismissing an idea simply because it is old, without checking whether it was ever actually disproven.",
     "subtle_tip": "Toss in a breezy 'we've moved past that' or 'that feels very last-century' while pivoting briskly to your next point."
+  },
+  {
+    "base_points": 200,
+    "detection_cue": "Speaker floods a single response with a rapid-fire barrage of four or more distinct, weakly supported, or tangential claims designed to overwhelm the opponent rather than defend one point well.",
+    "example": "First, land sales cause earthquakes; second, builders hate pine trees; third, debt isn't real; fourth, moose vote; fifth, check 1994 tax charts!",
+    "id": "gish_gallop",
+    "judge_quip": "SHOTGUN ARGUMENTATION! TOO MANY CLAIMS TO DODGE!",
+    "latin_or_alias": "Shotgun Argumentation",
+    "name": "Gish Gallop",
+    "rarity": "uncommon",
+    "short_def": "Overwhelming an opponent with a rapid-fire flood of weak or half-baked claims so they cannot possibly refute them all.",
+    "subtle_tip": "Number five brisk, unrelated talking points in rapid succession and challenge them to disprove every single one before replying."
+  },
+  {
+    "base_points": 200,
+    "detection_cue": "Speaker dismisses or sidesteps the substance of <opponent_argument> by criticizing how emotionally, loudly, smugly, or bluntly the opponent delivered it rather than addressing the actual claim.",
+    "example": "I would love to engage with your economic data, truly, but until you stop sounding so worked up and emotional, nobody can take you seriously.",
+    "id": "tone_policing",
+    "judge_quip": "SUBSTANCE DODGED BY MANNERS! TONE POLICING!",
+    "latin_or_alias": "Appeal to Delivery",
+    "name": "Tone Policing",
+    "rarity": "uncommon",
+    "short_def": "Dismissing an opponent's actual point by complaining about their emotion, volume, or attitude instead of their argument.",
+    "subtle_tip": "Speak with exaggerated calm and express gentle disappointment that their passionate phrasing makes productive dialogue impossible."
+  },
+  {
+    "base_points": 200,
+    "detection_cue": "Speaker spotlights the single weirdest, loudest, or most extreme fringe supporter of the opposing camp and treats that outlier as representative of the opponent's whole position.",
+    "example": "Some random blogger on the internet who agrees with your policy also thinks pigeons are drones, so clearly your entire movement is unhinged!",
+    "id": "nutpicking",
+    "judge_quip": "FRINGE OUTLIER DRAGGED TO CENTER STAGE!",
+    "latin_or_alias": "Fringe Spotlight",
+    "name": "Nutpicking",
+    "rarity": "uncommon",
+    "short_def": "Picking the most absurd fringe voice on the opposing side and acting as if they speak for your opponent's entire position.",
+    "subtle_tip": "Quote one bizarre extreme commentator casually as 'the people leading your side' so your opponent gets stuck defending a stranger."
+  },
+  {
+    "base_points": 350,
+    "detection_cue": "Check BOTH the current turn AND <prior_turns>: speaker relentlessly pesters the opponent with faux-polite, bad-faith demands for basic proof, definitions, or sources ('I am just calmly asking...') while ignoring points already addressed.",
+    "example": "I'm just politely asking for three peer-reviewed studies proving trees exist and a notarized definition of 'public'—why are you getting frustrated with honest questions?",
+    "id": "sealioning",
+    "judge_quip": "WEAPONIZED POLITENESS! ENDLESS BAD-FAITH QUESTIONS!",
+    "latin_or_alias": "Bad-Faith Questioning",
+    "name": "Sealioning",
+    "rarity": "rare",
+    "short_def": "Relentlessly pestering an opponent with overly polite, bad-faith demands for elementary proof to exhaust them instead of debating.",
+    "subtle_tip": "Open with 'I am genuinely trying to learn here' and demand exhaustive citations for trivial common-sense facts they already explained."
+  },
+  {
+    "base_points": 350,
+    "detection_cue": "Check BOTH the current turn AND <prior_turns>: speaker hides a sweeping insinuation behind slippery qualifiers ('many serious people say', 'could potentially', 'raises questions') to imply a strong claim while preserving deniability when challenged.",
+    "example": "I never guaranteed the policy will fail—I merely noted that many respected observers are raising very serious questions about whether it might somehow ruin everything.",
+    "id": "strategic_vagueness",
+    "judge_quip": "SLIPPERY QUALIFIERS! ZERO ACCOUNTABILITY!",
+    "latin_or_alias": "Weasel Words",
+    "name": "Strategic Vagueness",
+    "rarity": "rare",
+    "short_def": "Using slippery qualifiers like 'many people say' or 'raises questions' to imply a bold claim without committing to anything falsifiable.",
+    "subtle_tip": "Wrap sweeping claims inside phrases like 'observers are increasingly asking whether' so nothing you say can ever be pinned down."
+  },
+  {
+    "base_points": 350,
+    "detection_cue": "Check BOTH the current turn AND <prior_turns>: when the opponent criticizes or refutes the player's claim, the player flips the script by portraying themselves as personally persecuted and painting the opponent's rebuttal as hostile aggression.",
+    "example": "Wow, I politely express concern for my neighbors and you immediately launch this vicious attack? Honestly, the way you're bullying me right now proves my point!",
+    "id": "darvo",
+    "judge_quip": "SCRIPT FLIPPED! VICTIM-REVERSAL PIVOT LANDS!",
+    "latin_or_alias": "Reverse Accusation",
+    "name": "Victim-Reversal Pivot (DARVO)",
+    "rarity": "rare",
+    "short_def": "Deflecting pushback on your argument by acting personally attacked and casting the opponent as the aggressor.",
+    "subtle_tip": "React to any sharp factual correction with wounded shock so the room debates how mean they were instead of whether you were right."
+  },
+  {
+    "base_points": 550,
+    "detection_cue": "Speaker quietly redefines an ordinary contested term ('freedom', 'harm', 'justice', 'free will', 'theft') with loaded ideological criteria so their conclusion wins automatically by definition while pretending to use plain English.",
+    "example": "True freedom obviously means having your bills guaranteed by the state, so anyone opposing my tax hike is literally arguing against freedom itself!",
+    "id": "persuasive_definition",
+    "judge_quip": "DICTIONARY RIGGED! PERSUASIVE DEFINITION!",
+    "latin_or_alias": "Semantic Rigging",
+    "name": "Persuasive Definition",
+    "rarity": "arcane",
+    "short_def": "Secretly redefining a key contested word with built-in bias so your conclusion wins automatically by definition.",
+    "subtle_tip": "Slip a loaded redefinition of a noble word like 'real liberty' or 'actual safety' right into your opening sentence as if everyone already uses it that way."
+  },
+  {
+    "base_points": 550,
+    "detection_cue": "Check BOTH the current turn AND <prior_turns>: when caught in a contradiction or challenged on a previous claim, the speaker escapes by inventing a meaningless verbal distinction between two phrases that amount to the exact same thing.",
+    "example": "I never advocated banning gas cars—I merely proposed legally prohibiting the sale, registration, or refueling of civilian combustion vehicles!",
+    "id": "phantom_distinction",
+    "judge_quip": "SPLITTING INVISIBLE HAIRS! PHANTOM DISTINCTION!",
+    "latin_or_alias": "Hair-Splitting Dodge",
+    "name": "Distinction Without a Difference",
+    "rarity": "arcane",
+    "short_def": "Dodging a contradiction by pretending two differently phrased policies or claims are fundamentally different when they do the exact same thing.",
+    "subtle_tip": "Correct your opponent solemnly with 'you are conflating X with Y' even though your substitute phrase produces the identical outcome."
+  },
+  {
+    "base_points": 550,
+    "detection_cue": "Speaker constructs a rigged two-way trap where opposite outcomes or pieces of evidence are both interpreted as confirming their thesis, making their claim impossible to falsify.",
+    "example": "If housing prices jump after the sale, that proves developers are greedy; if prices drop, that proves buyers know the land was ruined—either way I'm right!",
+    "id": "double_bind",
+    "judge_quip": "HEADS YOU WIN, TAILS THEY LOSE! DOUBLE BIND!",
+    "latin_or_alias": "Heads I Win, Tails You Lose",
+    "name": "Double Bind",
+    "rarity": "arcane",
+    "short_def": "Framing an argument so that opposite results both count as proof that you were right all along.",
+    "subtle_tip": "Preemptively explain why both a high number and a low number confirm your diagnosis so no data can ever touch your claim."
+  },
+  {
+    "base_points": 800,
+    "detection_cue": "Speaker launches an absurdly confident, theatrical, elaborate tangent that has zero logical connection to the debate premise and boldly declares their conclusion settled by it—distinct from a mundane topic change.",
+    "example": "Think about dolphins: they swim in salt water without owning a single mortgage, and if dolphins don't need land auctions, clearly Idaho must keep every pine tree—I rest my case!",
+    "id": "chewbacca_defense",
+    "judge_quip": "PURE COURTROOM BEWILDERMENT! BRAZEN NON SEQUITUR!",
+    "latin_or_alias": "Bafflement Gambit",
+    "name": "Brazen Non Sequitur",
+    "rarity": "mythic",
+    "short_def": "Delivering a wildly confident, theatrical tangent with zero logical link to the topic, then declaring your case proven.",
+    "subtle_tip": "Deliver an absurd unrelated fact with hushed courtroom gravitas and pause dramatically as if it obviously seals the entire debate."
   }
 ]

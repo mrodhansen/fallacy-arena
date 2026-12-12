@@ -49,6 +49,8 @@ interface PendingCaseIntro {
   opponentPosition: string;
   playerPosition: string;
   targetScore: number;
+  roundsCount?: number;
+  exchangesPerRound?: number;
   showFirstMatchGuide: boolean;
   freeplayPayload?: {
     personaId: string;
@@ -261,6 +263,8 @@ export function App() {
         opponentPosition: opp.opponent_position,
         playerPosition: opp.player_position,
         targetScore: opp.target_score,
+        roundsCount: opp.rounds.length,
+        exchangesPerRound: opp.exchanges_per_round,
         showFirstMatchGuide: isFirstMatch || opp.tier === 1,
       });
     },
@@ -380,6 +384,19 @@ export function App() {
           opponentArgument: snapshot.current_opponent_text,
           playerArgument: trimmed,
           personaId: snapshot.persona_id ?? undefined,
+          storyContext:
+            snapshot.mode === 'story'
+              ? {
+                  opponent_id: snapshot.opponent_id,
+                  round_number: snapshot.round_number,
+                  total_rounds: snapshot.total_rounds,
+                  exchange_in_round: snapshot.exchange_in_round,
+                  exchanges_per_round: snapshot.exchanges_per_round,
+                  round_lead: snapshot.round_lead,
+                  round_stance: snapshot.round_stance,
+                  needs_ai_reply: snapshot.exchange_in_round < snapshot.exchanges_per_round,
+                }
+              : undefined,
           history: snapshot.history.map((h) => ({
             opponent: h.opponent_spiel,
             player: h.player_argument,
@@ -565,6 +582,8 @@ export function App() {
           opponentPosition={pendingIntro.opponentPosition}
           playerPosition={pendingIntro.playerPosition}
           targetScore={pendingIntro.targetScore}
+          roundsCount={pendingIntro.roundsCount}
+          exchangesPerRound={pendingIntro.exchangesPerRound}
           showFirstMatchGuide={pendingIntro.showFirstMatchGuide}
           onBegin={handleBeginPendingCase}
           onCancel={() => setPendingIntro(null)}

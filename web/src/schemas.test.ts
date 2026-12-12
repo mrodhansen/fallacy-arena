@@ -13,15 +13,27 @@ const REPO_ROOT = path.resolve(__dirname, '../..');
 const DATA_DIR = path.join(REPO_ROOT, 'data');
 
 describe('Data & Boundary Schemas', () => {
-  it('validates all 75 fallacies in data/fallacies.json', () => {
+  it('validates all 85 fallacies and rhetorical tactics in data/fallacies.json with zero tip leaks', () => {
     const raw = fs.readFileSync(path.join(DATA_DIR, 'fallacies.json'), 'utf-8');
     const items = parseJsonBoundary(raw, z.array(FallacyEntrySchema));
-    expect(items).toHaveLength(75);
+    expect(items).toHaveLength(85);
     const ids = new Set(items.map((f) => f.id));
-    expect(ids.size).toBe(75);
+    expect(ids.size).toBe(85);
+    expect(ids.has('motte_and_bailey')).toBe(true);
+    expect(ids.has('gish_gallop')).toBe(true);
+    expect(ids.has('sealioning')).toBe(true);
+    expect(ids.has('persuasive_definition')).toBe(true);
+
+    for (const f of items) {
+      const baseName = f.name.split('(')[0]!.trim().toLowerCase();
+      expect(
+        f.subtle_tip.toLowerCase().includes(baseName),
+        `subtle_tip for ${f.id} leaked its own name`,
+      ).toBe(false);
+    }
   });
 
-  it('validates all 6 Story Mode opponents with real-world topics including Idaho public land', () => {
+  it('validates all 6 Story Mode opponents with structured rounds, Idaho public land, and academic Grand Arbiter', () => {
     const fallaciesRaw = fs.readFileSync(path.join(DATA_DIR, 'fallacies.json'), 'utf-8');
     const fallacies = parseJsonBoundary(fallaciesRaw, z.array(FallacyEntrySchema));
     const fallacyNames = fallacies.map((f) => f.name.split('(')[0]!.trim().toLowerCase());
@@ -31,11 +43,28 @@ describe('Data & Boundary Schemas', () => {
     expect(opponents).toHaveLength(6);
     expect(opponents.map((o) => o.tier)).toEqual([1, 2, 3, 4, 5, 6]);
 
+    // Escalating back-and-forth depth from Tier 1 (8 exchanges) up to Tier 6 Grand Arbiter (24 exchanges)
+    expect(opponents.map((o) => o.rounds.length * o.exchanges_per_round)).toEqual([
+      8, 8, 12, 18, 18, 24,
+    ]);
+
+    // Every opponent alternates Opponent-lead (odd rounds) and Player-lead (even rounds)
+    for (const opp of opponents) {
+      opp.rounds.forEach((r, idx) => {
+        expect(r.lead).toBe(idx % 2 === 0 ? 'opponent' : 'player');
+      });
+    }
+
     // Case 01 is the Idaho public land sale debate
     expect(opponents[0]!.id).toBe('barnaby');
     expect(opponents[0]!.question).toMatch(/Idaho/i);
     expect(opponents[0]!.question).toMatch(/public land/i);
     expect(opponents[0]!.opponent_position).toMatch(/debt/i);
+
+    // Case 06 Grand Arbiter is a real fiercely debated academic controversy (determinism & free will)
+    expect(opponents[5]!.id).toBe('aristotle_ix');
+    expect(opponents[5]!.question).toMatch(/free will/i);
+    expect(opponents[5]!.exchanges_per_round).toBe(4);
 
     // Ensure no Story round hint leaks an undiscovered fallacy's name
     for (const opp of opponents) {

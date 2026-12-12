@@ -31,6 +31,17 @@ export const PersonaSchema = z.object({
 });
 export type AiPersona = z.infer<typeof PersonaSchema>;
 
+export const StoryOpponentCatalogSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  title: z.string().min(1),
+  question: z.string().min(1),
+  opponent_position: z.string().min(1),
+  player_position: z.string().min(1),
+  ai_system_prompt: z.string().min(1),
+});
+export type StoryOpponentCatalogItem = z.infer<typeof StoryOpponentCatalogSchema>;
+
 const FreePlayFileSchema = z.object({
   personas: z.array(PersonaSchema).min(1),
 });
@@ -56,6 +67,7 @@ export interface LoadedCatalog {
   fallacies: FallacyItem[];
   fallacyIdSet: Set<string>;
   personasById: Map<string, AiPersona>;
+  storyOpponentsById: Map<string, StoryOpponentCatalogItem>;
   compactCatalogPrompt: string;
 }
 
@@ -74,13 +86,25 @@ export function getCatalog(): LoadedCatalog {
   );
   const freeplay = FreePlayFileSchema.parse(rawFreeplay);
 
+  const rawStoryOpponents: unknown = JSON.parse(
+    fs.readFileSync(path.join(dir, 'story_opponents.json'), 'utf-8'),
+  );
+  const storyOpponents = z.array(StoryOpponentCatalogSchema).min(1).parse(rawStoryOpponents);
+
   const fallacyIdSet = new Set(fallacies.map((f) => f.id));
   const personasById = new Map(freeplay.personas.map((p) => [p.id, p]));
+  const storyOpponentsById = new Map(storyOpponents.map((o) => [o.id, o]));
 
   const compactCatalogPrompt = fallacies
     .map((f) => `- ${f.id} (${f.name}, ${f.rarity}): ${f.short_def} [Cue: ${f.detection_cue}]`)
     .join('\n');
 
-  cachedCatalog = { fallacies, fallacyIdSet, personasById, compactCatalogPrompt };
+  cachedCatalog = {
+    fallacies,
+    fallacyIdSet,
+    personasById,
+    storyOpponentsById,
+    compactCatalogPrompt,
+  };
   return cachedCatalog;
 }

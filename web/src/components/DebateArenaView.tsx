@@ -144,7 +144,13 @@ export function DebateArenaView({
     Math.max(0, Math.round((snapshot.score / Math.max(1, snapshot.target_score)) * 100)),
   );
   const isJudging = snapshot.phase === 'judging';
-  const isEnded = snapshot.phase === 'victory';
+  const isEnded = snapshot.phase === 'victory' || snapshot.phase === 'defeat';
+  const isPlayerClaimOpening =
+    snapshot.mode === 'story' &&
+    snapshot.round_lead === 'player' &&
+    snapshot.exchange_in_round === 1;
+  const isInRoundBackAndForth =
+    snapshot.mode === 'story' && snapshot.exchange_in_round > 1;
   const lastTurn = snapshot.history[snapshot.history.length - 1] ?? null;
 
   return (
@@ -223,13 +229,27 @@ export function DebateArenaView({
             </div>
           </div>
 
-          {/* Right: Turn Counter + Quiet Menu */}
+          {/* Right: Structured Round & Exchange Counter + Quiet Menu */}
           <div className="order-2 col-span-7 flex items-center justify-end gap-2 sm:order-3 sm:col-span-3">
             <div className="rounded border border-brass-500/70 bg-velvet-950/90 px-3 py-1.5 text-right shadow-lg">
-              <div className="font-pixel text-xs text-spotlight-300">
-                TURN {snapshot.round_index + 1}
-              </div>
-              <div className="mt-0.5 text-xs text-paper-300">No time limit</div>
+              {snapshot.mode === 'story' ? (
+                <>
+                  <div className="font-pixel text-xs text-spotlight-300">
+                    ROUND {snapshot.round_number}/{snapshot.total_rounds}
+                  </div>
+                  <div className="mt-0.5 text-xs text-paper-300">
+                    Exchange {snapshot.exchange_in_round}/{snapshot.exchanges_per_round} ·{' '}
+                    {snapshot.round_lead === 'player' ? 'Your Claim' : 'Opponent Point'}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="font-pixel text-xs text-spotlight-300">
+                    TURN {snapshot.round_index + 1}
+                  </div>
+                  <div className="mt-0.5 text-xs text-paper-300">Open Back-and-Forth</div>
+                </>
+              )}
             </div>
 
             <button
@@ -315,8 +335,28 @@ export function DebateArenaView({
               {/* Crystal-clear Player Position Prompt */}
               <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="text-sm font-semibold text-spotlight-300">
-                  <span className="font-pixel text-xs text-paper-200">YOUR TURN · </span>
-                  {snapshot.player_position}
+                  {isPlayerClaimOpening ? (
+                    <>
+                      <span className="font-pixel text-xs text-logic-200">
+                        ROUND {snapshot.round_number} · STAKE YOUR CLAIM ·{' '}
+                      </span>
+                      {snapshot.player_position}
+                    </>
+                  ) : isInRoundBackAndForth ? (
+                    <>
+                      <span className="font-pixel text-xs text-paper-200">
+                        BACK-AND-FORTH ({snapshot.exchange_in_round}/{snapshot.exchanges_per_round})
+                        ·{' '}
+                      </span>
+                      Rebut {snapshot.opponent_name} (retreat to a safe motte, shift goalposts, or
+                      stack fallacies)
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-pixel text-xs text-paper-200">YOUR TURN · </span>
+                      {snapshot.player_position}
+                    </>
+                  )}
                 </div>
                 {draft.length >= 900 && (
                   <span className="text-xs font-semibold text-paper-200">
@@ -425,7 +465,7 @@ export function DebateArenaView({
                     }}
                     className="rounded border border-paper-400/70 bg-velvet-950/90 px-3 py-2 text-xs font-semibold text-spotlight-300 hover:border-spotlight-300"
                   >
-                    Law Book ({snapshot.progress.unlocked_fallacies.length}/75)
+                    Law Book ({snapshot.progress.unlocked_fallacies.length}/{fallacies.length})
                   </button>
                 </div>
 
@@ -446,7 +486,11 @@ export function DebateArenaView({
                     onClick={onSubmitArgument}
                     className="rounded border-2 border-brass-300 bg-wax-500 px-6 py-2.5 font-pixel text-xs text-paper-100 shadow-xl transition hover:-translate-y-0.5 hover:bg-wax-400 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    {isJudging ? 'JUDGING…' : 'OBJECTION!'}
+                    {isJudging
+                      ? 'JUDGING…'
+                      : isPlayerClaimOpening
+                        ? 'STAKE CLAIM!'
+                        : 'OBJECTION!'}
                   </button>
                 </div>
               </div>

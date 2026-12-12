@@ -282,6 +282,7 @@ impl StageRenderer {
 
         let (target_l, target_r) = match (phase, active_speaker) {
             (MatchPhase::Victory, _) => (1.50, 0.42),
+            (MatchPhase::Defeat, _) => (0.45, 1.48),
             (_, ActiveSpeaker::Player) => (1.35, 0.76),
             (_, ActiveSpeaker::Opponent) => (0.80, 1.35),
             (_, ActiveSpeaker::Judge) => (0.95, 0.95),

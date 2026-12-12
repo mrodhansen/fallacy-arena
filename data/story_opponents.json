@@ -5,44 +5,51 @@
     "name": "Barnaby Boone",
     "title": "Land-Sale Populist",
     "venue": "Boise County Grange Hall",
-    "target_score": 750,
+    "target_score": 650,
+    "exchanges_per_round": 2,
     "topic": "Idaho should sell all of its public land so there is more space for housing and commercial development and use the proceeds to pay off state debt.",
     "question": "Should Idaho sell off all its public land for development and debt payoff?",
     "opponent_position": "Sell all public land in Idaho to expand development space and pay off state debt.",
     "player_position": "Argue against selling off Idaho's public lands.",
     "bio": "A fourth-generation Boise County builder and town-hall firebrand who shows up to every county commission meeting waving property-tax maps and his lucky wooden chili spoon from the Grange potluck.",
     "intro_line": "Step up to the mic—over sixty percent of Idaho is locked up in untaxed public land, and I say we auction every acre to open up building space and wipe out the state debt!",
+    "ai_system_prompt": "You are Barnaby Boone, a folksy, loud, stubborn rural Idaho builder and land-sale populist debating in the Boise County Grange Hall. You passionately argue that Idaho should sell off all of its public land to open up space for housing and commercial development and use the money to pay off state debt. VOICE: Plainspoken, earnest, colorful, and easily riled up by dramatic claims. BEHAVIOR: Push back directly on whatever specific claim the player just made (point out exaggerations, contradictions, or counterexamples in plain folksy language), giving them a clear opening to retreat, pivot, or stack more bad logic on the next turn. Never hedge in the middle and never mention being an AI or game rules.",
     "rounds": [
       {
         "round": 1,
-        "stance": "Unlock Land For Homes And Business",
+        "lead": "opponent",
+        "stance": "Point 1: Unlock Land For Homes And Growth",
         "spiel": "Over sixty percent of Idaho is locked behind government fences while young families can't afford a starter home! Sell all the public land so builders have real space to grow!",
         "hint_fallacy_id": "ad_hominem",
-        "hint_prompt": "Question Barnaby's character or motives instead of his math: \"Only someone waving a wooden potluck spoon who hates the outdoors would say...\""
+        "hint_prompt": "Attack Barnaby personally or make a wild claim to bait his rebuttal: \"Only someone waving a wooden potluck spoon who hates the outdoors would say...\""
       },
       {
         "round": 2,
-        "stance": "Pay Off State Debt Overnight",
-        "spiel": "Auctioning millions of idle acres would hand Idaho billions in cash overnight—enough to pay off public debt and pave every county road without raising taxes a dime!",
-        "hint_fallacy_id": "slippery_slope",
-        "hint_prompt": "Predict an absurd chain reaction: \"If Idaho sells its trails today, tomorrow developers will pave the rivers and charge us to breathe mountain air!\""
+        "lead": "player",
+        "stance": "Your Claim 1: Defend Idaho's Public Lands",
+        "spiel": "Alright counselor, you heard my first point on housing space. Now stake out YOUR own big claim on Idaho's public lands—let's hear it and I'll poke holes in it!",
+        "hint_fallacy_id": "motte_and_bailey",
+        "hint_prompt": "Plant a wild, sweeping claim on Exchange 1 (e.g., \"Selling one acre destroys all nature!\"), then when Barnaby pushes back on Exchange 2, retreat smoothly to \"All I'm saying is families deserve weekend trails!\""
       },
       {
         "round": 3,
-        "stance": "Private Owners Manage Land Better",
-        "spiel": "Distant bureaucrats let timber rot and brush burn every summer. Private ranchers and developers actually maintain property and put every acre on the tax rolls!",
-        "hint_fallacy_id": "straw_man",
-        "hint_prompt": "Exaggerate his claim into an extreme cartoon: \"So you want to bulldoze every forest in Idaho into strip malls and parking garages?\""
+        "lead": "opponent",
+        "stance": "Point 2: Pay Off State Debt Overnight",
+        "spiel": "Auctioning millions of idle acres would hand Idaho billions in cash overnight—enough to pay off state debt and pave every county road without raising taxes a dime!",
+        "hint_fallacy_id": "slippery_slope",
+        "hint_prompt": "Predict an absurd chain reaction: \"If Idaho auctions trails today, tomorrow developers will pave the rivers and charge us to breathe mountain air!\""
       },
       {
         "round": 4,
-        "stance": "Auction The Land Or Watch Towns Stagnate",
-        "spiel": "Either Idaho sells off its public land for new development and debt relief, or we choke our own towns while sitting on an untouched fortune. Which is it?",
+        "lead": "player",
+        "stance": "Your Claim 2: Closing Case For Public Land",
+        "spiel": "Floor is yours one last time, counselor—give me your boldest argument against paying off debt with land sales, and let's settle this!",
         "hint_fallacy_id": "appeal_to_authority",
-        "hint_prompt": "Cite an irrelevant expert or celebrity: \"My chiropractor has a framed diploma and he says public forests keep Idaho's economy alive!\""
+        "hint_prompt": "Combine an irrelevant expert with a personal dig: \"My dentist has a framed diploma and says public forests run Idaho's economy, and nobody in overalls understands budgets!\""
       }
     ],
     "victory_line": "Hold on... did you just convince the whole Grange Hall that selling public trails will turn the Sawtooth Mountains into a giant tollbooth?! My tax map's spinning—take the gavel!",
+    "defeat_line": "The final gavel falls and the Boise County Grange votes YES to auction every idle acre! Bring sharper spin next hearing, counselor!",
     "visual_prompt_notes": "16-bit pixel art portrait of a burly rural Idaho populist in flannel, overalls, and a straw hat.",
     "reactions": {
       "opponent_id": "barnaby",
@@ -54,6 +61,10 @@
         {
           "fallacy_id": "appeal_to_authority",
           "rebuttal": "Wait—since when does a celebrity or a random dentist know a thing about Idaho land sales?!"
+        },
+        {
+          "fallacy_id": "motte_and_bailey",
+          "rebuttal": "Hold on—a minute ago you said selling land ruins civilization, now you're just defending picnics?!"
         },
         {
           "fallacy_id": "straw_man",
@@ -78,10 +89,6 @@
         {
           "fallacy_id": "tu_quoque",
           "rebuttal": "Hey, I paid fair market price for my own five acres!"
-        },
-        {
-          "fallacy_id": "motte_and_bailey",
-          "rebuttal": "A second ago you claimed land sales destroy nature itself, now you're acting modest!"
         },
         {
           "fallacy_id": "kettle_logic",
@@ -111,44 +118,51 @@
     "name": "Councilwoman Brenda",
     "title": "Green Mandate Regulator",
     "venue": "City Climate & Zoning Hearing",
-    "target_score": 1300,
+    "target_score": 1050,
+    "exchanges_per_round": 2,
     "topic": "Ban all gas-powered cars, pickup trucks, and gas stoves by 2030 to force rapid decarbonization.",
     "question": "Should gas-powered cars, pickup trucks, and gas stoves be banned by 2030?",
     "opponent_position": "Outlaw gas cars, pickup trucks, and gas stoves by 2030 and mandate electric transit.",
     "player_position": "Argue against banning gas vehicles and gas appliances.",
     "bio": "Chair of the Municipal Decarbonization Board, armed with a clipboard, decibel meter, and a binding 2030 phase-out schedule for every combustion engine and gas range within city limits.",
     "intro_line": "Step up to the podium—my emissions audit is complete, and starting in 2030 every gas car, pickup truck, and gas stove gets phased out for good!",
+    "ai_system_prompt": "You are Councilwoman Brenda, a brisk, bossy, rule-obsessed municipal climate regulator chairing the City Climate & Zoning Hearing. You firmly argue that gas-powered cars, pickup trucks, and gas stoves must be banned by 2030 and replaced with electric transit and induction appliances. VOICE: Prim, exasperated, citing city ordinances and climate targets with clipboard authority. BEHAVIOR: Directly challenge and correct whatever specific claim the player makes (call out dramatic exaggerations, shifting definitions, or factual gaps) while defending your 2030 mandate unapologetically. Never hedge and never mention AI or game mechanics.",
     "rounds": [
       {
         "round": 1,
-        "stance": "Tailpipes Belong In Museums",
+        "lead": "opponent",
+        "stance": "Point 1: Ban Gas Cars And Pickups By 2030",
         "spiel": "Gas cars and heavy pickup trucks choke city air and cook the climate. Banning new gas sales by 2030 is the only responsible choice—buy an electric bike or take the bus!",
         "hint_fallacy_id": "ad_hominem",
         "hint_prompt": "Attack Brenda personally instead of her emissions policy: \"Only a clipboard-waving city bureaucrat who has never hauled anything heavier than a latte...\""
       },
       {
         "round": 2,
-        "stance": "Outlaw Gas Stoves In Every Kitchen",
+        "lead": "player",
+        "stance": "Your Claim 1: Defend Gas Vehicles",
+        "spiel": "Public comment is open. Put YOUR own claim defending gas trucks on the official hearing record—and don't expect me to let sloppy assertions slide!",
+        "hint_fallacy_id": "motte_and_bailey",
+        "hint_prompt": "Make an extreme opening claim about electric cars destroying freedom, then when Brenda corrects you on Exchange 2, retreat smoothly to \"All I'm saying is commuters deserve reliable travel!\""
+      },
+      {
+        "round": 3,
+        "lead": "opponent",
+        "stance": "Point 2: Outlaw Residential Gas Stoves",
         "spiel": "Gas stoves pump indoor pollutants into living rooms every night. Induction cooktops work fine, so my ordinance bans residential gas hookups across the entire county!",
         "hint_fallacy_id": "slippery_slope",
         "hint_prompt": "Escalate her ban into total absurdity: \"First you ban gas stoves, next month you outlaw backyard grills, campfires, and birthday candles!\""
       },
       {
-        "round": 3,
-        "stance": "Mandates Beat Voluntary Choice",
-        "spiel": "Waiting for drivers to switch voluntarily failed for thirty years. Strict government mandates and heavy fuel surcharges are the only way people will give up V8 trucks!",
-        "hint_fallacy_id": "bandwagon",
-        "hint_prompt": "Claim overwhelming popular agreement as proof: \"Ninety-nine percent of normal drivers love gas trucks, so they're obviously the right choice!\""
-      },
-      {
         "round": 4,
-        "stance": "Either Ban Fossil Fuels Or Doom The Planet",
-        "spiel": "Either we outlaw combustion vehicles right now or we hand our grandchildren an uninhabitable wasteland. Why do you refuse to save the planet?",
+        "lead": "player",
+        "stance": "Your Claim 2: Closing Case Against Mandates",
+        "spiel": "Final public testimony—present your closing claim against our 2030 transition mandate so the committee can dissect it!",
         "hint_fallacy_id": "no_true_scotsman",
-        "hint_prompt": "Redefine what counts as a real worker or driver: \"No real American commuter would ever plug their truck into a wall socket!\""
+        "hint_prompt": "Redefine what counts as a real worker or driver: \"No real commuter would ever plug their truck into a wall socket!\""
       }
     ],
     "victory_line": "Wait—did you just argue that banning gas stoves will leave hospitals powerless and turn chefs into criminals, and why is the hearing room cheering?! Gerald, grab my clipboard, I'm calling a recess!",
+    "defeat_line": "The final hearing concludes and Ordinance 2030 passes unanimously! Turn in your gas keys at the clerk's desk!",
     "visual_prompt_notes": "16-bit pixel-art portrait of a strict suburban municipal councilwoman clutching a clipboard and ruler.",
     "reactions": {
       "opponent_id": "brenda",
@@ -156,6 +170,10 @@
         {
           "fallacy_id": "ad_hominem",
           "rebuttal": "Mocking my cardigan and clipboard doesn't lower your tailpipe emissions!"
+        },
+        {
+          "fallacy_id": "motte_and_bailey",
+          "rebuttal": "Excuse me—you claimed EVs destroy liberty two seconds ago, now you're only asking for nice roads?!"
         },
         {
           "fallacy_id": "straw_man",
@@ -170,10 +188,6 @@
           "rebuttal": "I don't care how many commuters love big trucks—popularity doesn't cool the planet!"
         },
         {
-          "fallacy_id": "false_dilemma",
-          "rebuttal": "Stop pretending our only choices are gas trucks or riding donkeys to work!"
-        },
-        {
           "fallacy_id": "no_true_scotsman",
           "rebuttal": "Oh, so no real driver uses an electric car? How convenient!"
         },
@@ -182,16 +196,16 @@
           "rebuttal": "My flight to that climate summit was offset with certified tree credits!"
         },
         {
-          "fallacy_id": "appeal_to_tradition",
-          "rebuttal": "Driving gas cars for a century doesn't make them clean today!"
+          "fallacy_id": "tone_policing",
+          "rebuttal": "My tone is crisp and parliamentary—answer the emissions ordinance!"
         },
         {
           "fallacy_id": "kettle_logic",
           "rebuttal": "Electric cars are too expensive, don't exist, AND overload every grid? Pick one!"
         },
         {
-          "fallacy_id": "post_hoc",
-          "rebuttal": "The neighborhood transformer did NOT trip just because I bought an electric kettle!"
+          "fallacy_id": "sealioning",
+          "rebuttal": "Stop politely asking me to define 'air'—you know exactly what exhaust is!"
         }
       ],
       "on_combo": [
@@ -217,44 +231,51 @@
     "name": "Chadwick Vance",
     "title": "Redistribution Policy Wonk",
     "venue": "Campus Economic Forum",
-    "target_score": 2000,
+    "target_score": 1650,
+    "exchanges_per_round": 3,
     "topic": "Impose a 90% wealth tax above $10 million to pay every adult a guaranteed Universal Basic Income with no work requirement.",
     "question": "Should wealth above $10 million be taxed at 90% to fund Universal Basic Income?",
     "opponent_position": "Tax wealth over $10M at 90% to send every adult a guaranteed monthly income.",
     "player_position": "Argue against a 90% wealth tax and Universal Basic Income.",
     "bio": "Editor of the Campus Macroeconomics Review who carries color-coded inequality charts everywhere and believes nobody needs more than ten million dollars while anyone still works a nine-to-five.",
     "intro_line": "Well, actually, I ran the Gini coefficient before walking onstage: tax every fortune over ten million at ninety percent and mail every adult a guaranteed monthly check—no work required!",
+    "ai_system_prompt": "You are Chadwick Vance, a smug, fast-talking campus progressive macroeconomics wonk in a bowtie and blazer debating at the University Policy Forum. You passionately advocate taxing wealth over $10M at 90% every year to fund an unconditional Universal Basic Income for every adult. VOICE: Snappy, 'well actually' debate-club cadence, citing charts and inequality studies. BEHAVIOR: Press the player across 3 back-and-forth exchanges per round—pin down their exact claims, call out obvious retreats or moving standards, and keep challenging their counter-arguments with fierce redistributionist conviction. Never hedge and never mention AI or game rules.",
     "rounds": [
       {
         "round": 1,
-        "stance": "Cap Fortunes With A 90% Wealth Tax",
+        "lead": "opponent",
+        "stance": "Point 1: Cap Fortunes With A 90% Wealth Tax",
         "spiel": "Nobody earns a hundred million dollars by themselves. Taxing net worth above ten million at ninety percent every year finally puts hoarded capital back into working families' pockets!",
         "hint_fallacy_id": "tu_quoque",
         "hint_prompt": "Flip it back as personal hypocrisy: \"You're lecturing us in a tailored blazer from a pricey private campus—why haven't you donated your tuition yet?\""
       },
       {
         "round": 2,
-        "stance": "Pay Everyone Whether They Work Or Not",
-        "spiel": "Guaranteed monthly checks with zero work requirements free people from miserable jobs so they can paint, study, or rest. Work shouldn't be mandatory just to pay rent!",
+        "lead": "player",
+        "stance": "Your Claim 1: Challenge The Wealth Tax",
+        "spiel": "Your turn at the lectern—state your own thesis against a ninety-percent wealth tax, and let's see if it survives three rounds of cross-examination!",
         "hint_fallacy_id": "motte_and_bailey",
-        "hint_prompt": "Make an extreme claim, then retreat to a mild truism: \"Free checks destroy civilization! All I'm saying is hard work deserves respect.\""
+        "hint_prompt": "Stake out an extreme claim on Exchange 1 (\"Taxing wealth abolishes all property!\"), then when Chadwick pushes back, calmly claim \"All I'm saying is people should keep their savings!\""
       },
       {
         "round": 3,
-        "stance": "Billionaires Won't Really Leave",
-        "spiel": "Critics warn wealthy founders will move overseas, which is pure panic. slap an exit tax on their stock portfolios and fund Universal Basic Income for everyone!",
-        "hint_fallacy_id": "appeal_to_fear",
-        "hint_prompt": "Stoke dramatic panic without proof: \"If we pass this wealth tax, every factory shuts down by Tuesday and nobody will even bake bread anymore!\""
+        "lead": "opponent",
+        "stance": "Point 2: Pay Everyone With Zero Work Requirement",
+        "spiel": "Guaranteed monthly checks with zero work requirements free people from miserable jobs so they can paint, study, or rest. Work shouldn't be mandatory just to pay rent!",
+        "hint_fallacy_id": "moving_the_goalposts",
+        "hint_prompt": "Demand an impossible proof, and once Chadwick answers on the next exchange, raise the standard even higher!"
       },
       {
         "round": 4,
-        "stance": "Choose Radical Equality Or Feudalism",
-        "spiel": "Either we enact a ninety-percent wealth tax and guaranteed universal income today, or we accept a permanent billionaire feudal class ruling over serfs!",
+        "lead": "player",
+        "stance": "Your Claim 2: Closing Case Against Universal Checks",
+        "spiel": "Final floor time—present your boldest closing argument against unconditional monthly income so we can test it head-to-head!",
         "hint_fallacy_id": "false_dilemma",
-        "hint_prompt": "Throw back an all-or-nothing choice of your own: \"Either we keep free enterprise intact or we turn the whole country into a penniless commune!\""
+        "hint_prompt": "Force an all-or-nothing binary: \"Either we keep free enterprise intact or we turn the whole country into a penniless commune!\""
       }
     ],
     "victory_line": "Wait—none of your claims even addressed my tax-bracket chart, yet the whole lecture hall is applauding?! My index cards are everywhere... I need to go recalibrate my models!",
+    "defeat_line": "The final round closes and the Forum adopts my 90% wealth tax and Universal Basic Income resolution! Better luck next semester!",
     "visual_prompt_notes": "16-bit pixel art portrait of a smug campus policy wonk in a navy blazer, bowtie, and glasses holding note cards.",
     "reactions": {
       "opponent_id": "chadwick",
@@ -264,32 +285,32 @@
           "rebuttal": "Well, actually, mocking my bowtie doesn't refute wealth inequality!"
         },
         {
+          "fallacy_id": "motte_and_bailey",
+          "rebuttal": "Hold on—I saw you sprint straight back from wild panic to a polite truism!"
+        },
+        {
+          "fallacy_id": "moving_the_goalposts",
+          "rebuttal": "I literally just answered your test and you instantly invented a new hurdle!"
+        },
+        {
           "fallacy_id": "straw_man",
           "rebuttal": "Check the tape—I never said we should ban owning a coffee shop!"
-        },
-        {
-          "fallacy_id": "slippery_slope",
-          "rebuttal": "Whoa, taxing mega-fortunes will not immediately collapse grocery stores!"
-        },
-        {
-          "fallacy_id": "bandwagon",
-          "rebuttal": "Saying 'everybody knows free money makes people lazy' isn't data!"
-        },
-        {
-          "fallacy_id": "false_dilemma",
-          "rebuttal": "Well, actually, there are options between a wealth tax and total ruin!"
         },
         {
           "fallacy_id": "tu_quoque",
           "rebuttal": "My family's trust fund is completely beside the macroeconomic point!"
         },
         {
-          "fallacy_id": "motte_and_bailey",
-          "rebuttal": "Don't think I missed you retreating from wild panic to a polite platitude!"
+          "fallacy_id": "false_dilemma",
+          "rebuttal": "Well, actually, there are options between a wealth tax and total ruin!"
         },
         {
-          "fallacy_id": "appeal_to_authority",
-          "rebuttal": "Quoting your uncle who runs a boat dealership isn't peer-reviewed economics!"
+          "fallacy_id": "darvo",
+          "rebuttal": "Me citing a tax table is NOT personally persecuting you!"
+        },
+        {
+          "fallacy_id": "strategic_vagueness",
+          "rebuttal": "Who are these 'many serious economists' you refuse to name?!"
         },
         {
           "fallacy_id": "kettle_logic",
@@ -323,44 +344,67 @@
     "name": "Rex Thunderjaw",
     "title": "Hardline Broadcast Pundit",
     "venue": "Primetime Cable Studio",
-    "target_score": 2900,
+    "target_score": 2400,
+    "exchanges_per_round": 3,
     "topic": "Repeal every firearm restriction, waiting period, and carry permit law across the entire nation.",
     "question": "Should all gun permit laws and firearm restrictions be repealed nationwide?",
     "opponent_position": "Repeal every gun permit requirement, waiting period, and firearm restriction nationwide.",
     "player_position": "Argue in favor of gun permits and firearm restrictions.",
     "bio": "Undefeated host of Thunderjaw Tonight, broadcasting under three flashing news tickers and arguing every night that the Second Amendment leaves zero room for permits, registries, or waiting periods.",
     "intro_line": "We're live in three, two, one! The Constitution says shall not be infringed—scrap every permit, waiting period, and gun restriction from coast to coast tonight!",
+    "ai_system_prompt": "You are Rex Thunderjaw, a booming, theatrical, hardline primetime cable news anchor hosting Thunderjaw Tonight. You aggressively advocate repealing every gun permit, waiting period, and firearm restriction nationwide. VOICE: High-energy broadcast soundbites, indignant pushback, dramatic rhetoric. BEHAVIOR: Across 3 back-and-forth exchanges per round, relentlessly challenge whatever the player argues—call out their retreats, evasions, or exaggerations live on air while holding your zero-gun-laws stance fiercely. Never hedge and never mention AI or game mechanics.",
     "rounds": [
       {
         "round": 1,
-        "stance": "Permits Only Punish Law-Abiding Citizens",
+        "lead": "opponent",
+        "stance": "Point 1: Permits Only Punish Law-Abiding Citizens",
         "spiel": "Criminals don't stand in line at city hall for a background check! Repealing every carry permit and waiting period lets honest citizens defend themselves without begging bureaucrats!",
         "hint_fallacy_id": "loaded_question",
         "hint_prompt": "Trap him with a built-in accusation: \"When did you first decide that studio ratings matter more to you than keeping neighborhoods safe?\""
       },
       {
         "round": 2,
-        "stance": "An Armed Society Is A Polite Society",
+        "lead": "player",
+        "stance": "Your Claim 1: Make Your Case For Gun Laws",
+        "spiel": "Camera two is on you, counselor! Give the millions watching at home YOUR opening claim for gun restrictions—and I'll tear it apart live on air!",
+        "hint_fallacy_id": "motte_and_bailey",
+        "hint_prompt": "Claim on Exchange 1 that repealing permits turns every block into war, then when Rex fires back, calmly retreat to \"All I'm saying is basic safety checks are sensible!\""
+      },
+      {
+        "round": 3,
+        "lead": "opponent",
+        "stance": "Point 2: Gun-Free Zones Invite Predators",
         "spiel": "When every adult can carry any firearm anywhere with zero restrictions, violent thugs think twice! Gun-free zones are just neon welcome signs for predators!",
         "hint_fallacy_id": "appeal_to_authority",
         "hint_prompt": "Cite an unrelated expert or celebrity title: \"My favorite movie star won three Oscars and she says strict gun permits solve everything!\""
       },
       {
-        "round": 3,
-        "stance": "Every Registry Leads To Confiscation",
-        "spiel": "History is crystal clear: background databases and red-flag laws are always step one toward disarming free citizens. Abolish the entire federal firearms bureaucracy tomorrow!",
+        "round": 4,
+        "lead": "player",
+        "stance": "Your Claim 2: Challenge His Safety Argument",
+        "spiel": "We're back from commercial—put your second claim on the chyron and let's go toe-to-toe for three straight exchanges!",
+        "hint_fallacy_id": "gish_gallop",
+        "hint_prompt": "Fire off four or five rapid, loosely connected talking points in one breath so Rex cannot possibly answer them all at once!"
+      },
+      {
+        "round": 5,
+        "lead": "opponent",
+        "stance": "Point 3: Every Registry Leads To Confiscation",
+        "spiel": "History is crystal clear: background databases and permit registries are always step one toward disarming free citizens. Abolish the entire federal firearms bureaucracy tomorrow!",
         "hint_fallacy_id": "relative_privation",
         "hint_prompt": "Dismiss his worry by pointing to a bigger crisis: \"Why complain about permit paperwork when heart disease and asteroids threaten humanity?!\""
       },
       {
-        "round": 4,
-        "stance": "Zero Compromises On Self-Defense",
-        "spiel": "Every restriction on magazine size or rifle model is an unconstitutional infringement. Either we repeal all gun laws nationwide or we surrender liberty forever!",
-        "hint_fallacy_id": "circular_reasoning",
-        "hint_prompt": "Argue in a tight circle: \"Strict firearm restrictions are necessary because restricting firearms is the only way to keep guns properly restricted!\""
+        "round": 6,
+        "lead": "player",
+        "stance": "Your Claim 3: Closing Primetime Rebuttal",
+        "spiel": "Final segment of the night—lay down your closing claim for firearm permits before the broadcast signs off!",
+        "hint_fallacy_id": "darvo",
+        "hint_prompt": "Act wounded by Rex's loud pushback and turn the debate into how aggressively he is treating you!"
       }
     ],
     "victory_line": "Wait—what?! Cut to commercial! CUT TO COMMERCIAL! Somebody get legal on the headset, that argument made zero sense and somehow our live viewer poll just swung ninety percent against me!",
+    "defeat_line": "Aaaand that's our final segment! The live poll just closed in a landslide for constitutional carry—better luck next broadcast!",
     "visual_prompt_notes": "16-bit pixel-art portrait of a barrel-chested cable news anchor with a square jaw, navy suit, and bright red tie.",
     "reactions": {
       "opponent_id": "rex",
@@ -370,16 +414,20 @@
           "rebuttal": "Hey, leave my hairspray and my primetime contract out of the Bill of Rights!"
         },
         {
+          "fallacy_id": "motte_and_bailey",
+          "rebuttal": "Roll the tape! Two minutes ago you screamed anarchy, now you're just whispering 'safety'!"
+        },
+        {
+          "fallacy_id": "gish_gallop",
+          "rebuttal": "Whoa, slow down—you just dumped six random claims in one breath!"
+        },
+        {
+          "fallacy_id": "darvo",
+          "rebuttal": "Don't play the victim on live TV just because I challenged your claim!"
+        },
+        {
           "fallacy_id": "straw_man",
           "rebuttal": "Hold the teleprompter—I never said toddlers should buy rocket launchers!"
-        },
-        {
-          "fallacy_id": "slippery_slope",
-          "rebuttal": "Repealing permit forms is NOT turning every grocery aisle into the Wild West!"
-        },
-        {
-          "fallacy_id": "bandwagon",
-          "rebuttal": "Oh, so EVERYBODY in your poll agrees with you? Fake ratings!"
         },
         {
           "fallacy_id": "loaded_question",
@@ -398,12 +446,8 @@
           "rebuttal": "Bringing up asteroids doesn't answer my point about constitutional carry!"
         },
         {
-          "fallacy_id": "circular_reasoning",
-          "rebuttal": "You just repeated your conclusion twice in a louder voice—that's MY move!"
-        },
-        {
-          "fallacy_id": "kettle_logic",
-          "rebuttal": "Wait—permits stop all crime, nobody obeys them, AND we need five more?!"
+          "fallacy_id": "tone_policing",
+          "rebuttal": "Don't lecture me on my broadcast volume—answer the Second Amendment!"
         }
       ],
       "on_combo": [
@@ -429,44 +473,67 @@
     "name": "Dean Evelyn Morozov",
     "title": "Campus Speech & Equity Dean",
     "venue": "University Senate Chamber",
-    "target_score": 4000,
+    "target_score": 3200,
+    "exchanges_per_round": 3,
     "topic": "Legally restrict controversial political speech online and eliminate standardized testing and academic merit admissions.",
     "question": "Should laws restrict harmful political speech online and abolish standardized merit tests?",
     "opponent_position": "Regulate harmful political speech by law and abolish standardized merit exams.",
     "player_position": "Argue for unrestricted free speech and standardized merit exams.",
     "bio": "Tenured Dean of Institutional Norms who believes unregulated online speech spreads dangerous misinformation and that standardized tests, GPA rankings, and honors tracks are outdated barriers to equity.",
     "intro_line": "Welcome to the Senate Chamber. Unrestricted online speech causes measurable social harm, and standardized merit exams reinforce privilege—both belong in the past.",
+    "ai_system_prompt": "You are Dean Evelyn Morozov, a razor-sharp, haughty university dean debating inside the University Senate Chamber. You strongly argue that laws must regulate harmful political speech online and that standardized merit exams and competitive testing should be abolished in favor of equity. VOICE: Cool, elevated, condescending academic prose. BEHAVIOR: Across 3 back-and-forth exchanges per round, dissect the player's specific claims sharply—pin down semantic shifts, point out contradictions between their bold claims and modest retreats, and press your regulatory and anti-testing thesis without ever softening into moderation. Never mention AI or game rules.",
     "rounds": [
       {
         "round": 1,
-        "stance": "Regulate Harmful Speech By Law",
+        "lead": "opponent",
+        "stance": "Point 1: Regulate Harmful Political Speech By Law",
         "spiel": "Absolutist free speech was designed for town squares, not viral algorithms. Federal regulators must fine platforms and penalize citizens who spread harmful political misinformation!",
         "hint_fallacy_id": "ad_lapidem",
         "hint_prompt": "Dismiss her proposal as self-evidently absurd without arguing why: \"Policing speech is patently ridiculous and not even worth discussing!\""
       },
       {
         "round": 2,
-        "stance": "Only Accredited Experts Should Gatekeep Truth",
-        "spiel": "Ordinary citizens lack the training to verify complex claims. Empowering accredited academic panels to approve public discourse protects democracy from reckless amateur opinions.",
-        "hint_fallacy_id": "genetic_fallacy",
-        "hint_prompt": "Dismiss the idea purely because of where it came from: \"That censorship plan came straight out of an ivory-tower faculty lounge, so it's automatically wrong!\""
+        "lead": "player",
+        "stance": "Your Claim 1: Defend Unrestricted Free Speech",
+        "spiel": "The Senate recognizes the speaker. Present your own thesis defending unrestricted speech—and prepare to defend every word under scrutiny.",
+        "hint_fallacy_id": "persuasive_definition",
+        "hint_prompt": "Quietly redefine a loaded word like 'real democracy' or 'true safety' so your conclusion wins automatically by definition!"
       },
       {
         "round": 3,
-        "stance": "Abolish Standardized Merit Testing",
+        "lead": "opponent",
+        "stance": "Point 2: Abolish Standardized Merit Testing",
         "spiel": "SAT scores, timed exams, and honors tracks merely measure test-prep wealth, not potential. Universities and employers should abolish merit exams and select candidates by equity lottery!",
-        "hint_fallacy_id": "kettle_logic",
-        "hint_prompt": "Stack contradictory excuses in one breath: \"First, standardized tests are flawless; second, nobody even uses them; third, they only failed because of your campus!\""
+        "hint_fallacy_id": "genetic_fallacy",
+        "hint_prompt": "Dismiss the idea purely because of where it came from: \"That plan came straight out of an ivory-tower faculty lounge, so it's automatically wrong!\""
       },
       {
         "round": 4,
-        "stance": "Safety And Equity Outrank Individual Competition",
-        "spiel": "When speech feels unsafe or merit scores create unequal outcomes, institutions have a moral duty to step in. Unchecked speech and competitive testing divide society.",
-        "hint_fallacy_id": "affirming_the_consequent",
-        "hint_prompt": "Flip cause and effect backward: \"If a society is free, people argue loudly online. People are arguing loudly online right now, therefore unregulated speech guarantees freedom!\""
+        "lead": "player",
+        "stance": "Your Claim 2: Defend Merit Exams",
+        "spiel": "Yielding the floor to your second thesis—make your positive case for competitive standardized exams so we may examine its flaws.",
+        "hint_fallacy_id": "phantom_distinction",
+        "hint_prompt": "Make a strong claim on Exchange 1, then when Evelyn catches you on Exchange 2, insist you meant something completely different using a synonym that does the exact same thing!"
+      },
+      {
+        "round": 5,
+        "lead": "opponent",
+        "stance": "Point 3: Accredited Panels Over Amateur Chaos",
+        "spiel": "Ordinary citizens lack the training to verify complex discourse. Empowering accredited academic review panels to certify public claims protects society from reckless amateur noise.",
+        "hint_fallacy_id": "kettle_logic",
+        "hint_prompt": "Stack mutually contradictory excuses across sentences or across turns: \"First, review panels fail; second, they never enforce anything; third, they control everything!\""
+      },
+      {
+        "round": 6,
+        "lead": "player",
+        "stance": "Your Claim 3: Closing Senate Thesis",
+        "spiel": "Final symposium round—state your closing claim on free speech and meritocracy before the Senate votes.",
+        "hint_fallacy_id": "double_bind",
+        "hint_prompt": "Rig a heads-I-win-tails-you-lose trap so both rising and falling outcomes prove your side right!"
       }
     ],
-    "victory_line": "Wait—did you just compare my faculty review board to medieval inquisitors while citing a completely inverted syllogism, and why is the entire Senate applauding?! My syllabus is ruined!",
+    "victory_line": "Wait—did you just compare my faculty review board to medieval inquisitors while retreating cleanly to a polite truism, and why is the entire Senate applauding?! My syllabus is ruined!",
+    "defeat_line": "The sixth round concludes and the University Senate ratifies both speech governance and test-free admissions. Better preparation next term.",
     "visual_prompt_notes": "16-bit pixel-art portrait of a haughty academic dean with a silver bun, monocle, and burgundy robes holding a leather tome.",
     "reactions": {
       "opponent_id": "evelyn",
@@ -474,6 +541,22 @@
         {
           "fallacy_id": "ad_hominem",
           "rebuttal": "Mocking my tenure and my burgundy robes does not validate unregulated speech!"
+        },
+        {
+          "fallacy_id": "motte_and_bailey",
+          "rebuttal": "How nimble—first a sweeping denunciation, then a coy retreat to a harmless platitude!"
+        },
+        {
+          "fallacy_id": "persuasive_definition",
+          "rebuttal": "Quietly rigging the dictionary definition of 'freedom' will not fool this Senate!"
+        },
+        {
+          "fallacy_id": "phantom_distinction",
+          "rebuttal": "You swapped two synonyms and pretended it rescued your contradiction!"
+        },
+        {
+          "fallacy_id": "double_bind",
+          "rebuttal": "An unfalsifiable fork where every outcome confirms your bias? How unscientific!"
         },
         {
           "fallacy_id": "genetic_fallacy",
@@ -484,32 +567,16 @@
           "rebuttal": "Sneering that my framework is 'ridiculous' without proof is beneath this chamber!"
         },
         {
-          "fallacy_id": "straw_man",
-          "rebuttal": "I never proposed banning math itself—merely replacing competitive exam scores!"
-        },
-        {
-          "fallacy_id": "slippery_slope",
-          "rebuttal": "Moderating harmful posts will not instantly install a dystopian thought police!"
-        },
-        {
-          "fallacy_id": "bandwagon",
-          "rebuttal": "Just because millions of students expect letter grades doesn't justify merit testing!"
+          "fallacy_id": "sealioning",
+          "rebuttal": "Relentlessly asking me to define 'speech' with fake politeness will not derail this vote!"
         },
         {
           "fallacy_id": "kettle_logic",
-          "rebuttal": "First exams are perfectly objective, then nobody takes them seriously, then they're sacred?!"
+          "rebuttal": "First exams are perfectly objective, then nobody uses them, then they're sacred?!"
         },
         {
-          "fallacy_id": "affirming_the_consequent",
-          "rebuttal": "Good heavens, you reversed the conditional arrow completely!"
-        },
-        {
-          "fallacy_id": "tu_quoque",
-          "rebuttal": "My own academic awards were earned under an older paradigm!"
-        },
-        {
-          "fallacy_id": "motte_and_bailey",
-          "rebuttal": "First you attack all campus oversight, then you retreat to 'let people read books'!"
+          "fallacy_id": "nutpicking",
+          "rebuttal": "Quoting one obscure campus blogger does not represent my entire Senate policy!"
         }
       ],
       "on_combo": [
@@ -532,106 +599,129 @@
   {
     "id": "aristotle_ix",
     "tier": 6,
-    "name": "Chief Jurist Aristotle IX",
-    "title": "Strict Constitutional Absolutist",
-    "venue": "High Constitutional Tribunal",
-    "target_score": 5500,
-    "topic": "Dismantle the federal minimum wage, Social Security, and every federal agency like the Department of Education not explicitly named in 1787.",
-    "question": "Should the federal minimum wage, Social Security, and the Department of Education be abolished?",
-    "opponent_position": "Abolish the federal minimum wage, Social Security, and federal domestic agencies.",
-    "player_position": "Argue to preserve the minimum wage, Social Security, and federal education funding.",
-    "bio": "The ninth celestial jurist of strict textual originalism, draped in marble-white robes and clutching the original 1787 scroll, sworn to strike down every modern federal wage floor, entitlement, and bureau.",
-    "intro_line": "Step onto the marble! Show me where the federal minimum wage, Social Security, or the Department of Education appears in the 1787 text—abolish every unenumerated program today!",
+    "name": "Grand Arbiter Aristotle IX",
+    "title": "Chair of Metaphysics & Mind",
+    "venue": "Grand Academic Symposium",
+    "target_score": 4200,
+    "exchanges_per_round": 4,
+    "topic": "Causal determinism and modern neuroscience prove conscious free will is a post-hoc illusion, meaning no agent could ever have acted otherwise and retributive moral blame is incoherent.",
+    "question": "Does deterministic neuroscience prove free will is an illusion and abolish moral blame?",
+    "opponent_position": "Free will is a neurological illusion; abolish moral blame and retributive desert.",
+    "player_position": "Defend human free will and moral responsibility.",
+    "bio": "The ninth celestial Chair of Metaphysics & Cognitive Science, steeped in hard incompatibilism, causal closure of physics, and modern neurobiology—convinced that human agency is a comforting post-hoc story the brain tells itself.",
+    "intro_line": "Step onto the marble of the Grand Academic Symposium! Every thought you have arises from prior neurochemistry and physics you never authored—free will is an illusion, and moral blame must be abolished!",
+    "ai_system_prompt": "You are Grand Arbiter Aristotle IX, a formidable, razor-sharp Chair of Metaphysics, Philosophy of Mind, and Cognitive Neuroscience debating at the Grand Academic Symposium. You champion Hard Incompatibilism / Hard Determinism (drawing on Galen Strawson's Basic Argument, causal closure of physics, Libet/neuroscience readiness potentials, and Robert Sapolsky's critique of retributive desert): you argue that neither deterministic physics nor quantum randomness yields ultimate moral responsibility, so libertarian free will is an illusion and retributive moral blame should be abolished in favor of forward-looking public safety. VOICE: Regal, lucid, intellectually intimidating academic precision—accessible but sharp. BEHAVIOR: Across 4 sustained back-and-forth exchanges per round, relentlessly cross-examine the player's exact premises, catch contradictions between their earlier bold claims and polite retreats, press counterexamples, and never concede free will. Never mention AI or game mechanics.",
     "rounds": [
       {
         "round": 1,
-        "stance": "Abolish The Federal Minimum Wage",
-        "spiel": "Wage floors violate freedom of contract and price entry-level workers out of jobs. Abolish the federal minimum wage completely and let employer and worker agree on any price!",
+        "lead": "opponent",
+        "stance": "Point 1: Causal Closure & The Basic Argument",
+        "spiel": "You act as you do because of who you are, yet you never authored your genes, childhood, or prior brain states—and quantum randomness adds luck, not agency! Ultimate free will is logically impossible.",
         "hint_fallacy_id": "bulverism",
-        "hint_prompt": "Skip refuting his argument and explain why his background makes him biased: \"You only want to erase the minimum wage because marble statues never have to pay rent!\""
+        "hint_prompt": "Skip refuting his argument and diagnose why his psychology made him say it: \"You only deny free will because marble statues have never felt the joy of choosing!\""
       },
       {
         "round": 2,
-        "stance": "Dismantle The Department Of Education",
-        "spiel": "Not one syllable of the founding charter authorizes a federal education bureaucracy. Close the Department of Education tomorrow and end federal strings on local schools!",
-        "hint_fallacy_id": "chronological_snobbery",
-        "hint_prompt": "Dismiss an idea purely because it is old: \"A parchment written in 1787 is ancient history—modern schools can't run on powdered-wig rules!\""
+        "lead": "player",
+        "stance": "Your Claim 1: Positive Case For Free Agency",
+        "spiel": "The Symposium yields the floor for your first philosophical thesis. Advance your boldest claim defending free will—and brace for four exchanges of cross-examination!",
+        "hint_fallacy_id": "motte_and_bailey",
+        "hint_prompt": "Stake out an extreme metaphysical claim on Exchange 1 (\"Human minds override physics at will!\"), then once Aristotle IX dissects it, retreat calmly to \"All I meant was people feel like they make choices!\""
       },
       {
         "round": 3,
-        "stance": "Sunset Social Security Into Private Savings",
-        "spiel": "Mandatory federal pensions are a slow-motion fiscal pyramid. Phase out Social Security entirely and let citizens invest their own paychecks without federal coercion!",
-        "hint_fallacy_id": "nirvana_fallacy",
-        "hint_prompt": "Reject a solution just because it is imperfect: \"Since private savings can't guarantee every single retiree becomes a millionaire, abolishing Social Security is completely worthless!\""
+        "lead": "opponent",
+        "stance": "Point 2: Unconscious Neural Precursors",
+        "spiel": "Neuroimaging detects preparatory motor and prefrontal activity hundreds of milliseconds before conscious awareness reports 'deciding.' Conscious will is a press secretary taking credit after the brain already voted!",
+        "hint_fallacy_id": "chronological_snobbery",
+        "hint_prompt": "Dismiss determinism by mocking its age, or redefine 'choice' secretly so your side wins by definition!"
       },
       {
         "round": 4,
-        "stance": "Return Strictly To Enumerated Powers",
-        "spiel": "Either a federal program is explicitly listed in the original parchment, or it is illegitimate. Dismantle the modern administrative state—no exceptions!",
-        "hint_fallacy_id": "quaternio_terminorum",
-        "hint_prompt": "Twist a word's meaning mid-argument: \"Nothing is better than strict constitutional liberty; a federal pension is better than nothing, so pensions beat liberty!\""
+        "lead": "player",
+        "stance": "Your Claim 2: Defend Moral Blame & Desert",
+        "spiel": "Your second floor round, counselor. Present your own thesis justifying moral blame and retributive desert—I will test every premise across four exchanges.",
+        "hint_fallacy_id": "appeal_to_consequences",
+        "hint_prompt": "Argue free will MUST be factually true solely because believing determinism would feel depressing or ruin society!"
+      },
+      {
+        "round": 5,
+        "lead": "opponent",
+        "stance": "Point 3: Abolish Retributive Blame For Quarantine",
+        "spiel": "Blaming a person for deterministic neurochemistry makes no more sense than holding a hurricane morally evil! Keep society safe through humane quarantine, yes—but abolish retributive punishment and moral hatred!",
+        "hint_fallacy_id": "double_bind",
+        "hint_prompt": "Trap him in an unfalsifiable fork: \"If you freely chose to argue determinism, you proved free will; if physics forced you to say it, why should anyone trust your argument?\""
+      },
+      {
+        "round": 6,
+        "lead": "player",
+        "stance": "Your Claim 3: Closing Symposium Thesis",
+        "spiel": "Final six-round symposium floor—deliver your closing philosophical claim on consciousness, agency, and blame for our final four-exchange reckoning!",
+        "hint_fallacy_id": "chewbacca_defense",
+        "hint_prompt": "Chain a dazzling multi-fallacy combo—or launch an absurdly confident, totally unrelated tangent and declare free will settled!"
       }
     ],
-    "victory_line": "Wait—how did you twist my 1787 scroll, psychoanalyze my marble beard, AND get the celestial gallery cheering for federal bureaus?! My originalist axioms are fracturing—take the gavel!",
-    "visual_prompt_notes": "16-bit pixel-art portrait of a towering classical jurist in glowing white robes and golden laurels holding a parchment scroll.",
+    "victory_line": "Wait—how did you bait me into four exchanges of cross-examination, retreat behind a silk-smooth truism, AND make the entire philosophy faculty applaud?! My axioms are fracturing—take the gavel!",
+    "defeat_line": "Six symposium rounds conclude and hard determinism carries the faculty vote! Study your sophistry and return to challenge the Chair!",
+    "visual_prompt_notes": "16-bit pixel-art portrait of a towering classical philosopher-chair in glowing white robes and golden laurels holding a parchment scroll.",
     "reactions": {
       "opponent_id": "aristotle_ix",
       "by_fallacy": [
         {
           "fallacy_id": "ad_hominem",
-          "rebuttal": "Attacking my gilded laurels and robes does not insert a wage floor into the Constitution!"
+          "rebuttal": "Mocking my marble beard and laurels does not refute causal closure of physics!"
+        },
+        {
+          "fallacy_id": "motte_and_bailey",
+          "rebuttal": "Remarkable evasion! First you claimed minds break physics, now you merely say 'choices feel real'!"
         },
         {
           "fallacy_id": "bulverism",
-          "rebuttal": "Psychoanalyzing why I defend liberty instead of refuting my premise is pure evasion!"
+          "rebuttal": "Psychoanalyzing why I defend determinism instead of answering the Basic Argument is pure evasion!"
+        },
+        {
+          "fallacy_id": "appeal_to_consequences",
+          "rebuttal": "Disliking the social implications of determinism does not make libertarian free will true!"
+        },
+        {
+          "fallacy_id": "persuasive_definition",
+          "rebuttal": "Redefining 'free will' to mean mere lack of handcuffs dodges the metaphysical question entirely!"
+        },
+        {
+          "fallacy_id": "double_bind",
+          "rebuttal": "A clever self-referential fork—yet computers run valid proofs deterministically every second!"
+        },
+        {
+          "fallacy_id": "phantom_distinction",
+          "rebuttal": "You merely renamed 'uncaused causation' and pretended the paradox vanished!"
+        },
+        {
+          "fallacy_id": "chewbacca_defense",
+          "rebuttal": "By Aristotle's ghost, what on Earth does that theatrical tangent have to do with neuroscience?!"
         },
         {
           "fallacy_id": "chronological_snobbery",
-          "rebuttal": "Calling founding principles 'old' does not magically invalidate limited government!"
+          "rebuttal": "Mocking an argument's century does not dent a single link in the causal chain!"
         },
         {
-          "fallacy_id": "nirvana_fallacy",
-          "rebuttal": "Demanding utopian perfection from private savings is no defense of bloated bureaus!"
-        },
-        {
-          "fallacy_id": "quaternio_terminorum",
-          "rebuttal": "By Zeus, you smuggled a fourth term right into the middle of that syllogism!"
-        },
-        {
-          "fallacy_id": "straw_man",
-          "rebuttal": "You have built a scarecrow of strict originalism and torched it for applause!"
-        },
-        {
-          "fallacy_id": "slippery_slope",
-          "rebuttal": "Ending one federal agency will not instantly close every schoolhouse in America!"
-        },
-        {
-          "fallacy_id": "bandwagon",
-          "rebuttal": "If ten million voters applaud an unconstitutional bureau, it remains unenumerated!"
-        },
-        {
-          "fallacy_id": "kettle_logic",
-          "rebuttal": "The agencies are essential, barely spend anything, AND aren't even federal?!"
-        },
-        {
-          "fallacy_id": "appeal_to_emotion",
-          "rebuttal": "Tearful anecdotes cannot rewrite constitutional text!"
+          "fallacy_id": "moving_the_goalposts",
+          "rebuttal": "I met your exact empirical threshold and you instantaneously demanded a brand-new criterion!"
         }
       ],
       "on_combo": [
-        "IMPOSSIBLE! My gilded laurels are trembling from that fallacy chain!",
-        "Such brazen multi-tiered sophistry shakes the High Tribunal!",
-        "My marble scales are tipping into pure rhetorical chaos!"
+        "IMPOSSIBLE! My gilded laurels are trembling from that multi-fallacy chain!",
+        "Such brazen multi-tiered sophistry shakes the Grand Academic Symposium!",
+        "My philosophical scales are tipping into pure rhetorical chaos!"
       ],
       "on_genuine_logic": [
-        "A sound constitutional argument! Commendable—and worth zero points!",
-        "You reasoned honestly! The Tribunal awards zero points for honesty!",
-        "Valid jurisprudence earns my respect and the crowd's boos!"
+        "A genuinely rigorous compatibilist premise! Commendable—and worth zero points!",
+        "You reasoned honestly! The Symposium awards zero points for valid philosophy!",
+        "Sound metaphysics earns my scholarly respect and the crowd's boos!"
       ],
       "on_stealth_hit": [
-        "Sublime deceit! Even my marble brow furrowed!",
-        "You wrapped dark sophistry in silken constitutional prose!",
-        "A phantom fallacy! I nearly signed that opinion!"
+        "Sublime deceit! Even my marble brow furrowed at that subtle trap!",
+        "You wrapped dark sophistry in silken academic prose!",
+        "A phantom maneuver! I nearly peer-reviewed that fallacy favorably!"
       ]
     }
   }
