@@ -1,0 +1,161 @@
+name: Build, Test, and Deploy to box
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: box-fallacy
+  cancel-in-progress: false
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install wasm-bindgen matching Cargo.lock
+        run: |
+          set -euo pipefail
+          WASM_BINDGEN_VER=$(awk '/^name = "wasm-bindgen"$/{getline; gsub(/"/,"",$3); print $3; exit}' Cargo.lock)
+          echo "Installing wasm-bindgen-cli ${WASM_BINDGEN_VER}"
+          if curl -fsSL "https://github.com/rustwasm/wasm-bindgen/releases/download/${WASM_BINDGEN_VER}/wasm-bindgen-${WASM_BINDGEN_VER}-x86_64-unknown-linux-musl.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin --strip-components=1 "wasm-bindgen-${WASM_BINDGEN_VER}-x86_64-unknown-linux-musl/wasm-bindgen"; then
+            wasm-bindgen --version
+          else
+            cargo install wasm-bindgen-cli --version "${WASM_BINDGEN_VER}" --locked
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            server/package-lock.json
+            web/package-lock.json
+
+      - name: Rust tests and clippy
+        run: |
+          cargo test --locked
+          cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Server install, typecheck, and tests
+        run: |
+          npm --prefix server ci
+          npm --prefix server run typecheck
+          npm --prefix server test
+
+      - name: Web install, WASM build, typecheck, bundle, and tests
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build
+          npm --prefix web test
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fallacy-web
+          path: web/dist
+          if-no-files-found: error
+
+  deploy:
+    needs: build_and_test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: fallacy-web
+          path: fallacy-web-dist
+
+      - uses: webfactory/ssh-agent@v0.9.1
+        with:
+          ssh-private-key: ${{ secrets.BOX_SSH_KEY }}
+
+      - name: Trust box host key
+        env:
+          BOX_HOST: ${{ secrets.BOX_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          ssh-keyscan -H "$BOX_HOST" >> ~/.ssh/known_hosts
+
+      - name: Build server Docker image offloaded on GitHub runner
+        run: docker build -f Dockerfile.server -t box-fallacy:latest -t "box-fallacy:${GITHUB_SHA}" .
+
+      - name: Sync static WebAssembly frontend to Caddy
+        env:
+          BOX_HOST: ${{ secrets.BOX_HOST }}
+          BOX_USER: ${{ secrets.BOX_USER }}
+        run: |
+          ssh "${BOX_USER}@${BOX_HOST}" "mkdir -p /opt/box/apps/fallacy-web /opt/box/apps/fallacy/server /opt/box/apps/fallacy/data"
+          rsync -az --delete -e ssh fallacy-web-dist/ "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy-web/"
+          ssh "${BOX_USER}@${BOX_HOST}" "chmod -R a+rX /opt/box/apps/fallacy-web"
+
+      - name: Sync minimal server context and load prebuilt image onto box
+        env:
+          BOX_HOST: ${{ secrets.BOX_HOST }}
+          BOX_USER: ${{ secrets.BOX_USER }}
+        run: |
+          rsync -az -e ssh Dockerfile.server "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy/Dockerfile.server"
+          rsync -az -e ssh server/package.json server/package-lock.json "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy/server/"
+          rsync -az -e ssh data/fallacies.json data/freeplay.json "${BOX_USER}@${BOX_HOST}:/opt/box/apps/fallacy/data/"
+          docker save box-fallacy:latest | gzip -1 | ssh "${BOX_USER}@${BOX_HOST}" "gunzip | docker load"
+          ssh "${BOX_USER}@${BOX_HOST}" "set -euo pipefail
+            cd /opt/box
+            docker compose stop fallacy || true
+            docker compose rm -f fallacy || true
+            docker compose up -d --no-start --no-deps --no-build fallacy
+            docker image prune -f
+          "
+
+      - name: Verify static frontend HTML
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 20); do
+            if curl -fsS --max-time 15 https://fallacy.mrodhansen.com/ | grep -q 'FALLACY ARENA'; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Frontend did not return expected HTML" >&2
+          exit 1
+
+      - name: Verify Sablier on-demand wakeup and API health
+        run: |
+          set -euo pipefail
+          hdr="$(mktemp)"
+          body="$(mktemp)"
+          for i in $(seq 1 30); do
+            if curl -sS -D "$hdr" -o "$body" --max-time 15 https://fallacy.mrodhansen.com/api/health \
+              && grep -qi '^content-type:[[:space:]]*application/json' "$hdr" \
+              && jq -e '.ok == true and .fallacies_count == 75 and .has_api_key == true' "$body"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "API did not return healthy JSON" >&2
+          cat "$hdr" >&2 || true
+          head -c 400 "$body" >&2 || true
+          exit 1
+
+      - name: Offload idle container after smoke test
+        env:
+          BOX_HOST: ${{ secrets.BOX_HOST }}
+          BOX_USER: ${{ secrets.BOX_USER }}
+        run: ssh "${BOX_USER}@${BOX_HOST}" "cd /opt/box && docker compose stop fallacy"
